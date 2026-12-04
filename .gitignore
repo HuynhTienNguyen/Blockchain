@@ -9,6 +9,9 @@ __pycache__/
 # Mã gốc tải về khi cần (python -m core.dataset fetch), không đưa lên repo
 dataset/upstream/
 
+# Trình biên dịch solc tải về (python -m core.compiler install)
+.solc/
+
 # Kết quả trung gian (kết quả cuối dạng CSV/PNG trong rqX/results/ vẫn được commit)
 rq*/results/tmp/
 *.log

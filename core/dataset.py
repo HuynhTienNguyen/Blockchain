@@ -2,20 +2,23 @@
 Truy cập tập dữ liệu của đồ án.
 
 Dữ liệu đã có sẵn trong repo (thư mục dataset/), không cần tải:
-    dataset/common/            contract hạ tầng dùng chung (ERC20, MiniAMM, FlashLender)
-    dataset/dev/<nhóm>/        6 cặp Vuln_*.vy / Fixed_*.vy, port từ DeFiVulnLabs (dùng cho RQ1, RQ2)
+    dataset/common/            contract hạ tầng dùng chung (ERC20, MiniAMM, FlashLender; Vyper)
+    dataset/common/interfaces/ giao diện Solidity của hạ tầng trên, cho contract .sol dùng lại
+    dataset/dev/<nhóm>/        các cặp Vuln_X / Fixed_X, viết bằng Vyper (.vy) HOẶC Solidity (.sol)
     dataset/heldout/           contract chưa thấy khi phát triển công cụ (RQ3)
-    dataset/labels.csv         nhãn đáp án cho từng contract
+    dataset/labels.csv         nhãn đáp án cho từng contract (cột file có đuôi .vy/.sol)
 
 Mã gốc Solidity của DeFiVulnLabs chỉ để tham khảo, tải khi cần:
     python -m core.dataset fetch      → dataset/upstream/DeFiVulnLabs/src/test/*.sol
-    python -m core.dataset list       → liệt kê contract và nhãn
+    python -m core.dataset list       → liệt kê contract, ngôn ngữ và nhãn
 
 Dùng trong code:
     from core.dataset import Dataset
     ds = Dataset()
     for e in ds.entries("dev"): print(e.file, e.vulnerable)
     vault = ds.load("inflation", "Vuln_Vault", usdc.address)     # triển khai bằng titanoboa
+    ds.pairs()                       # {"inflation/Vault.vy": (Vuln, Fixed), ...}
+    ds.artifact("oracle", "Vuln_SpotLending")                     # ABI, bytecode, AST (core.compiler)
 """
 from __future__ import annotations
 
@@ -24,6 +27,8 @@ import subprocess
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
+
+from core.compiler import SUFFIXES, Artifact, compile_contract, lang_of
 
 ROOT = Path(__file__).resolve().parents[1]
 DATASET = ROOT / "dataset"
@@ -41,11 +46,24 @@ UPSTREAM_SOURCES: dict[str, list[str]] = {
     "reentrancy": ["ReadOnlyReentrancy.sol", "Reentrancy.sol"],
 }
 
+# Mã lớp lỗi của RQ1 (cột rq1_classes của labels.csv), theo 8 nhóm trong đề bài
+RQ1_CLASSES = {
+    "ngon_ngu_evm": "Lỗi Solidity/EVM: reentrancy, access control, unchecked call",
+    "trang_thai": "Lỗi trạng thái",
+    "so_hoc": "Lỗi số học",
+    "lien_contract": "Lỗi liên contract",
+    "nguon_gia": "Lỗi oracle",
+    "kinh_te": "Lỗi kinh tế",
+    "lap_ghep": "Lỗi composability",
+    "quan_tri": "Governance",
+}
+VULN_PREFIX, FIXED_PREFIX = "Vuln_", "Fixed_"
+
 
 @dataclass
 class ContractEntry:
     """Một dòng của labels.csv."""
-    file: str                       # đường dẫn tính từ dataset/<split>/, ví dụ "access/Vuln_Treasury.vy"
+    file: str                       # đường dẫn tính từ dataset/<split>/, ví dụ "access/Vuln_Treasury.vy" (có đuôi)
     group: str                      # nhóm lỗi, ví dụ "access"
     rq1_classes: list[str]          # các lớp lỗi của RQ1
     vulnerable: bool                # True = có lỗi
@@ -62,6 +80,25 @@ class ContractEntry:
     def name(self) -> str:
         return Path(self.file).stem
 
+    @property
+    def lang(self) -> str:
+        """'vyper' hoặc 'solidity', suy ra từ đuôi file."""
+        return lang_of(self.file)
+
+    @property
+    def pair_key(self) -> str | None:
+        """Khoá ghép cặp "<nhóm>/<Tên><đuôi>", ví dụ "access/Treasury.vy"; None nếu không phải Vuln_/Fixed_."""
+        return pair_key(self.file)
+
+
+def pair_key(file: str | Path) -> str | None:
+    """Ví dụ "access/Vuln_Treasury.vy" → "access/Treasury.vy". Cặp Vuln/Fixed phải cùng nhóm, cùng tên, cùng ngôn ngữ."""
+    p = Path(file)
+    for prefix in (VULN_PREFIX, FIXED_PREFIX):
+        if p.name.startswith(prefix):
+            return (p.parent / p.name[len(prefix):]).as_posix()
+    return None
+
 
 class Dataset:
     """Cổng truy cập duy nhất vào tập dữ liệu. Mọi rqX/ và core/ đều đi qua lớp này."""
@@ -73,18 +110,18 @@ class Dataset:
 
     # ---- đường dẫn ----
     def contract_path(self, group: str, name: str, split: str = "dev") -> Path:
-        """Đường dẫn tới dataset/<split>/<group>/<name>.vy (name không cần đuôi .vy)."""
-        p = self.root / split / group / f"{name}.vy"
-        if not p.exists():
-            raise FileNotFoundError(p)
-        return p
+        """
+        Đường dẫn tới dataset/<split>/<group>/<name>. `name` có thể kèm đuôi (.vy/.sol);
+        không kèm thì tự tìm, và báo lỗi nếu có cả bản .vy lẫn .sol cùng tên.
+        """
+        return resolve_source(self.root / split / group, name)
 
     def common_path(self, name: str) -> Path:
-        return self.common_dir / f"{name}.vy"
+        return resolve_source(self.common_dir, name)
 
     def files(self, split: str = "dev") -> list[Path]:
-        """Mọi file .vy trong dataset/<split>/ (không cần nhãn), sắp xếp theo tên."""
-        return sorted((self.root / split).rglob("*.vy"))
+        """Mọi file .vy/.sol trong dataset/<split>/ (không cần nhãn), sắp xếp theo tên."""
+        return sorted(p for p in (self.root / split).rglob("*") if p.suffix in SUFFIXES)
 
     def groups(self, split: str = "dev") -> list[str]:
         return sorted(p.name for p in (self.root / split).iterdir() if p.is_dir())
@@ -111,21 +148,30 @@ class Dataset:
                     out.append(e)
         return out
 
-    def pairs(self, split: str = "dev") -> dict[str, tuple[ContractEntry, ContractEntry]]:
-        """{nhóm: (bản Vuln, bản Fixed)} lấy theo tiền tố tên file."""
-        by_group: dict[str, dict[str, ContractEntry]] = {}
+    def pairs(self, split: str = "dev", lang: str | None = None) -> dict[str, tuple[ContractEntry, ContractEntry]]:
+        """
+        {khoá cặp: (bản Vuln, bản Fixed)}, ví dụ {"access/Treasury.vy": (...), "oracle/SpotLending.sol": (...)}.
+        Một nhóm có thể có nhiều cặp (biến thể, hoặc cùng lỗi ở hai ngôn ngữ). `lang` lọc theo ngôn ngữ.
+        """
+        found: dict[str, dict[str, ContractEntry]] = {}
         for e in self.entries(split):
-            kind = "vuln" if e.name.startswith("Vuln_") else "fixed" if e.name.startswith("Fixed_") else None
-            if kind:
-                by_group.setdefault(e.group, {})[kind] = e
-        return {g: (d["vuln"], d["fixed"]) for g, d in by_group.items() if {"vuln", "fixed"} <= d.keys()}
+            key = e.pair_key
+            if key is None or (lang and e.lang != lang):
+                continue
+            kind = "vuln" if e.name.startswith(VULN_PREFIX) else "fixed"
+            found.setdefault(key, {})[kind] = e
+        return {k: (d["vuln"], d["fixed"]) for k, d in sorted(found.items()) if {"vuln", "fixed"} <= d.keys()}
 
-    # ---- triển khai ----
+    # ---- biên dịch / triển khai ----
+    def artifact(self, group: str, name: str, split: str = "dev", contract_name: str | None = None) -> Artifact:
+        """Kết quả biên dịch (ABI, bytecode, AST) của một contract, cho analyzer tĩnh."""
+        return compile_contract(self.contract_path(group, name, split), contract_name)
+
     def load(self, group: str, name: str, *args, split: str = "dev", **kwargs):
-        """Triển khai contract của tập dữ liệu lên EVM giả lập titanoboa."""
-        import boa  # nhập muộn để các lệnh không cần EVM (list, fetch) chạy nhanh
+        """Triển khai contract của tập dữ liệu (Vyper hoặc Solidity) lên EVM giả lập titanoboa."""
+        from core.deploy import deploy  # nhập muộn để các lệnh không cần EVM (list, fetch) chạy nhanh
 
-        return boa.load(self.contract_path(group, name, split), *args, **kwargs)
+        return deploy(self.contract_path(group, name, split), *args, **kwargs)
 
     # ---- mã gốc ----
     @staticmethod
@@ -145,6 +191,21 @@ class Dataset:
         return [UPSTREAM_DIR / "src" / "test" / f for f in UPSTREAM_SOURCES.get(group, [])]
 
 
+def resolve_source(folder: Path, name: str) -> Path:
+    """Tìm file nguồn `name` trong `folder`; `name` có hoặc không có đuôi .vy/.sol."""
+    if Path(name).suffix in SUFFIXES:
+        p = folder / name
+        if not p.exists():
+            raise FileNotFoundError(p)
+        return p
+    candidates = [folder / f"{name}{s}" for s in SUFFIXES if (folder / f"{name}{s}").exists()]
+    if not candidates:
+        raise FileNotFoundError(folder / f"{name}{{{','.join(SUFFIXES)}}}")
+    if len(candidates) > 1:
+        raise ValueError(f"{name} có ở cả {', '.join(c.name for c in candidates)}: ghi rõ đuôi file")
+    return candidates[0]
+
+
 def _main(argv: list[str]) -> None:
     cmd = argv[0] if argv else "list"
     ds = Dataset()
@@ -157,7 +218,7 @@ def _main(argv: list[str]) -> None:
                 rel = p.relative_to(ds.root / split).as_posix()
                 e = labels.get((split, rel))
                 tag = "chưa có nhãn" if e is None else ("CÓ LỖI" if e.vulnerable else "không lỗi")
-                print(f"{split:8} {rel:40} {tag}")
+                print(f"{split:8} {lang_of(p):9} {rel:44} {tag}")
     else:
         sys.exit("Dùng: python -m core.dataset [list|fetch]")
 

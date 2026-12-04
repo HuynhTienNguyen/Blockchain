@@ -5,5 +5,5 @@
 **Dùng lại:** `core.dataset.Dataset` (nhãn), `core.static` (cảnh báo tĩnh), `core.dynamic` (fuzzer ngẫu nhiên).
 
 **Sẽ có:**
-- `run_rq1.py`: chạy analyzer tĩnh và fuzzer trên mọi contract của `dataset/dev`, so với `labels.csv`.
-- `results/`: bảng báo đúng / báo nhầm / bỏ sót theo lớp lỗi (CSV) + biểu đồ.
+- `run_rq1.py`: chạy analyzer tĩnh và fuzzer trên mọi contract của `dataset/dev` (cả `.vy` lẫn `.sol`), so với `labels.csv`.
+- `results/`: bảng báo đúng / báo nhầm / bỏ sót theo lớp lỗi (CSV) + biểu đồ, tách thêm theo ngôn ngữ (Vyper / Solidity).

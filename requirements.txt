@@ -1,5 +1,7 @@
 # Môi trường đồ án: Python 3.12 (Vyper 0.4.3 + titanoboa chưa hỗ trợ Python 3.13+ ổn định)
+# Contract viết bằng Vyper hoặc Solidity, chạy chung trên EVM giả lập titanoboa.
 vyper==0.4.3          # trình biên dịch Vyper, cũng dùng để xuất cây cú pháp (-f annotated_ast) cho analyzer tĩnh
+py-solc-x==2.1.0      # tải và gọi trình biên dịch Solidity (solc), cài vào .solc/ của repo
 titanoboa==0.2.8      # EVM giả lập trong Python: triển khai, gọi hàm, snapshot trạng thái (dùng cho test, fuzzer, PoC)
 pytest>=8             # chạy test tay (đáp án của tập dữ liệu) và PoC sinh tự động
 hypothesis>=6.100     # sinh dữ liệu ngẫu nhiên có điều khiển cho fuzzer

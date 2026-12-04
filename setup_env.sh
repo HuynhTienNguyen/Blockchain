@@ -23,9 +23,10 @@ else
     exit 1
 fi
 
-echo "==> 3/4 Kiểm tra trình biên dịch và hạ tầng dùng chung"
+echo "==> 3/4 Cài solc, kiểm tra trình biên dịch và hạ tầng dùng chung"
 "$VENV/bin/vyper" --version
-"$VENV/bin/python" -m pytest -q tests/test_common.py
+"$VENV/bin/python" -m core.compiler install
+"$VENV/bin/python" -m pytest -q tests/test_common.py tests/test_hybrid.py
 
 if [ "${1:-}" = "--fetch-upstream" ]; then
     echo "==> 4/4 Tải mã gốc DeFiVulnLabs"

@@ -4,7 +4,8 @@ from pathlib import Path
 import boa
 import pytest
 
-from core.dataset import Dataset
+from core.dataset import Dataset, resolve_source
+from core.deploy import deploy
 from core.env import E18, DeFiEnv  # noqa: F401  (E18 được các file test nhập lại từ đây)
 
 TESTS = Path(__file__).resolve().parent
@@ -57,15 +58,16 @@ def lender(usdc):
     return DeFiEnv.deploy_flash_lender(usdc)
 
 
-def load_mock(name, *args):
-    return boa.load(MOCKS / f"{name}.vy", *args)
+def load_mock(name, *args, **kwargs):
+    """Triển khai tests/mocks/<name>.vy hoặc .sol (name có thể kèm đuôi)."""
+    return deploy(resolve_source(MOCKS, name), *args, **kwargs)
 
 
-def load_dev(group, name, *args):
-    """Triển khai dataset/dev/<group>/<name>.vy, ví dụ load_dev("access", "Vuln_Treasury", usdc.address)."""
-    return DATASET.load(group, name, *args)
+def load_dev(group, name, *args, **kwargs):
+    """Triển khai dataset/dev/<group>/<name> (.vy hoặc .sol), ví dụ load_dev("access", "Vuln_Treasury", usdc.address)."""
+    return DATASET.load(group, name, *args, **kwargs)
 
 
-def load_attacker(name, *args):
-    """Triển khai tests/dataset/attackers/<name>.vy."""
-    return boa.load(ATTACKERS / f"{name}.vy", *args)
+def load_attacker(name, *args, **kwargs):
+    """Triển khai tests/dataset/attackers/<name> (.vy hoặc .sol)."""
+    return deploy(resolve_source(ATTACKERS, name), *args, **kwargs)
