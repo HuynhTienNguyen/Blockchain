@@ -1,0 +1,9 @@
+# RQ1. Phân tích tĩnh và phân tích động phát hiện được những lớp lỗi nào?
+
+**Câu hỏi:** Với từng lớp lỗi, phân tích tĩnh phát hiện được bao nhiêu (độ phủ) và báo nhầm bao nhiêu; phân tích động thì sao; lớp nào chỉ một phía thấy được.
+
+**Dùng lại:** `core.dataset.Dataset` (nhãn), `core.static` (cảnh báo tĩnh), `core.dynamic` (fuzzer ngẫu nhiên).
+
+**Sẽ có:**
+- `run_rq1.py`: chạy analyzer tĩnh và fuzzer trên mọi contract của `dataset/dev`, so với `labels.csv`.
+- `results/`: bảng báo đúng / báo nhầm / bỏ sót theo lớp lỗi (CSV) + biểu đồ.

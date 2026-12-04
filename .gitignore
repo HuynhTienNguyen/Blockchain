@@ -1,0 +1,20 @@
+# Môi trường Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.hypothesis/
+*.egg-info/
+
+# Mã gốc tải về khi cần (python -m core.dataset fetch), không đưa lên repo
+dataset/upstream/
+
+# Kết quả trung gian (kết quả cuối dạng CSV/PNG trong rqX/results/ vẫn được commit)
+rq*/results/tmp/
+*.log
+
+# Editor / hệ điều hành / ghi chú cá nhân
+.vscode/
+.idea/
+.obsidian/
+.DS_Store

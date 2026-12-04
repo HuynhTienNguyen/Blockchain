@@ -1,0 +1,10 @@
+[project]
+name = "defi-static-guided-analysis"
+version = "0.1.0"
+description = "Phát hiện lỗ hổng contract DeFi (Vyper) bằng phân tích tĩnh định hướng thực thi động"
+requires-python = ">=3.12,<3.13"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"
