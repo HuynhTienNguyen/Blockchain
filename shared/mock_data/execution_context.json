@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "case_id": "DEMO01",
+  "run_id": "RUN001",
+  "sequence_id": "SEQ001",
+  "mode": "dynamic",
+  "random_seed": 42,
+  "initial_state_id": "FIXTURE_DEMO01_V1",
+  "sequence_length": 1,
+  "execution_status": "completed",
+  "successful_calls": 1,
+  "reverted_calls": 0,
+  "execution_time_ms": 100,
+  "trace_ref": null,
+  "state_before": {
+    "Counter.value": 0
+  },
+  "step_results": [
+    {
+      "step_index": 1,
+      "function_id": "Counter.increment()",
+      "args": [],
+      "sender": "0x0000000000000000000000000000000000000001",
+      "value": 0,
+      "status": "success",
+      "state_before": {
+        "Counter.value": 0
+      },
+      "state_after": {
+        "Counter.value": 1
+      },
+      "trace_ref": null
+    }
+  ],
+  "state_after": {
+    "Counter.value": 1
+  }
+}

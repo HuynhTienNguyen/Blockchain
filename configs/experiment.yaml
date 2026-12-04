@@ -1,0 +1,33 @@
+# Cấu hình thực nghiệm dự kiến — cố định sau pilot, trước benchmark chính thức
+schema_version: "1.0"
+
+environment:
+  backend: titanoboa
+  anvil:
+    rpc_url: "http://127.0.0.1:8545"
+    chain_id: 31337
+    note: "chỉ đối chiếu"
+
+experiment:
+  dataset_split: dev
+  modes: [static, dynamic, hybrid]
+  random_seeds: [42, 123, 456, 789, 2026]
+  runs_per_dynamic_mode: 5
+  max_sequences: 1000
+  max_sequence_length: 5
+  timeout_seconds: 60
+  reset_state_per_sequence: true
+  stop_on: first_limit_reached
+
+metrics:
+  - tp
+  - fp
+  - fn
+  - precision
+  - recall
+  - f1
+  - function_coverage
+  - time_to_first_detection_s
+  - total_time_s
+  - static_time_s
+  - successful_call_rate
