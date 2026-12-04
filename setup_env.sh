@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Thiết lập toàn bộ môi trường cho đồ án.
 # Cách chạy (bash, zsh hay fish đều được):   bash setup_env.sh [--fetch-upstream]
-#   --fetch-upstream : tải thêm mã gốc Solidity của DeFiVulnLabs vào dataset/upstream/ (chỉ để tham khảo)
+#   --fetch-upstream : tải mã gốc (DeFiVulnLabs, Damn Vulnerable DeFi) đúng commit ghim vào dataset/upstream/ (để đối chiếu)
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -29,8 +29,8 @@ echo "==> 3/4 Cài solc, kiểm tra trình biên dịch và hạ tầng dùng ch
 "$VENV/bin/python" -m pytest -q tests/test_common.py tests/test_hybrid.py
 
 if [ "${1:-}" = "--fetch-upstream" ]; then
-    echo "==> 4/4 Tải mã gốc DeFiVulnLabs"
-    "$VENV/bin/python" -m core.dataset fetch
+    echo "==> 4/4 Tải mã gốc theo dataset/sources.json"
+    "$VENV/bin/python" -m core.datapipe fetch
 else
     echo "==> 4/4 Bỏ qua tải mã gốc (thêm --fetch-upstream nếu cần)"
 fi

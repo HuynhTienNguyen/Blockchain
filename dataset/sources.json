@@ -1,0 +1,27 @@
+{
+  "sources": [
+    {
+      "id": "defivulnlabs",
+      "name": "DeFiVulnLabs",
+      "url": "https://github.com/SunWeb3Sec/DeFiVulnLabs",
+      "commit": "f61f6ee5c3f89eb7685030647f8df19997596f8b",
+      "sparse": ["src/test"],
+      "unit": "file",
+      "pattern": "src/test/*.sol",
+      "use": "dev",
+      "note": "Mỗi lỗi là một file Foundry test ngắn, tự chứa (contract có lỗi + kịch bản tấn công). Nguồn của tập dev."
+    },
+    {
+      "id": "dvdf",
+      "name": "Damn Vulnerable DeFi v4",
+      "url": "https://github.com/theredguild/damn-vulnerable-defi",
+      "commit": "64fddf9f96de2782f8868898d68673acb295119c",
+      "sparse": ["src", "test"],
+      "unit": "dir",
+      "pattern": "src/*/",
+      "test_pattern": "test/{name}/*.t.sol",
+      "use": "heldout",
+      "note": "Mỗi thử thách là một thư mục giao thức nhỏ (nhiều contract). Chỉ dùng cho tập heldout, để tách nguồn với dev."
+    }
+  ]
+}

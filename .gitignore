@@ -6,7 +6,7 @@ __pycache__/
 .hypothesis/
 *.egg-info/
 
-# Mã gốc tải về khi cần (python -m core.dataset fetch), không đưa lên repo
+# Mã gốc tải về khi cần (python -m core.datapipe fetch), không đưa lên repo
 dataset/upstream/
 
 # Trình biên dịch solc tải về (python -m core.compiler install)

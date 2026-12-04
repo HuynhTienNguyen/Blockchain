@@ -1,0 +1,1230 @@
+{
+  "manifest_version": 1,
+  "dataset_version": "1d836989070a",
+  "n_samples": 46,
+  "entries": [
+    {
+      "split": "dev",
+      "file": "access/Fixed_Treasury.sol",
+      "role": "sample",
+      "lang": "solidity",
+      "vulnerable": false,
+      "rq1_classes": [
+        "ngon_ngu_evm"
+      ],
+      "compiler": "solidity 0.8.28",
+      "functions": [
+        "constructor(address)",
+        "owner()",
+        "setOwner(address)",
+        "token()",
+        "withdrawAll(address)"
+      ],
+      "sha256": "17bb6564de97f7bc56a6fc67478cc0bce04a2f8379be29f7543d783ee5608b0e",
+      "verified": true
+    },
+    {
+      "split": "dev",
+      "file": "access/Fixed_Treasury.vy",
+      "role": "sample",
+      "lang": "vyper",
+      "vulnerable": false,
+      "rq1_classes": [
+        "ngon_ngu_evm"
+      ],
+      "compiler": "vyper 0.4.3",
+      "functions": [
+        "constructor(address)",
+        "owner()",
+        "setOwner(address)",
+        "token()",
+        "withdrawAll(address)"
+      ],
+      "sha256": "2cd81b964ea1e82355b359d3ee146b1a7465204d2281f1d831832d7bb933fce5",
+      "verified": true
+    },
+    {
+      "split": "dev",
+      "file": "access/Vuln_Treasury.sol",
+      "role": "sample",
+      "lang": "solidity",
+      "vulnerable": true,
+      "rq1_classes": [
+        "ngon_ngu_evm"
+      ],
+      "compiler": "solidity 0.8.28",
+      "functions": [
+        "constructor(address)",
+        "owner()",
+        "setOwner(address)",
+        "token()",
+        "withdrawAll(address)"
+      ],
+      "sha256": "946341ada557acdbe1e74354cf098f91995bff89ba5fcc2704da34b81eaa3d60",
+      "verified": true
+    },
+    {
+      "split": "dev",
+      "file": "access/Vuln_Treasury.vy",
+      "role": "sample",
+      "lang": "vyper",
+      "vulnerable": true,
+      "rq1_classes": [
+        "ngon_ngu_evm"
+      ],
+      "compiler": "vyper 0.4.3",
+      "functions": [
+        "constructor(address)",
+        "owner()",
+        "setOwner(address)",
+        "token()",
+        "withdrawAll(address)"
+      ],
+      "sha256": "9e08cc39a9a0f124932121c7624c688d9166d805d1cec22f43b1de1c1606c380",
+      "verified": true
+    },
+    {
+      "split": "dev",
+      "file": "arith/Fixed_CreditLine.sol",
+      "role": "sample",
+      "lang": "solidity",
+      "vulnerable": false,
+      "rq1_classes": [
+        "so_hoc"
+      ],
+      "compiler": "solidity 0.8.28",
+      "functions": [
+        "LTV_BPS()",
+        "PRICE()",
+        "borrow(uint256)",
+        "collateral(address)",
+        "constructor(address,address)",
+        "debt(address)",
+        "depositCollateral(uint256)",
+        "repay(uint256)",
+        "usdc()",
+        "weth()",
+        "withdrawCollateral(uint256)"
+      ],
+      "sha256": "bfe885e9368c71d228b4174f00e6fc8d961e4faac765190ac6b9dc063364978f",
+      "verified": true
+    },
+    {
+      "split": "dev",
+      "file": "arith/Fixed_TimeLock.sol",
+      "role": "sample",
+      "lang": "solidity",
+      "vulnerable": false,
+      "rq1_classes": [
+        "so_hoc"
+      ],
+      "compiler": "solidity 0.7.6",
+      "functions": [
+        "balances(address)",
+        "deposit()",
+        "increaseLockTime(uint256)",
+        "lockTime(address)",
+        "withdraw()"
+      ],
+      "sha256": "36e748229b86e5e9a4a4b7452107f662a65413d92c733e84d82a9a4100fe872d",
+      "verified": true
+    },
+    {
+      "split": "dev",
+      "file": "arith/Vuln_CreditLine.sol",
+      "role": "sample",
+      "lang": "solidity",
+      "vulnerable": true,
+      "rq1_classes": [
+        "so_hoc"
+      ],
+      "compiler": "solidity 0.8.28",
+      "functions": [
+        "LTV_BPS()",
+        "PRICE()",
+        "borrow(uint256)",
+        "collateral(address)",
+        "constructor(address,address)",
+        "debt(address)",
+        "depositCollateral(uint256)",
+        "repay(uint256)",
+        "usdc()",
+        "weth()",
+        "withdrawCollateral(uint256)"
+      ],
+      "sha256": "46b3a779eb905ac26e387469a43d9d337bdcda5db16ae3359d8c51036e99344e",
+      "verified": true
+    },
+    {
+      "split": "dev",
+      "file": "arith/Vuln_TimeLock.sol",
+      "role": "sample",
+      "lang": "solidity",
+      "vulnerable": true,
+      "rq1_classes": [
+        "so_hoc"
+      ],
+      "compiler": "solidity 0.7.6",
+      "functions": [
+        "balances(address)",
+        "deposit()",
+        "increaseLockTime(uint256)",
+        "lockTime(address)",
+        "withdraw()"
+      ],
+      "sha256": "628b6e9f0e7581c68e98b40b191a5ba8630cab4a62cb14a1e0901fd9389f9171",
+      "verified": true
+    },
+    {
+      "split": "dev",
+      "file": "composability/Fixed_FeeVault.vy",
+      "role": "sample",
+      "lang": "vyper",
+      "vulnerable": false,
+      "rq1_classes": [
+        "lap_ghep",
+        "so_hoc"
+      ],
+      "compiler": "vyper 0.4.3",
+      "functions": [
+        "balanceOf(address)",
+        "constructor(address)",
+        "deposit(uint256)",
+        "token()",
+        "totalDeposits()",
+        "withdraw(uint256)"
+      ],
+      "sha256": "dae61c457332c500736cea47b1690099ea6adeb0786eee799de002e7656aa789",
+      "verified": true
+    },
+    {
+      "split": "dev",
+      "file": "composability/Fixed_Leverage.vy",
+      "role": "sample",
+      "lang": "vyper",
+      "vulnerable": false,
+      "rq1_classes": [
+        "lap_ghep",
+        "lien_contract",
+        "ngon_ngu_evm"
+      ],
+      "compiler": "vyper 0.4.3",
+      "functions": [
+        "constructor(address,address)",
+        "lender()",
+        "onFlashLoan(address,uint256,uint256,bytes)",
+        "owner()",
+        "run(uint256,address,uint256)",
+        "token()"
+      ],
+      "sha256": "c19656cb4c855d284ce1efbc77131a983f73f5e2eda4762caba19c1777011006",
+      "verified": true
+    },
+    {
+      "split": "dev",
+      "file": "composability/Vuln_FeeVault.vy",
+      "role": "sample",
+      "lang": "vyper",
+      "vulnerable": true,
+      "rq1_classes": [
+        "lap_ghep",
+        "so_hoc"
+      ],
+      "compiler": "vyper 0.4.3",
+      "functions": [
+        "balanceOf(address)",
+        "constructor(address)",
+        "deposit(uint256)",
+        "token()",
+        "totalDeposits()",
+        "withdraw(uint256)"
+      ],
+      "sha256": "b544122fdc99208f135d18479133290de8fb02c0b979faf210b16053d84fde0d",
+      "verified": true
+    },
+    {
+      "split": "dev",
+      "file": "composability/Vuln_Leverage.vy",
+      "role": "sample",
+      "lang": "vyper",
+      "vulnerable": true,
+      "rq1_classes": [
+        "lap_ghep",
+        "lien_contract",
+        "ngon_ngu_evm"
+      ],
+      "compiler": "vyper 0.4.3",
+      "functions": [
+        "constructor(address,address)",
+        "lender()",
+        "onFlashLoan(address,uint256,uint256,bytes)",
+        "owner()",
+        "run(uint256,address,uint256)",
+        "token()"
+      ],
+      "sha256": "9c1bd60c2599312eed8709fa4ac3be0aaf4838e85cb82909cf3c9537fad96c58",
+      "verified": true
+    },
+    {
+      "split": "dev",
+      "file": "flashloan/Fixed_RewardPool.vy",
+      "role": "sample",
+      "lang": "vyper",
+      "vulnerable": false,
+      "rq1_classes": [
+        "kinh_te",
+        "lap_ghep"
+      ],
+      "compiler": "vyper 0.4.3",
+      "functions": [
+        "claim()",
+        "claimed(address)",
+        "constructor(address)",
+        "deposit(uint256)",
+        "fundRewards(uint256)",
+        "rewardPot()",
+        "stake(address)",
+        "token()",
+        "totalStaked()",
+        "withdraw(uint256)"
+      ],
+      "sha256": "f47d1b03c068aab342061f0c3d53fdbc58c986bb3879fcce71968a76bbbc44fa",
+      "verified": true
+    },
+    {
+      "split": "dev",
+      "file": "flashloan/Vuln_RewardPool.vy",
+      "role": "sample",
+      "lang": "vyper",
+      "vulnerable": true,
+      "rq1_classes": [
+        "kinh_te",
+        "lap_ghep"
+      ],
+      "compiler": "vyper 0.4.3",
+      "functions": [
+        "claim()",
+        "claimed(address)",
+        "constructor(address)",
+        "deposit(uint256)",
+        "fundRewards(uint256)",
+        "rewardPot()",
+        "stake(address)",
+        "token()",
+        "totalStaked()",
+        "withdraw(uint256)"
+      ],
+      "sha256": "f48599615b2b2fcce5975bdb8011a0bca38301c62c70dfb82272df08897199b3",
+      "verified": true
+    },
+    {
+      "split": "dev",
+      "file": "governance/Fixed_Council.vy",
+      "role": "sample",
+      "lang": "vyper",
+      "vulnerable": false,
+      "rq1_classes": [
+        "quan_tri",
+        "ngon_ngu_evm"
+      ],
+      "compiler": "vyper 0.4.3",
+      "functions": [
+        "approve(uint256)",
+        "approved(uint256,address)",
+        "constructor(address,address[],uint256)",
+        "execute(uint256)",
+        "isMember(address)",
+        "proposalCount()",
+        "proposals(uint256)",
+        "propose(address,uint256)",
+        "queue(uint256)",
+        "threshold()",
+        "treasuryToken()"
+      ],
+      "sha256": "d28064db77492d86f024ead4b2a1dde970546feafcd960234903ed34537e2593",
+      "verified": true
+    },
+    {
+      "split": "dev",
+      "file": "governance/Fixed_Governor.vy",
+      "role": "sample",
+      "lang": "vyper",
+      "vulnerable": false,
+      "rq1_classes": [
+        "quan_tri",
+        "trang_thai"
+      ],
+      "compiler": "vyper 0.4.3",
+      "functions": [
+        "constructor(address,address)",
+        "deposit(uint256)",
+        "deposits(address)",
+        "execute(uint256)",
+        "govToken()",
+        "hasVoted(uint256,address)",
+        "proposalCount()",
+        "proposals(uint256)",
+        "propose(address,uint256)",
+        "treasuryToken()",
+        "vote(uint256)",
+        "withdraw(uint256)"
+      ],
+      "sha256": "6482008e30af7202f39a909b6972b58f8b9dac2b0f9b1eec0eb3790ae49de038",
+      "verified": true
+    },
+    {
+      "split": "dev",
+      "file": "governance/Vuln_Council.vy",
+      "role": "sample",
+      "lang": "vyper",
+      "vulnerable": true,
+      "rq1_classes": [
+        "quan_tri",
+        "ngon_ngu_evm"
+      ],
+      "compiler": "vyper 0.4.3",
+      "functions": [
+        "approve(uint256)",
+        "approved(uint256,address)",
+        "constructor(address,address[],uint256)",
+        "execute(uint256)",
+        "isMember(address)",
+        "proposalCount()",
+        "proposals(uint256)",
+        "propose(address,uint256)",
+        "queue(uint256)",
+        "threshold()",
+        "treasuryToken()"
+      ],
+      "sha256": "f6389ea2cd05cecae0dd107828f1bac5e8335cc91f77bfff45cb74de2f2f5fee",
+      "verified": true
+    },
+    {
+      "split": "dev",
+      "file": "governance/Vuln_Governor.vy",
+      "role": "sample",
+      "lang": "vyper",
+      "vulnerable": true,
+      "rq1_classes": [
+        "quan_tri",
+        "trang_thai"
+      ],
+      "compiler": "vyper 0.4.3",
+      "functions": [
+        "constructor(address,address)",
+        "deposit(uint256)",
+        "deposits(address)",
+        "execute(uint256)",
+        "govToken()",
+        "hasVoted(uint256,address)",
+        "proposalCount()",
+        "proposals(uint256)",
+        "propose(address,uint256)",
+        "treasuryToken()",
+        "vote(uint256)",
+        "withdraw(uint256)"
+      ],
+      "sha256": "82aee166e07b1441e7c7d453a1affe5039681495463d855c7fcbba3261266444",
+      "verified": true
+    },
+    {
+      "split": "dev",
+      "file": "inflation/Fixed_Vault.vy",
+      "role": "sample",
+      "lang": "vyper",
+      "vulnerable": false,
+      "rq1_classes": [
+        "so_hoc",
+        "kinh_te"
+      ],
+      "compiler": "vyper 0.4.3",
+      "functions": [
+        "asset()",
+        "balanceOf(address)",
+        "constructor(address)",
+        "convertToAssets(uint256)",
+        "convertToShares(uint256)",
+        "deposit(uint256)",
+        "redeem(uint256)",
+        "totalAssets()",
+        "totalSupply()"
+      ],
+      "sha256": "618fc09fbe7762d2b44ded47e83032fb083b1fb3f24db721ffbd99800e62c9a0",
+      "verified": true
+    },
+    {
+      "split": "dev",
+      "file": "inflation/Vuln_Vault.vy",
+      "role": "sample",
+      "lang": "vyper",
+      "vulnerable": true,
+      "rq1_classes": [
+        "so_hoc",
+        "kinh_te"
+      ],
+      "compiler": "vyper 0.4.3",
+      "functions": [
+        "asset()",
+        "balanceOf(address)",
+        "constructor(address)",
+        "convertToAssets(uint256)",
+        "convertToShares(uint256)",
+        "deposit(uint256)",
+        "redeem(uint256)",
+        "totalAssets()",
+        "totalSupply()"
+      ],
+      "sha256": "b95a354bb80604ccc64330ea83d5c5b4e6798307d0e091dffff11be07b665294",
+      "verified": true
+    },
+    {
+      "split": "dev",
+      "file": "oracle/Fixed_FeedLending.vy",
+      "role": "sample",
+      "lang": "vyper",
+      "vulnerable": false,
+      "rq1_classes": [
+        "nguon_gia"
+      ],
+      "compiler": "vyper 0.4.3",
+      "functions": [
+        "borrow(uint256)",
+        "collateral(address)",
+        "constructor(address,address,address)",
+        "debt(address)",
+        "depositCollateral(uint256)",
+        "feed()",
+        "maxBorrow(address)",
+        "repay(uint256)",
+        "usdc()",
+        "weth()"
+      ],
+      "sha256": "279a6ae2db7ca56d4e96041f1333468166fb85d9eb524eaf87330bf281d3798c",
+      "verified": true
+    },
+    {
+      "split": "dev",
+      "file": "oracle/Fixed_SpotLending.vy",
+      "role": "sample",
+      "lang": "vyper",
+      "vulnerable": false,
+      "rq1_classes": [
+        "nguon_gia",
+        "kinh_te"
+      ],
+      "compiler": "vyper 0.4.3",
+      "functions": [
+        "amm()",
+        "borrow(uint256)",
+        "collateral(address)",
+        "constructor(address,address,address)",
+        "debt(address)",
+        "depositCollateral(uint256)",
+        "maxBorrow(address)",
+        "repay(uint256)",
+        "usdc()",
+        "weth()"
+      ],
+      "sha256": "b4cb5dcb17913836fe6c5e9859fc78c3f4bc9afdcd1507f916820ddf1d9978a4",
+      "verified": true
+    },
+    {
+      "split": "dev",
+      "file": "oracle/Vuln_FeedLending.vy",
+      "role": "sample",
+      "lang": "vyper",
+      "vulnerable": true,
+      "rq1_classes": [
+        "nguon_gia"
+      ],
+      "compiler": "vyper 0.4.3",
+      "functions": [
+        "borrow(uint256)",
+        "collateral(address)",
+        "constructor(address,address,address)",
+        "debt(address)",
+        "depositCollateral(uint256)",
+        "feed()",
+        "maxBorrow(address)",
+        "repay(uint256)",
+        "usdc()",
+        "weth()"
+      ],
+      "sha256": "ced217ab34a9ce6382c53569795cf0cd959abea03a8f183a1e2adeaca19f9727",
+      "verified": true
+    },
+    {
+      "split": "dev",
+      "file": "oracle/Vuln_SpotLending.vy",
+      "role": "sample",
+      "lang": "vyper",
+      "vulnerable": true,
+      "rq1_classes": [
+        "nguon_gia",
+        "kinh_te"
+      ],
+      "compiler": "vyper 0.4.3",
+      "functions": [
+        "amm()",
+        "borrow(uint256)",
+        "collateral(address)",
+        "constructor(address,address,address)",
+        "debt(address)",
+        "depositCollateral(uint256)",
+        "maxBorrow(address)",
+        "repay(uint256)",
+        "usdc()",
+        "weth()"
+      ],
+      "sha256": "ca5178bc96762409e5fb7439c67efc118f0bdd36a648e5206594ad1cf63d0d21",
+      "verified": true
+    },
+    {
+      "split": "dev",
+      "file": "reentrancy/Fixed_Bank.vy",
+      "role": "sample",
+      "lang": "vyper",
+      "vulnerable": false,
+      "rq1_classes": [
+        "ngon_ngu_evm",
+        "trang_thai"
+      ],
+      "compiler": "vyper 0.4.3",
+      "functions": [
+        "balances(address)",
+        "deposit()",
+        "withdraw(uint256)"
+      ],
+      "sha256": "4cc2d81ee8769734eeb77df9b362a249b0ca46142a759e49a439b82e7ec95e2a",
+      "verified": true
+    },
+    {
+      "split": "dev",
+      "file": "reentrancy/Fixed_EthVault.vy",
+      "role": "sample",
+      "lang": "vyper",
+      "vulnerable": false,
+      "rq1_classes": [
+        "trang_thai",
+        "lien_contract"
+      ],
+      "compiler": "vyper 0.4.3",
+      "functions": [
+        "balanceOf(address)",
+        "constructor()",
+        "deposit()",
+        "lender()",
+        "locked(address)",
+        "owner()",
+        "setLender(address)",
+        "setLock(address,bool)",
+        "withdraw(uint256)"
+      ],
+      "sha256": "d9b8f02282ef24332d8aada9bf3dc27e4fd2cba7f9ba449959c0f93dc0c5a202",
+      "verified": true
+    },
+    {
+      "split": "dev",
+      "file": "reentrancy/VaultLender.vy",
+      "role": "support",
+      "lang": "vyper",
+      "vulnerable": false,
+      "rq1_classes": [
+        "trang_thai",
+        "lien_contract"
+      ],
+      "compiler": "vyper 0.4.3",
+      "functions": [
+        "borrow(uint256)",
+        "constructor(address,address)",
+        "debt(address)",
+        "repay()",
+        "usdc()",
+        "vault()"
+      ],
+      "sha256": "7bde1ec792bb7b953941bd4ae91d2bd7ec364bb09a712e854d405670952a887e",
+      "verified": null
+    },
+    {
+      "split": "dev",
+      "file": "reentrancy/Vuln_Bank.vy",
+      "role": "sample",
+      "lang": "vyper",
+      "vulnerable": true,
+      "rq1_classes": [
+        "ngon_ngu_evm",
+        "trang_thai"
+      ],
+      "compiler": "vyper 0.4.3",
+      "functions": [
+        "balances(address)",
+        "deposit()",
+        "withdraw(uint256)"
+      ],
+      "sha256": "f26eacd34fe0f39e026cf929722b963d664e6899bfbd260fdbcf97cea83a2d5c",
+      "verified": true
+    },
+    {
+      "split": "dev",
+      "file": "reentrancy/Vuln_EthVault.vy",
+      "role": "sample",
+      "lang": "vyper",
+      "vulnerable": true,
+      "rq1_classes": [
+        "trang_thai",
+        "lien_contract"
+      ],
+      "compiler": "vyper 0.4.3",
+      "functions": [
+        "balanceOf(address)",
+        "constructor()",
+        "deposit()",
+        "lender()",
+        "locked(address)",
+        "owner()",
+        "setLender(address)",
+        "setLock(address,bool)",
+        "withdraw(uint256)"
+      ],
+      "sha256": "60720aeb24112d6459753911c2bd2391c773124ae44511f07153ae5cb392adef",
+      "verified": true
+    },
+    {
+      "split": "dev",
+      "file": "rounding/Fixed_RoundingVault.vy",
+      "role": "sample",
+      "lang": "vyper",
+      "vulnerable": false,
+      "rq1_classes": [
+        "so_hoc"
+      ],
+      "compiler": "vyper 0.4.3",
+      "functions": [
+        "asset()",
+        "balanceOf(address)",
+        "constructor(address)",
+        "deposit(uint256)",
+        "harvest(uint256)",
+        "owner()",
+        "totalAssets()",
+        "totalSupply()",
+        "withdraw(uint256)"
+      ],
+      "sha256": "b79ff63db719e3ce2f6c3e03decae630c6da23d1be519742e699c2bda00eb79f",
+      "verified": true
+    },
+    {
+      "split": "dev",
+      "file": "rounding/Vuln_RoundingVault.vy",
+      "role": "sample",
+      "lang": "vyper",
+      "vulnerable": true,
+      "rq1_classes": [
+        "so_hoc"
+      ],
+      "compiler": "vyper 0.4.3",
+      "functions": [
+        "asset()",
+        "balanceOf(address)",
+        "constructor(address)",
+        "deposit(uint256)",
+        "harvest(uint256)",
+        "owner()",
+        "totalAssets()",
+        "totalSupply()",
+        "withdraw(uint256)"
+      ],
+      "sha256": "70c3dfb6c5d7d04798e7ea4b4b90f4493a714a5163e64cb01264c59b66777754",
+      "verified": true
+    },
+    {
+      "split": "dev",
+      "file": "slippage/Fixed_Zapper.vy",
+      "role": "sample",
+      "lang": "vyper",
+      "vulnerable": false,
+      "rq1_classes": [
+        "kinh_te",
+        "lap_ghep"
+      ],
+      "compiler": "vyper 0.4.3",
+      "functions": [
+        "amm()",
+        "constructor(address,address,address)",
+        "usdc()",
+        "weth()",
+        "zap(uint256,uint256)"
+      ],
+      "sha256": "c5ba06749f18fb3dc5e1c12462b41a0777890c5ccf27a265fbc304a31a70f777",
+      "verified": true
+    },
+    {
+      "split": "dev",
+      "file": "slippage/Vuln_Zapper.vy",
+      "role": "sample",
+      "lang": "vyper",
+      "vulnerable": true,
+      "rq1_classes": [
+        "kinh_te",
+        "lap_ghep"
+      ],
+      "compiler": "vyper 0.4.3",
+      "functions": [
+        "amm()",
+        "constructor(address,address,address)",
+        "usdc()",
+        "weth()",
+        "zap(uint256,uint256)"
+      ],
+      "sha256": "fdd7ff3fe4387b1f334b2a42b260083ab56c19f596abe82c9f6af8259e2e1e3e",
+      "verified": true
+    },
+    {
+      "split": "dev",
+      "file": "state/Fixed_Escrow.sol",
+      "role": "sample",
+      "lang": "solidity",
+      "vulnerable": false,
+      "rq1_classes": [
+        "trang_thai"
+      ],
+      "compiler": "solidity 0.8.28",
+      "functions": [
+        "constructor(address)",
+        "isOperator(uint256,address)",
+        "open(uint256,uint256)",
+        "orderOf(uint256)",
+        "setOperator(uint256,address)",
+        "token()",
+        "withdrawTo(uint256,address)"
+      ],
+      "sha256": "2c8f2ff6b6a491a8ea5acf6155aa3a51a56fd10375371d605de50a808eeebc01",
+      "verified": true
+    },
+    {
+      "split": "dev",
+      "file": "state/Fixed_SelfTransferBank.sol",
+      "role": "sample",
+      "lang": "solidity",
+      "vulnerable": false,
+      "rq1_classes": [
+        "trang_thai",
+        "so_hoc"
+      ],
+      "compiler": "solidity 0.8.28",
+      "functions": [
+        "balanceOf(address)",
+        "constructor(address)",
+        "deposit(uint256)",
+        "token()",
+        "transfer(address,uint256)",
+        "withdraw(uint256)"
+      ],
+      "sha256": "9badce6f31eb2c5f6da0579e52921e7764c961ce5a781a91c0625fd60ddaa3b4",
+      "verified": true
+    },
+    {
+      "split": "dev",
+      "file": "state/Vuln_Escrow.sol",
+      "role": "sample",
+      "lang": "solidity",
+      "vulnerable": true,
+      "rq1_classes": [
+        "trang_thai"
+      ],
+      "compiler": "solidity 0.8.28",
+      "functions": [
+        "constructor(address)",
+        "isOperator(uint256,address)",
+        "open(uint256,uint256)",
+        "orderOf(uint256)",
+        "setOperator(uint256,address)",
+        "token()",
+        "withdrawTo(uint256,address)"
+      ],
+      "sha256": "4d01be174924200eabadd5c67e1cad00b9839838d7d8cf7a031add5fd39dd3aa",
+      "verified": true
+    },
+    {
+      "split": "dev",
+      "file": "state/Vuln_SelfTransferBank.sol",
+      "role": "sample",
+      "lang": "solidity",
+      "vulnerable": true,
+      "rq1_classes": [
+        "trang_thai",
+        "so_hoc"
+      ],
+      "compiler": "solidity 0.8.28",
+      "functions": [
+        "balanceOf(address)",
+        "constructor(address)",
+        "deposit(uint256)",
+        "token()",
+        "transfer(address,uint256)",
+        "withdraw(uint256)"
+      ],
+      "sha256": "84a30255e1f63a09cf7fe580ff715dde6fa4abb64b31d476c2322239772d6e62",
+      "verified": true
+    },
+    {
+      "split": "dev",
+      "file": "unchecked/Fixed_Exchange.vy",
+      "role": "sample",
+      "lang": "vyper",
+      "vulnerable": false,
+      "rq1_classes": [
+        "ngon_ngu_evm"
+      ],
+      "compiler": "vyper 0.4.3",
+      "functions": [
+        "buy(uint256)",
+        "collect()",
+        "constructor(address,address)",
+        "owner()",
+        "usdc()",
+        "weth()"
+      ],
+      "sha256": "0d870ea2fd581c879a33e9ea5fd6aa8faa99d847d0bebedff1d316f20e4e770a",
+      "verified": true
+    },
+    {
+      "split": "dev",
+      "file": "unchecked/Fixed_TokenVault.sol",
+      "role": "sample",
+      "lang": "solidity",
+      "vulnerable": false,
+      "rq1_classes": [
+        "ngon_ngu_evm",
+        "lap_ghep"
+      ],
+      "compiler": "solidity 0.8.28",
+      "functions": [
+        "balanceOf(address)",
+        "constructor(address)",
+        "deposit(uint256)",
+        "token()",
+        "withdraw(uint256)"
+      ],
+      "sha256": "14fd50cc0802c3c00c7b876c9d8664883bbc8c4e73d4584f74df24c12b93bfdf",
+      "verified": true
+    },
+    {
+      "split": "dev",
+      "file": "unchecked/Vuln_Exchange.vy",
+      "role": "sample",
+      "lang": "vyper",
+      "vulnerable": true,
+      "rq1_classes": [
+        "ngon_ngu_evm"
+      ],
+      "compiler": "vyper 0.4.3",
+      "functions": [
+        "buy(uint256)",
+        "collect()",
+        "constructor(address,address)",
+        "owner()",
+        "usdc()",
+        "weth()"
+      ],
+      "sha256": "ca56e3e387f441dc702e43ccc43ae00584fe2878fa6e542b74baf789296049b6",
+      "verified": true
+    },
+    {
+      "split": "dev",
+      "file": "unchecked/Vuln_TokenVault.sol",
+      "role": "sample",
+      "lang": "solidity",
+      "vulnerable": true,
+      "rq1_classes": [
+        "ngon_ngu_evm",
+        "lap_ghep"
+      ],
+      "compiler": "solidity 0.8.28",
+      "functions": [
+        "balanceOf(address)",
+        "constructor(address)",
+        "deposit(uint256)",
+        "token()",
+        "withdraw(uint256)"
+      ],
+      "sha256": "fd80b6a04f8f3aa6eccf7866697784dcb699206ea14bc66572c335a927f10362",
+      "verified": true
+    },
+    {
+      "split": "heldout",
+      "file": "freerider/FreeRiderNFT.sol",
+      "role": "support",
+      "lang": "solidity",
+      "vulnerable": false,
+      "rq1_classes": [
+        "ngon_ngu_evm",
+        "trang_thai",
+        "kinh_te"
+      ],
+      "compiler": "solidity 0.8.28",
+      "functions": [
+        "approve(address,uint256)",
+        "constructor()",
+        "getApproved(uint256)",
+        "isApprovedForAll(address,address)",
+        "mint(address,uint256)",
+        "minter()",
+        "ownerOf(uint256)",
+        "setApprovalForAll(address,bool)",
+        "transferFrom(address,address,uint256)"
+      ],
+      "sha256": "f7d0dfabd0d8aba52d64e753a725475f6d5286c1ec122504a723bfb30211461b",
+      "verified": null
+    },
+    {
+      "split": "heldout",
+      "file": "freerider/Vuln_Marketplace.sol",
+      "role": "sample",
+      "lang": "solidity",
+      "vulnerable": true,
+      "rq1_classes": [
+        "ngon_ngu_evm",
+        "trang_thai",
+        "kinh_te"
+      ],
+      "compiler": "solidity 0.8.28",
+      "functions": [
+        "buyMany(uint256[])",
+        "constructor(address)",
+        "offerMany(uint256[],uint256[])",
+        "offers(uint256)",
+        "offersCount()",
+        "token()"
+      ],
+      "sha256": "164d091de775d46681f9d01346e1bd3fd3d324a9927ca0f53ae8b2feafed354a",
+      "verified": true
+    },
+    {
+      "split": "heldout",
+      "file": "puppet/Vuln_PuppetPool.vy",
+      "role": "sample",
+      "lang": "vyper",
+      "vulnerable": true,
+      "rq1_classes": [
+        "nguon_gia",
+        "kinh_te"
+      ],
+      "compiler": "vyper 0.4.3",
+      "functions": [
+        "borrow(uint256,address)",
+        "calculateDepositRequired(uint256)",
+        "constructor(address,address,address)",
+        "deposits(address)",
+        "pair()",
+        "token()",
+        "weth()"
+      ],
+      "sha256": "278c1f5781127b49959f5f6d69472559bf63e54470db1e5df90be85130ac9da6",
+      "verified": true
+    },
+    {
+      "split": "heldout",
+      "file": "selfie/SelfiePool.vy",
+      "role": "support",
+      "lang": "vyper",
+      "vulnerable": false,
+      "rq1_classes": [
+        "quan_tri",
+        "kinh_te",
+        "lap_ghep"
+      ],
+      "compiler": "vyper 0.4.3",
+      "functions": [
+        "constructor(address,address)",
+        "emergencyExit(address)",
+        "flashLoan(address,uint256,bytes)",
+        "governance()",
+        "token()"
+      ],
+      "sha256": "3f6ca104efe78e472184a859c19773d4c00b299608675a45ab8df5c44e1c2220",
+      "verified": null
+    },
+    {
+      "split": "heldout",
+      "file": "selfie/Vuln_SimpleGovernance.vy",
+      "role": "sample",
+      "lang": "vyper",
+      "vulnerable": true,
+      "rq1_classes": [
+        "quan_tri",
+        "kinh_te",
+        "lap_ghep"
+      ],
+      "compiler": "vyper 0.4.3",
+      "functions": [
+        "actionCounter()",
+        "actions(uint256)",
+        "constructor(address)",
+        "executeAction(uint256)",
+        "queueAction(address,bytes)",
+        "token()"
+      ],
+      "sha256": "aa694ecbd94825a75b00c7c6cf0af0d4865d83a23dc3f28ea7f3e80c2c6b18d0",
+      "verified": true
+    },
+    {
+      "split": "heldout",
+      "file": "sideentrance/Vuln_SideEntrancePool.sol",
+      "role": "sample",
+      "lang": "solidity",
+      "vulnerable": true,
+      "rq1_classes": [
+        "lap_ghep",
+        "trang_thai"
+      ],
+      "compiler": "solidity 0.8.28",
+      "functions": [
+        "balances(address)",
+        "deposit()",
+        "flashLoan(uint256)",
+        "withdraw()"
+      ],
+      "sha256": "f50ae8c19eeb91080cef5ae851353f44e99ea4e69860326ecc80feddd5eb642c",
+      "verified": true
+    },
+    {
+      "split": "heldout",
+      "file": "truster/Vuln_TrusterPool.sol",
+      "role": "sample",
+      "lang": "solidity",
+      "vulnerable": true,
+      "rq1_classes": [
+        "ngon_ngu_evm",
+        "lap_ghep"
+      ],
+      "compiler": "solidity 0.8.28",
+      "functions": [
+        "constructor(address)",
+        "flashLoan(uint256,address,address,bytes)",
+        "token()"
+      ],
+      "sha256": "90f44eae34797a99c356ce3fde5104c107fa978f058590329b5fd7085bbcbfec",
+      "verified": true
+    },
+    {
+      "split": "heldout",
+      "file": "unstoppable/Vuln_UnstoppableVault.vy",
+      "role": "sample",
+      "lang": "vyper",
+      "vulnerable": true,
+      "rq1_classes": [
+        "trang_thai",
+        "so_hoc"
+      ],
+      "compiler": "vyper 0.4.3",
+      "functions": [
+        "asset()",
+        "constructor(address)",
+        "deposit(uint256)",
+        "feeRecipient()",
+        "flashLoan(address,uint256,bytes)",
+        "redeem(uint256)",
+        "shares(address)",
+        "totalAssets()",
+        "totalSupply()"
+      ],
+      "sha256": "adee5b425fd43ab8f106211d236838c65f3c8edcd6d475397b01b3187d2c720f",
+      "verified": true
+    }
+  ],
+  "files": {
+    "dataset/catalog/candidates.csv": "13aa3a4f71a01ed7da0676fa8cf39ec9f2b01d48581e17d57c75aaaa1d42c90c",
+    "dataset/common/ERC20.vy": "da42805ab3594fa6dc5b85543761441a4e1e8a0c4c845f5e1a6303ee35fb6a35",
+    "dataset/common/FeeERC20.vy": "52eab412128526cc8630ce8b6cd47d7fd83690ff6cb778be7f6ce22e0416fd19",
+    "dataset/common/FlashLender.vy": "fa511aa404ed888deefaec0c7f04c1acc550a4bfd3e40d82594c84c9a5fba31b",
+    "dataset/common/MiniAMM.vy": "31afd9a65ad8506e98b91dbde983e59211ccf5d58f0b84a25de806a102dcb47c",
+    "dataset/common/MockPriceFeed.vy": "c674de45bc9634b2824d4f32fbadd7479b567a2d77c6ac14b90edc2ef2ba77d7",
+    "dataset/common/interfaces/IERC20.sol": "ced6a1298477d147eb869ff30b96a3dac1d956404a889ae623abe8e0d6f4ae08",
+    "dataset/common/interfaces/IFlashLender.sol": "c459efae287f6a6917aa5875aedcbc0a899780ad00a90cd844f92c3cc174fc12",
+    "dataset/common/interfaces/IMiniAMM.sol": "9bbdbc2598243445fb081ddd517ef77f05c71bd1b1b0568327ec3d54568262ec",
+    "dataset/dev/access/Fixed_Treasury.sol": "17bb6564de97f7bc56a6fc67478cc0bce04a2f8379be29f7543d783ee5608b0e",
+    "dataset/dev/access/Fixed_Treasury.vy": "2cd81b964ea1e82355b359d3ee146b1a7465204d2281f1d831832d7bb933fce5",
+    "dataset/dev/access/Vuln_Treasury.sol": "946341ada557acdbe1e74354cf098f91995bff89ba5fcc2704da34b81eaa3d60",
+    "dataset/dev/access/Vuln_Treasury.vy": "9e08cc39a9a0f124932121c7624c688d9166d805d1cec22f43b1de1c1606c380",
+    "dataset/dev/arith/Fixed_CreditLine.sol": "bfe885e9368c71d228b4174f00e6fc8d961e4faac765190ac6b9dc063364978f",
+    "dataset/dev/arith/Fixed_TimeLock.sol": "36e748229b86e5e9a4a4b7452107f662a65413d92c733e84d82a9a4100fe872d",
+    "dataset/dev/arith/Vuln_CreditLine.sol": "46b3a779eb905ac26e387469a43d9d337bdcda5db16ae3359d8c51036e99344e",
+    "dataset/dev/arith/Vuln_TimeLock.sol": "628b6e9f0e7581c68e98b40b191a5ba8630cab4a62cb14a1e0901fd9389f9171",
+    "dataset/dev/composability/Fixed_FeeVault.vy": "dae61c457332c500736cea47b1690099ea6adeb0786eee799de002e7656aa789",
+    "dataset/dev/composability/Fixed_Leverage.vy": "c19656cb4c855d284ce1efbc77131a983f73f5e2eda4762caba19c1777011006",
+    "dataset/dev/composability/Vuln_FeeVault.vy": "b544122fdc99208f135d18479133290de8fb02c0b979faf210b16053d84fde0d",
+    "dataset/dev/composability/Vuln_Leverage.vy": "9c1bd60c2599312eed8709fa4ac3be0aaf4838e85cb82909cf3c9537fad96c58",
+    "dataset/dev/flashloan/Fixed_RewardPool.vy": "f47d1b03c068aab342061f0c3d53fdbc58c986bb3879fcce71968a76bbbc44fa",
+    "dataset/dev/flashloan/Vuln_RewardPool.vy": "f48599615b2b2fcce5975bdb8011a0bca38301c62c70dfb82272df08897199b3",
+    "dataset/dev/governance/Fixed_Council.vy": "d28064db77492d86f024ead4b2a1dde970546feafcd960234903ed34537e2593",
+    "dataset/dev/governance/Fixed_Governor.vy": "6482008e30af7202f39a909b6972b58f8b9dac2b0f9b1eec0eb3790ae49de038",
+    "dataset/dev/governance/Vuln_Council.vy": "f6389ea2cd05cecae0dd107828f1bac5e8335cc91f77bfff45cb74de2f2f5fee",
+    "dataset/dev/governance/Vuln_Governor.vy": "82aee166e07b1441e7c7d453a1affe5039681495463d855c7fcbba3261266444",
+    "dataset/dev/inflation/Fixed_Vault.vy": "618fc09fbe7762d2b44ded47e83032fb083b1fb3f24db721ffbd99800e62c9a0",
+    "dataset/dev/inflation/Vuln_Vault.vy": "b95a354bb80604ccc64330ea83d5c5b4e6798307d0e091dffff11be07b665294",
+    "dataset/dev/oracle/Fixed_FeedLending.vy": "279a6ae2db7ca56d4e96041f1333468166fb85d9eb524eaf87330bf281d3798c",
+    "dataset/dev/oracle/Fixed_SpotLending.vy": "b4cb5dcb17913836fe6c5e9859fc78c3f4bc9afdcd1507f916820ddf1d9978a4",
+    "dataset/dev/oracle/Vuln_FeedLending.vy": "ced217ab34a9ce6382c53569795cf0cd959abea03a8f183a1e2adeaca19f9727",
+    "dataset/dev/oracle/Vuln_SpotLending.vy": "ca5178bc96762409e5fb7439c67efc118f0bdd36a648e5206594ad1cf63d0d21",
+    "dataset/dev/reentrancy/Fixed_Bank.vy": "4cc2d81ee8769734eeb77df9b362a249b0ca46142a759e49a439b82e7ec95e2a",
+    "dataset/dev/reentrancy/Fixed_EthVault.vy": "d9b8f02282ef24332d8aada9bf3dc27e4fd2cba7f9ba449959c0f93dc0c5a202",
+    "dataset/dev/reentrancy/VaultLender.vy": "7bde1ec792bb7b953941bd4ae91d2bd7ec364bb09a712e854d405670952a887e",
+    "dataset/dev/reentrancy/Vuln_Bank.vy": "f26eacd34fe0f39e026cf929722b963d664e6899bfbd260fdbcf97cea83a2d5c",
+    "dataset/dev/reentrancy/Vuln_EthVault.vy": "60720aeb24112d6459753911c2bd2391c773124ae44511f07153ae5cb392adef",
+    "dataset/dev/rounding/Fixed_RoundingVault.vy": "b79ff63db719e3ce2f6c3e03decae630c6da23d1be519742e699c2bda00eb79f",
+    "dataset/dev/rounding/Vuln_RoundingVault.vy": "70c3dfb6c5d7d04798e7ea4b4b90f4493a714a5163e64cb01264c59b66777754",
+    "dataset/dev/slippage/Fixed_Zapper.vy": "c5ba06749f18fb3dc5e1c12462b41a0777890c5ccf27a265fbc304a31a70f777",
+    "dataset/dev/slippage/Vuln_Zapper.vy": "fdd7ff3fe4387b1f334b2a42b260083ab56c19f596abe82c9f6af8259e2e1e3e",
+    "dataset/dev/state/Fixed_Escrow.sol": "2c8f2ff6b6a491a8ea5acf6155aa3a51a56fd10375371d605de50a808eeebc01",
+    "dataset/dev/state/Fixed_SelfTransferBank.sol": "9badce6f31eb2c5f6da0579e52921e7764c961ce5a781a91c0625fd60ddaa3b4",
+    "dataset/dev/state/Vuln_Escrow.sol": "4d01be174924200eabadd5c67e1cad00b9839838d7d8cf7a031add5fd39dd3aa",
+    "dataset/dev/state/Vuln_SelfTransferBank.sol": "84a30255e1f63a09cf7fe580ff715dde6fa4abb64b31d476c2322239772d6e62",
+    "dataset/dev/unchecked/Fixed_Exchange.vy": "0d870ea2fd581c879a33e9ea5fd6aa8faa99d847d0bebedff1d316f20e4e770a",
+    "dataset/dev/unchecked/Fixed_TokenVault.sol": "14fd50cc0802c3c00c7b876c9d8664883bbc8c4e73d4584f74df24c12b93bfdf",
+    "dataset/dev/unchecked/Vuln_Exchange.vy": "ca56e3e387f441dc702e43ccc43ae00584fe2878fa6e542b74baf789296049b6",
+    "dataset/dev/unchecked/Vuln_TokenVault.sol": "fd80b6a04f8f3aa6eccf7866697784dcb699206ea14bc66572c335a927f10362",
+    "dataset/heldout/freerider/FreeRiderNFT.sol": "f7d0dfabd0d8aba52d64e753a725475f6d5286c1ec122504a723bfb30211461b",
+    "dataset/heldout/freerider/Vuln_Marketplace.sol": "164d091de775d46681f9d01346e1bd3fd3d324a9927ca0f53ae8b2feafed354a",
+    "dataset/heldout/puppet/Vuln_PuppetPool.vy": "278c1f5781127b49959f5f6d69472559bf63e54470db1e5df90be85130ac9da6",
+    "dataset/heldout/selfie/SelfiePool.vy": "3f6ca104efe78e472184a859c19773d4c00b299608675a45ab8df5c44e1c2220",
+    "dataset/heldout/selfie/Vuln_SimpleGovernance.vy": "aa694ecbd94825a75b00c7c6cf0af0d4865d83a23dc3f28ea7f3e80c2c6b18d0",
+    "dataset/heldout/sideentrance/Vuln_SideEntrancePool.sol": "f50ae8c19eeb91080cef5ae851353f44e99ea4e69860326ecc80feddd5eb642c",
+    "dataset/heldout/truster/Vuln_TrusterPool.sol": "90f44eae34797a99c356ce3fde5104c107fa978f058590329b5fd7085bbcbfec",
+    "dataset/heldout/unstoppable/Vuln_UnstoppableVault.vy": "adee5b425fd43ab8f106211d236838c65f3c8edcd6d475397b01b3187d2c720f",
+    "dataset/labels.csv": "6aae1c6770423098a27419fbd6df956eab6129c9023aed1f5170ff21ccb62586",
+    "dataset/sources.json": "d3c0c93585c3195227fb8e55c141f599777cb747f21d00f134b35f39be180501",
+    "tests/conftest.py": "fe2a5d051bc6c22b083115f2fb5ac175de922b0797683d48e38ef4780679e3a7",
+    "tests/dataset/access/test_treasury_sol.py": "7a291d4be6f1bf5fd71fa827f0666ea398dfe9686676bf12cd96d45a23108d68",
+    "tests/dataset/access/test_treasury_vy.py": "11463c492c8cfce0bc391eb16bae626443c54a8c5824470b1448afa9af604119",
+    "tests/dataset/arith/test_credit_line_sol.py": "7c0d3acc983c2e56008cfcd0f8be891bb07f77fa84a55c6ec2aa9cbca816c812",
+    "tests/dataset/arith/test_time_lock_sol.py": "0e5c79d7951c3c23967854fe4bfa66af7d4516fbd5aafd5c60b02750497f757b",
+    "tests/dataset/attackers/BankAttacker.vy": "e52364a3cb806e91e3609bb5c77ff1cc056f8e71b4b91d023e75ac57b17d9345",
+    "tests/dataset/attackers/FlashRewardAttacker.vy": "ca6e27ab37edb810bdfa06be136fafa6e5c6875cd4eab486b829a696d9cf459b",
+    "tests/dataset/attackers/ReentrancyAttacker.vy": "6caa7fc3045437b3ff3a753baac7181c82caf970c55fc59cc4d03eb98ec33d82",
+    "tests/dataset/composability/test_fee_vault_vy.py": "3563d60e56383eeb3548816f7078d7dc7616aded01c257ce277a39b7c9b8ed72",
+    "tests/dataset/composability/test_leverage_vy.py": "1db10f5a9afd040f3890b5bd462231d229a7fe66157af5b7ae631356f1d8d3ca",
+    "tests/dataset/flashloan/test_reward_pool_vy.py": "3ce92d984c366a6f8c0324787f2fdbb187508a53d98e16a129d0faa11b933fd7",
+    "tests/dataset/governance/test_council_vy.py": "e9e27a3adb969288c8c851db332fbbf00d67e138b9abde12894ecf43e9e9841a",
+    "tests/dataset/governance/test_governor_vy.py": "04ca228827bffd39d0b0687ad956f6b67b91cd975f89c716e964a029f8f53333",
+    "tests/dataset/inflation/test_vault_vy.py": "8d4b2d23aba83650bafcd6904359abfeb738dd33b92b5de943dfef4d55c6999c",
+    "tests/dataset/oracle/test_feed_lending_vy.py": "173b1047ffe67af3ebc42825cc2a71f7cd349ae6f565bd6e13cf46808a2259a5",
+    "tests/dataset/oracle/test_spot_lending_vy.py": "f7f3af86e45749be9857f1034877bc71587a1f7add89e819ca9cb055fc6c6679",
+    "tests/dataset/reentrancy/test_bank_vy.py": "a9b493dead367ca0e942718b961bceb29f6059de3bee6057e65f78a8c522da6e",
+    "tests/dataset/reentrancy/test_eth_vault_vy.py": "16784263d8d140afa38de63e6592f146816d5c508617098522d1f7acda0191b2",
+    "tests/dataset/rounding/test_rounding_vault_vy.py": "7dd1e38cef965f6dd0b08b061b37658f125dcba109dd20d5448903823febee93",
+    "tests/dataset/slippage/test_zapper_vy.py": "74c4ebc38a9a6619d63f19d04a60c212d1420071f74be985245fa9b70ff72d99",
+    "tests/dataset/state/test_escrow_sol.py": "926ac9e2701b7a3cc37dfaa83a9cb7692058d8838f82b9dafc9bc7f050db8596",
+    "tests/dataset/state/test_self_transfer_bank_sol.py": "746f97461aa8f7d2f1e9b87811c9e7da26689c1c2a58678eb3aa55c280f32597",
+    "tests/dataset/unchecked/test_exchange_vy.py": "6ed53dd9b1acdf0c7ffd5791797c82f7c651c60b2930c9e50b63dc8c3b822b1f",
+    "tests/dataset/unchecked/test_token_vault_sol.py": "a00fbea7ebb104e5cfeb4a8388726ec282b887811e7cec07b87163a6afe9ed67",
+    "tests/heldout/attackers/SelfieAttacker.vy": "e95d491f6ce488b222b818335c533359229b70cd9a1b049d52aeba747e80ff5d",
+    "tests/heldout/attackers/SideEntranceAttacker.vy": "fba139fedda2f23dd593c6e90d9afdbdcfbc5fe41fd69a169f27f09b4709fc1e",
+    "tests/heldout/freerider/test_marketplace_sol.py": "accb206972fa273cd363d278bc661a2d16fa77f4cbee62fc86af2753d5a631c5",
+    "tests/heldout/puppet/test_puppet_pool_vy.py": "74a8a53c105530d94c81756f8134435659db3fa37d8ddec05c14b1c72459ea2a",
+    "tests/heldout/selfie/test_simple_governance_vy.py": "7a7721df5a1892e374b723c02db0ef01ec77b006dc5d7a1d4958a50eea2cd18f",
+    "tests/heldout/sideentrance/test_side_entrance_pool_sol.py": "2493af8cfab5a61256b4825ef7268b940204eb7e79ff9f6da2b4f834f08943ca",
+    "tests/heldout/truster/test_truster_pool_sol.py": "9cd134fdc1696b39233200f185ca38a96b78857b86b96bf6d7dc35fff61fe4b6",
+    "tests/heldout/unstoppable/test_unstoppable_vault_vy.py": "31c03bcd46d09fc52115a5d8ea8832e92291c63456aa48b4cb8a3961204ccfbf"
+  }
+}

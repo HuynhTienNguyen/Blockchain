@@ -96,3 +96,33 @@ def test_flash_loan_not_repaid_reverts(lender, usdc):
 def test_flash_fee_rounds_up(lender):
     assert lender.flashFee(1) == 1            # 1 * 9 / 10000 làm tròn lên = 1
     assert lender.flashFee(10_000) == 9
+
+
+# ---------- FeeERC20 ----------
+def test_fee_token_burns_one_percent(alice, attacker):
+    from tests.conftest import DATASET
+    from core.deploy import deploy
+    fee_token = deploy(DATASET.common_path("FeeERC20"), "Fee Token", "FEE")
+    fee_token.mint(alice, 1_000 * E18)
+    with boa.env.prank(alice):
+        fee_token.transfer(attacker, 100 * E18)
+    assert fee_token.balanceOf(attacker) == 99 * E18
+    assert fee_token.balanceOf(alice) == 900 * E18
+    assert fee_token.totalSupply() == 999 * E18
+
+
+# ---------- MockPriceFeed ----------
+def test_price_feed_round_data(attacker):
+    from tests.conftest import DATASET
+    from core.deploy import deploy
+    feed = deploy(DATASET.common_path("MockPriceFeed"), 2_000 * 10**8)
+    rid, answer, _, updated, _ = feed.latestRoundData()
+    assert (rid, answer, updated) == (1, 2_000 * 10**8, boa.env.evm.patch.timestamp)
+    boa.env.time_travel(seconds=3600)
+    feed.setPrice(1_500 * 10**8)
+    _, answer, _, updated, _ = feed.latestRoundData()
+    assert answer == 1_500 * 10**8 and updated == boa.env.evm.patch.timestamp
+    feed.setRoundData(1_800 * 10**8, 12345)
+    assert feed.latestRoundData()[3] == 12345
+    with boa.env.prank(attacker), boa.reverts("only owner"):
+        feed.setPrice(1)

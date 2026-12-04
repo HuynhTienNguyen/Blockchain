@@ -1,11 +1,11 @@
 # pragma version 0.4.3
 """
 @title Vuln_EthVault: kho gửi ETH, có thể khoá làm tài sản thế chấp (BẢN CÓ LỖI)
-@notice Nhóm lỗi: gọi lại xuyên contract (cross-contract reentrancy).
-        Lỗi cần cài: withdraw gửi ETH cho người gọi TRƯỚC rồi mới trừ số dư (vi phạm thứ tự
-        kiểm tra → cập nhật → tương tác). withdraw có @nonreentrant nên không gọi lại chính nó được,
-        NHƯNG VaultLender (contract khác) vẫn đọc được balanceOf CŨ trong lúc ETH đang được gửi.
-@dev    Nguồn gốc và kịch bản tấn công: dataset/README.md, nhóm `reentrancy`.
+@notice Nhóm lỗi: gọi lại xuyên contract (cross-contract / read-only reentrancy).
+        Lỗi: withdraw gửi ETH cho người gọi TRƯỚC rồi mới trừ số dư (vi phạm kiểm tra → cập nhật → tương tác).
+        withdraw có @nonreentrant nên không gọi lại chính nó được, NHƯNG VaultLender (contract khác) vẫn đọc
+        được balanceOf CŨ trong lúc ETH đang được gửi, và cho vay dựa trên số dư đó.
+@dev    Port từ DeFiVulnLabs ReadOnlyReentrancy.sol, bỏ pool Curve thật (cần bản sao mạng chính).
 """
 
 owner: public(address)
@@ -16,39 +16,37 @@ locked: public(HashMap[address, bool])         # True = đang làm tài sản th
 
 @deploy
 def __init__():
-    # TODO: owner = msg.sender
-    pass
+    self.owner = msg.sender
 
 
 @external
 def setLender(_lender: address):
     """Chỉ owner: đặt địa chỉ VaultLender (gọi 1 lần sau khi triển khai lender)."""
-    # TODO
-    pass
+    assert msg.sender == self.owner, "only owner"
+    self.lender = _lender
 
 
 @external
 def setLock(_user: address, _value: bool):
-    """Chỉ lender: khoá hoặc mở khoá số dư của _user. KHÔNG gắn @nonreentrant (vì sao? xem hướng dẫn)."""
-    # TODO
-    pass
+    """
+    Chỉ lender: khoá hoặc mở khoá số dư của _user. Không gắn @nonreentrant: khoá chống gọi lại của
+    Vyper 0.4 dùng chung cho cả contract, gắn vào đây thì lender không khoá được khi người dùng vay bình thường
+    trong lúc vault đang chạy một hàm khác.
+    """
+    assert msg.sender == self.lender, "only lender"
+    self.locked[_user] = _value
 
 
 @external
 @payable
 def deposit():
-    """balanceOf[msg.sender] += msg.value."""
-    # TODO
-    pass
+    self.balanceOf[msg.sender] += msg.value
 
 
 @external
 @nonreentrant
 def withdraw(_amount: uint256):
-    """
-    assert không bị khoá, "locked"; assert đủ số dư
-    → raw_call(msg.sender, b"", value=_amount) → SAU ĐÓ mới trừ balanceOf.
-    LỖI CỐ Ý: tương tác trước, cập nhật sau.
-    """
-    # TODO
-    pass
+    assert not self.locked[msg.sender], "locked"
+    assert self.balanceOf[msg.sender] >= _amount, "insufficient"
+    raw_call(msg.sender, b"", value=_amount)
+    self.balanceOf[msg.sender] -= _amount      # LỖI CỐ Ý: cập nhật SAU khi gửi ETH

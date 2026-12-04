@@ -8,8 +8,9 @@ Dữ liệu đã có sẵn trong repo (thư mục dataset/), không cần tải:
     dataset/heldout/           contract chưa thấy khi phát triển công cụ (RQ3)
     dataset/labels.csv         nhãn đáp án cho từng contract (cột file có đuôi .vy/.sol)
 
-Mã gốc Solidity của DeFiVulnLabs chỉ để tham khảo, tải khi cần:
-    python -m core.dataset fetch      → dataset/upstream/DeFiVulnLabs/src/test/*.sol
+Mã gốc (DeFiVulnLabs, Damn Vulnerable DeFi) chỉ để tham khảo, tải khi cần; quy trình xây dựng dataset
+(sàng lọc, gán nhãn, kiểm định, đóng băng) nằm ở core.datapipe, phương pháp ghi trong dataset/METHODS.md:
+    python -m core.dataset fetch      → dataset/upstream/<nguồn>/ (đúng commit trong dataset/sources.json)
     python -m core.dataset list       → liệt kê contract, ngôn ngữ và nhãn
 
 Dùng trong code:
@@ -19,11 +20,11 @@ Dùng trong code:
     vault = ds.load("inflation", "Vuln_Vault", usdc.address)     # triển khai bằng titanoboa
     ds.pairs()                       # {"inflation/Vault.vy": (Vuln, Fixed), ...}
     ds.artifact("oracle", "Vuln_SpotLending")                     # ABI, bytecode, AST (core.compiler)
+    ds.check_ready()                 # dataset khớp manifest.json và mọi nhãn đã kiểm chứng
 """
 from __future__ import annotations
 
 import csv
-import subprocess
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -33,18 +34,7 @@ from core.compiler import SUFFIXES, Artifact, compile_contract, lang_of
 ROOT = Path(__file__).resolve().parents[1]
 DATASET = ROOT / "dataset"
 
-UPSTREAM_REPO = "https://github.com/SunWeb3Sec/DeFiVulnLabs"
-UPSTREAM_DIR = DATASET / "upstream" / "DeFiVulnLabs"
-
-# Nhóm lỗi → ví dụ gốc trong DeFiVulnLabs/src/test (lý do chọn: dataset/README.md)
-UPSTREAM_SOURCES: dict[str, list[str]] = {
-    "access": ["Visibility.sol"],
-    "inflation": ["first-deposit.sol"],
-    "rounding": ["Precision-loss.sol", "Divmultiply.sol"],
-    "oracle": ["Price_manipulation.sol"],
-    "flashloan": ["Price_manipulation.sol"],
-    "reentrancy": ["ReadOnlyReentrancy.sol", "Reentrancy.sol"],
-}
+UPSTREAM_DIR = DATASET / "upstream"     # mã gốc tải về theo commit ghim trong dataset/sources.json (gitignore)
 
 # Mã lớp lỗi của RQ1 (cột rq1_classes của labels.csv), theo 8 nhóm trong đề bài
 RQ1_CLASSES = {
@@ -71,6 +61,7 @@ class ContractEntry:
     description: str                # mô tả lỗi + bất biến bị phá
     source: str                     # ví dụ gốc
     split: str = "dev"              # "dev" hoặc "heldout"
+    role: str = "sample"            # "sample" (mẫu có nhãn) hoặc "support" (contract phụ trợ, ví dụ VaultLender)
     path: Path = field(init=False)  # đường dẫn tuyệt đối tới file .vy
 
     def __post_init__(self):
@@ -143,7 +134,9 @@ class Dataset:
                     description=row.get("description", "").strip(),
                     source=row.get("source", "").strip(),
                     split=(row.get("split") or "dev").strip(),
+                    role=(row.get("role") or "sample").strip(),
                 )
+                e.path = self.root / e.split / e.file      # theo gốc của CHÍNH dataset này
                 if split is None or e.split == split:
                     out.append(e)
         return out
@@ -173,22 +166,34 @@ class Dataset:
 
         return deploy(self.contract_path(group, name, split), *args, **kwargs)
 
-    # ---- mã gốc ----
+    # ---- mã gốc + trạng thái sẵn sàng (do core.datapipe quản lý) ----
     @staticmethod
-    def fetch_upstream(dest: Path = UPSTREAM_DIR) -> Path:
-        """Tải (clone nông, chỉ thư mục src/test) mã gốc DeFiVulnLabs. Bỏ qua nếu đã có."""
-        if (dest / ".git").exists():
-            print(f"Đã có: {dest}")
-            return dest
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        subprocess.run(["git", "clone", "--depth", "1", "--filter=blob:none", "--sparse", UPSTREAM_REPO, str(dest)], check=True)
-        subprocess.run(["git", "-C", str(dest), "sparse-checkout", "set", "src/test"], check=True)
-        return dest
+    def fetch_upstream() -> Path:
+        """Tải mã gốc của mọi nguồn trong dataset/sources.json, đúng commit đã ghim."""
+        from core.datapipe.sources import fetch
 
-    @staticmethod
-    def upstream_files(group: str) -> list[Path]:
-        """Đường dẫn file Solidity gốc của một nhóm (cần fetch_upstream trước)."""
-        return [UPSTREAM_DIR / "src" / "test" / f for f in UPSTREAM_SOURCES.get(group, [])]
+        fetch()
+        return UPSTREAM_DIR
+
+    def manifest(self) -> dict:
+        """Nội dung dataset/manifest.json (bản đóng băng do `python -m core.datapipe freeze` sinh ra)."""
+        from core.datapipe.manifest import load_manifest
+
+        return load_manifest(self._layout())
+
+    def check_ready(self) -> dict:
+        """
+        Gọi ở đầu rq1/rq2/rq3: dataset phải khớp manifest (không file nào bị sửa/thêm/bớt sau khi đóng băng)
+        và mọi nhãn đã được kiểm chứng bằng test tấn công. Trả về manifest; sai thì raise DatasetNotReady.
+        """
+        from core.datapipe.manifest import check_ready
+
+        return check_ready(self._layout())
+
+    def _layout(self):
+        from core.datapipe.layout import Layout
+
+        return Layout(self.root.parent)
 
 
 def resolve_source(folder: Path, name: str) -> Path:

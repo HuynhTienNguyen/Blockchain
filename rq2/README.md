@@ -5,5 +5,5 @@
 **Dùng lại:** `core.dataset`, `core.static`, `core.dynamic`, `core.guide`.
 
 **Sẽ có:**
-- `run_rq2.py`: 3 cấu hình × 6 cặp × nhiều seed ngẫu nhiên.
+- `run_rq2.py`: 3 cấu hình × 20 cặp dev × nhiều seed ngẫu nhiên (sau `Dataset().check_ready()`).
 - `results/`: CSV từng lần chạy + biểu đồ so sánh.

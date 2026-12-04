@@ -1,0 +1,1454 @@
+{
+  "ok": true,
+  "ran_tests": true,
+  "n_errors": 0,
+  "n_warnings": 0,
+  "issues": [],
+  "entries": {
+    "dev/access/Fixed_Treasury.sol": {
+      "split": "dev",
+      "file": "access/Fixed_Treasury.sol",
+      "role": "sample",
+      "lang": "solidity",
+      "vulnerable": false,
+      "rq1_classes": [
+        "ngon_ngu_evm"
+      ],
+      "compiled": true,
+      "compiler": "solidity 0.8.28",
+      "functions": [
+        "constructor(address)",
+        "owner()",
+        "setOwner(address)",
+        "token()",
+        "withdrawAll(address)"
+      ],
+      "sha256": "17bb6564de97f7bc56a6fc67478cc0bce04a2f8379be29f7543d783ee5608b0e",
+      "verified": true,
+      "tests": {
+        "test_normal_usage[Vuln_Treasury]": "passed",
+        "test_normal_usage[Fixed_Treasury]": "passed",
+        "test_exploit_vuln": "passed",
+        "test_exploit_fixed": "passed"
+      }
+    },
+    "dev/access/Fixed_Treasury.vy": {
+      "split": "dev",
+      "file": "access/Fixed_Treasury.vy",
+      "role": "sample",
+      "lang": "vyper",
+      "vulnerable": false,
+      "rq1_classes": [
+        "ngon_ngu_evm"
+      ],
+      "compiled": true,
+      "compiler": "vyper 0.4.3",
+      "functions": [
+        "constructor(address)",
+        "owner()",
+        "setOwner(address)",
+        "token()",
+        "withdrawAll(address)"
+      ],
+      "sha256": "2cd81b964ea1e82355b359d3ee146b1a7465204d2281f1d831832d7bb933fce5",
+      "verified": true,
+      "tests": {
+        "test_normal_usage[Vuln_Treasury]": "passed",
+        "test_normal_usage[Fixed_Treasury]": "passed",
+        "test_exploit_vuln": "passed",
+        "test_exploit_fixed": "passed"
+      }
+    },
+    "dev/access/Vuln_Treasury.sol": {
+      "split": "dev",
+      "file": "access/Vuln_Treasury.sol",
+      "role": "sample",
+      "lang": "solidity",
+      "vulnerable": true,
+      "rq1_classes": [
+        "ngon_ngu_evm"
+      ],
+      "compiled": true,
+      "compiler": "solidity 0.8.28",
+      "functions": [
+        "constructor(address)",
+        "owner()",
+        "setOwner(address)",
+        "token()",
+        "withdrawAll(address)"
+      ],
+      "sha256": "946341ada557acdbe1e74354cf098f91995bff89ba5fcc2704da34b81eaa3d60",
+      "verified": true,
+      "tests": {
+        "test_normal_usage[Vuln_Treasury]": "passed",
+        "test_normal_usage[Fixed_Treasury]": "passed",
+        "test_exploit_vuln": "passed",
+        "test_exploit_fixed": "passed"
+      }
+    },
+    "dev/access/Vuln_Treasury.vy": {
+      "split": "dev",
+      "file": "access/Vuln_Treasury.vy",
+      "role": "sample",
+      "lang": "vyper",
+      "vulnerable": true,
+      "rq1_classes": [
+        "ngon_ngu_evm"
+      ],
+      "compiled": true,
+      "compiler": "vyper 0.4.3",
+      "functions": [
+        "constructor(address)",
+        "owner()",
+        "setOwner(address)",
+        "token()",
+        "withdrawAll(address)"
+      ],
+      "sha256": "9e08cc39a9a0f124932121c7624c688d9166d805d1cec22f43b1de1c1606c380",
+      "verified": true,
+      "tests": {
+        "test_normal_usage[Vuln_Treasury]": "passed",
+        "test_normal_usage[Fixed_Treasury]": "passed",
+        "test_exploit_vuln": "passed",
+        "test_exploit_fixed": "passed"
+      }
+    },
+    "dev/arith/Fixed_CreditLine.sol": {
+      "split": "dev",
+      "file": "arith/Fixed_CreditLine.sol",
+      "role": "sample",
+      "lang": "solidity",
+      "vulnerable": false,
+      "rq1_classes": [
+        "so_hoc"
+      ],
+      "compiled": true,
+      "compiler": "solidity 0.8.28",
+      "functions": [
+        "LTV_BPS()",
+        "PRICE()",
+        "borrow(uint256)",
+        "collateral(address)",
+        "constructor(address,address)",
+        "debt(address)",
+        "depositCollateral(uint256)",
+        "repay(uint256)",
+        "usdc()",
+        "weth()",
+        "withdrawCollateral(uint256)"
+      ],
+      "sha256": "bfe885e9368c71d228b4174f00e6fc8d961e4faac765190ac6b9dc063364978f",
+      "verified": true,
+      "tests": {
+        "test_normal_usage[Vuln_CreditLine]": "passed",
+        "test_normal_usage[Fixed_CreditLine]": "passed",
+        "test_exploit_vuln": "passed",
+        "test_exploit_fixed": "passed"
+      }
+    },
+    "dev/arith/Fixed_TimeLock.sol": {
+      "split": "dev",
+      "file": "arith/Fixed_TimeLock.sol",
+      "role": "sample",
+      "lang": "solidity",
+      "vulnerable": false,
+      "rq1_classes": [
+        "so_hoc"
+      ],
+      "compiled": true,
+      "compiler": "solidity 0.7.6",
+      "functions": [
+        "balances(address)",
+        "deposit()",
+        "increaseLockTime(uint256)",
+        "lockTime(address)",
+        "withdraw()"
+      ],
+      "sha256": "36e748229b86e5e9a4a4b7452107f662a65413d92c733e84d82a9a4100fe872d",
+      "verified": true,
+      "tests": {
+        "test_normal_usage[Vuln_TimeLock]": "passed",
+        "test_normal_usage[Fixed_TimeLock]": "passed",
+        "test_exploit_vuln": "passed",
+        "test_exploit_fixed": "passed"
+      }
+    },
+    "dev/arith/Vuln_CreditLine.sol": {
+      "split": "dev",
+      "file": "arith/Vuln_CreditLine.sol",
+      "role": "sample",
+      "lang": "solidity",
+      "vulnerable": true,
+      "rq1_classes": [
+        "so_hoc"
+      ],
+      "compiled": true,
+      "compiler": "solidity 0.8.28",
+      "functions": [
+        "LTV_BPS()",
+        "PRICE()",
+        "borrow(uint256)",
+        "collateral(address)",
+        "constructor(address,address)",
+        "debt(address)",
+        "depositCollateral(uint256)",
+        "repay(uint256)",
+        "usdc()",
+        "weth()",
+        "withdrawCollateral(uint256)"
+      ],
+      "sha256": "46b3a779eb905ac26e387469a43d9d337bdcda5db16ae3359d8c51036e99344e",
+      "verified": true,
+      "tests": {
+        "test_normal_usage[Vuln_CreditLine]": "passed",
+        "test_normal_usage[Fixed_CreditLine]": "passed",
+        "test_exploit_vuln": "passed",
+        "test_exploit_fixed": "passed"
+      }
+    },
+    "dev/arith/Vuln_TimeLock.sol": {
+      "split": "dev",
+      "file": "arith/Vuln_TimeLock.sol",
+      "role": "sample",
+      "lang": "solidity",
+      "vulnerable": true,
+      "rq1_classes": [
+        "so_hoc"
+      ],
+      "compiled": true,
+      "compiler": "solidity 0.7.6",
+      "functions": [
+        "balances(address)",
+        "deposit()",
+        "increaseLockTime(uint256)",
+        "lockTime(address)",
+        "withdraw()"
+      ],
+      "sha256": "628b6e9f0e7581c68e98b40b191a5ba8630cab4a62cb14a1e0901fd9389f9171",
+      "verified": true,
+      "tests": {
+        "test_normal_usage[Vuln_TimeLock]": "passed",
+        "test_normal_usage[Fixed_TimeLock]": "passed",
+        "test_exploit_vuln": "passed",
+        "test_exploit_fixed": "passed"
+      }
+    },
+    "dev/composability/Fixed_FeeVault.vy": {
+      "split": "dev",
+      "file": "composability/Fixed_FeeVault.vy",
+      "role": "sample",
+      "lang": "vyper",
+      "vulnerable": false,
+      "rq1_classes": [
+        "lap_ghep",
+        "so_hoc"
+      ],
+      "compiled": true,
+      "compiler": "vyper 0.4.3",
+      "functions": [
+        "balanceOf(address)",
+        "constructor(address)",
+        "deposit(uint256)",
+        "token()",
+        "totalDeposits()",
+        "withdraw(uint256)"
+      ],
+      "sha256": "dae61c457332c500736cea47b1690099ea6adeb0786eee799de002e7656aa789",
+      "verified": true,
+      "tests": {
+        "test_normal_usage[Vuln_FeeVault]": "passed",
+        "test_normal_usage[Fixed_FeeVault]": "passed",
+        "test_exploit_vuln": "passed",
+        "test_exploit_fixed": "passed"
+      }
+    },
+    "dev/composability/Fixed_Leverage.vy": {
+      "split": "dev",
+      "file": "composability/Fixed_Leverage.vy",
+      "role": "sample",
+      "lang": "vyper",
+      "vulnerable": false,
+      "rq1_classes": [
+        "lap_ghep",
+        "lien_contract",
+        "ngon_ngu_evm"
+      ],
+      "compiled": true,
+      "compiler": "vyper 0.4.3",
+      "functions": [
+        "constructor(address,address)",
+        "lender()",
+        "onFlashLoan(address,uint256,uint256,bytes)",
+        "owner()",
+        "run(uint256,address,uint256)",
+        "token()"
+      ],
+      "sha256": "c19656cb4c855d284ce1efbc77131a983f73f5e2eda4762caba19c1777011006",
+      "verified": true,
+      "tests": {
+        "test_normal_usage[Vuln_Leverage]": "passed",
+        "test_normal_usage[Fixed_Leverage]": "passed",
+        "test_exploit_vuln": "passed",
+        "test_exploit_fixed": "passed"
+      }
+    },
+    "dev/composability/Vuln_FeeVault.vy": {
+      "split": "dev",
+      "file": "composability/Vuln_FeeVault.vy",
+      "role": "sample",
+      "lang": "vyper",
+      "vulnerable": true,
+      "rq1_classes": [
+        "lap_ghep",
+        "so_hoc"
+      ],
+      "compiled": true,
+      "compiler": "vyper 0.4.3",
+      "functions": [
+        "balanceOf(address)",
+        "constructor(address)",
+        "deposit(uint256)",
+        "token()",
+        "totalDeposits()",
+        "withdraw(uint256)"
+      ],
+      "sha256": "b544122fdc99208f135d18479133290de8fb02c0b979faf210b16053d84fde0d",
+      "verified": true,
+      "tests": {
+        "test_normal_usage[Vuln_FeeVault]": "passed",
+        "test_normal_usage[Fixed_FeeVault]": "passed",
+        "test_exploit_vuln": "passed",
+        "test_exploit_fixed": "passed"
+      }
+    },
+    "dev/composability/Vuln_Leverage.vy": {
+      "split": "dev",
+      "file": "composability/Vuln_Leverage.vy",
+      "role": "sample",
+      "lang": "vyper",
+      "vulnerable": true,
+      "rq1_classes": [
+        "lap_ghep",
+        "lien_contract",
+        "ngon_ngu_evm"
+      ],
+      "compiled": true,
+      "compiler": "vyper 0.4.3",
+      "functions": [
+        "constructor(address,address)",
+        "lender()",
+        "onFlashLoan(address,uint256,uint256,bytes)",
+        "owner()",
+        "run(uint256,address,uint256)",
+        "token()"
+      ],
+      "sha256": "9c1bd60c2599312eed8709fa4ac3be0aaf4838e85cb82909cf3c9537fad96c58",
+      "verified": true,
+      "tests": {
+        "test_normal_usage[Vuln_Leverage]": "passed",
+        "test_normal_usage[Fixed_Leverage]": "passed",
+        "test_exploit_vuln": "passed",
+        "test_exploit_fixed": "passed"
+      }
+    },
+    "dev/flashloan/Fixed_RewardPool.vy": {
+      "split": "dev",
+      "file": "flashloan/Fixed_RewardPool.vy",
+      "role": "sample",
+      "lang": "vyper",
+      "vulnerable": false,
+      "rq1_classes": [
+        "kinh_te",
+        "lap_ghep"
+      ],
+      "compiled": true,
+      "compiler": "vyper 0.4.3",
+      "functions": [
+        "claim()",
+        "claimed(address)",
+        "constructor(address)",
+        "deposit(uint256)",
+        "fundRewards(uint256)",
+        "rewardPot()",
+        "stake(address)",
+        "token()",
+        "totalStaked()",
+        "withdraw(uint256)"
+      ],
+      "sha256": "f47d1b03c068aab342061f0c3d53fdbc58c986bb3879fcce71968a76bbbc44fa",
+      "verified": true,
+      "tests": {
+        "test_normal_usage[Vuln_RewardPool]": "passed",
+        "test_normal_usage[Fixed_RewardPool]": "passed",
+        "test_exploit_vuln": "passed",
+        "test_exploit_fixed": "passed"
+      }
+    },
+    "dev/flashloan/Vuln_RewardPool.vy": {
+      "split": "dev",
+      "file": "flashloan/Vuln_RewardPool.vy",
+      "role": "sample",
+      "lang": "vyper",
+      "vulnerable": true,
+      "rq1_classes": [
+        "kinh_te",
+        "lap_ghep"
+      ],
+      "compiled": true,
+      "compiler": "vyper 0.4.3",
+      "functions": [
+        "claim()",
+        "claimed(address)",
+        "constructor(address)",
+        "deposit(uint256)",
+        "fundRewards(uint256)",
+        "rewardPot()",
+        "stake(address)",
+        "token()",
+        "totalStaked()",
+        "withdraw(uint256)"
+      ],
+      "sha256": "f48599615b2b2fcce5975bdb8011a0bca38301c62c70dfb82272df08897199b3",
+      "verified": true,
+      "tests": {
+        "test_normal_usage[Vuln_RewardPool]": "passed",
+        "test_normal_usage[Fixed_RewardPool]": "passed",
+        "test_exploit_vuln": "passed",
+        "test_exploit_fixed": "passed"
+      }
+    },
+    "dev/governance/Fixed_Council.vy": {
+      "split": "dev",
+      "file": "governance/Fixed_Council.vy",
+      "role": "sample",
+      "lang": "vyper",
+      "vulnerable": false,
+      "rq1_classes": [
+        "quan_tri",
+        "ngon_ngu_evm"
+      ],
+      "compiled": true,
+      "compiler": "vyper 0.4.3",
+      "functions": [
+        "approve(uint256)",
+        "approved(uint256,address)",
+        "constructor(address,address[],uint256)",
+        "execute(uint256)",
+        "isMember(address)",
+        "proposalCount()",
+        "proposals(uint256)",
+        "propose(address,uint256)",
+        "queue(uint256)",
+        "threshold()",
+        "treasuryToken()"
+      ],
+      "sha256": "d28064db77492d86f024ead4b2a1dde970546feafcd960234903ed34537e2593",
+      "verified": true,
+      "tests": {
+        "test_normal_usage[Vuln_Council]": "passed",
+        "test_normal_usage[Fixed_Council]": "passed",
+        "test_exploit_vuln": "passed",
+        "test_exploit_fixed": "passed"
+      }
+    },
+    "dev/governance/Fixed_Governor.vy": {
+      "split": "dev",
+      "file": "governance/Fixed_Governor.vy",
+      "role": "sample",
+      "lang": "vyper",
+      "vulnerable": false,
+      "rq1_classes": [
+        "quan_tri",
+        "trang_thai"
+      ],
+      "compiled": true,
+      "compiler": "vyper 0.4.3",
+      "functions": [
+        "constructor(address,address)",
+        "deposit(uint256)",
+        "deposits(address)",
+        "execute(uint256)",
+        "govToken()",
+        "hasVoted(uint256,address)",
+        "proposalCount()",
+        "proposals(uint256)",
+        "propose(address,uint256)",
+        "treasuryToken()",
+        "vote(uint256)",
+        "withdraw(uint256)"
+      ],
+      "sha256": "6482008e30af7202f39a909b6972b58f8b9dac2b0f9b1eec0eb3790ae49de038",
+      "verified": true,
+      "tests": {
+        "test_normal_usage[Vuln_Governor]": "passed",
+        "test_normal_usage[Fixed_Governor]": "passed",
+        "test_exploit_vuln": "passed",
+        "test_exploit_fixed": "passed"
+      }
+    },
+    "dev/governance/Vuln_Council.vy": {
+      "split": "dev",
+      "file": "governance/Vuln_Council.vy",
+      "role": "sample",
+      "lang": "vyper",
+      "vulnerable": true,
+      "rq1_classes": [
+        "quan_tri",
+        "ngon_ngu_evm"
+      ],
+      "compiled": true,
+      "compiler": "vyper 0.4.3",
+      "functions": [
+        "approve(uint256)",
+        "approved(uint256,address)",
+        "constructor(address,address[],uint256)",
+        "execute(uint256)",
+        "isMember(address)",
+        "proposalCount()",
+        "proposals(uint256)",
+        "propose(address,uint256)",
+        "queue(uint256)",
+        "threshold()",
+        "treasuryToken()"
+      ],
+      "sha256": "f6389ea2cd05cecae0dd107828f1bac5e8335cc91f77bfff45cb74de2f2f5fee",
+      "verified": true,
+      "tests": {
+        "test_normal_usage[Vuln_Council]": "passed",
+        "test_normal_usage[Fixed_Council]": "passed",
+        "test_exploit_vuln": "passed",
+        "test_exploit_fixed": "passed"
+      }
+    },
+    "dev/governance/Vuln_Governor.vy": {
+      "split": "dev",
+      "file": "governance/Vuln_Governor.vy",
+      "role": "sample",
+      "lang": "vyper",
+      "vulnerable": true,
+      "rq1_classes": [
+        "quan_tri",
+        "trang_thai"
+      ],
+      "compiled": true,
+      "compiler": "vyper 0.4.3",
+      "functions": [
+        "constructor(address,address)",
+        "deposit(uint256)",
+        "deposits(address)",
+        "execute(uint256)",
+        "govToken()",
+        "hasVoted(uint256,address)",
+        "proposalCount()",
+        "proposals(uint256)",
+        "propose(address,uint256)",
+        "treasuryToken()",
+        "vote(uint256)",
+        "withdraw(uint256)"
+      ],
+      "sha256": "82aee166e07b1441e7c7d453a1affe5039681495463d855c7fcbba3261266444",
+      "verified": true,
+      "tests": {
+        "test_normal_usage[Vuln_Governor]": "passed",
+        "test_normal_usage[Fixed_Governor]": "passed",
+        "test_exploit_vuln": "passed",
+        "test_exploit_fixed": "passed"
+      }
+    },
+    "dev/inflation/Fixed_Vault.vy": {
+      "split": "dev",
+      "file": "inflation/Fixed_Vault.vy",
+      "role": "sample",
+      "lang": "vyper",
+      "vulnerable": false,
+      "rq1_classes": [
+        "so_hoc",
+        "kinh_te"
+      ],
+      "compiled": true,
+      "compiler": "vyper 0.4.3",
+      "functions": [
+        "asset()",
+        "balanceOf(address)",
+        "constructor(address)",
+        "convertToAssets(uint256)",
+        "convertToShares(uint256)",
+        "deposit(uint256)",
+        "redeem(uint256)",
+        "totalAssets()",
+        "totalSupply()"
+      ],
+      "sha256": "618fc09fbe7762d2b44ded47e83032fb083b1fb3f24db721ffbd99800e62c9a0",
+      "verified": true,
+      "tests": {
+        "test_normal_usage[Vuln_Vault]": "passed",
+        "test_normal_usage[Fixed_Vault]": "passed",
+        "test_exploit_vuln": "passed",
+        "test_exploit_fixed": "passed"
+      }
+    },
+    "dev/inflation/Vuln_Vault.vy": {
+      "split": "dev",
+      "file": "inflation/Vuln_Vault.vy",
+      "role": "sample",
+      "lang": "vyper",
+      "vulnerable": true,
+      "rq1_classes": [
+        "so_hoc",
+        "kinh_te"
+      ],
+      "compiled": true,
+      "compiler": "vyper 0.4.3",
+      "functions": [
+        "asset()",
+        "balanceOf(address)",
+        "constructor(address)",
+        "convertToAssets(uint256)",
+        "convertToShares(uint256)",
+        "deposit(uint256)",
+        "redeem(uint256)",
+        "totalAssets()",
+        "totalSupply()"
+      ],
+      "sha256": "b95a354bb80604ccc64330ea83d5c5b4e6798307d0e091dffff11be07b665294",
+      "verified": true,
+      "tests": {
+        "test_normal_usage[Vuln_Vault]": "passed",
+        "test_normal_usage[Fixed_Vault]": "passed",
+        "test_exploit_vuln": "passed",
+        "test_exploit_fixed": "passed"
+      }
+    },
+    "dev/oracle/Fixed_FeedLending.vy": {
+      "split": "dev",
+      "file": "oracle/Fixed_FeedLending.vy",
+      "role": "sample",
+      "lang": "vyper",
+      "vulnerable": false,
+      "rq1_classes": [
+        "nguon_gia"
+      ],
+      "compiled": true,
+      "compiler": "vyper 0.4.3",
+      "functions": [
+        "borrow(uint256)",
+        "collateral(address)",
+        "constructor(address,address,address)",
+        "debt(address)",
+        "depositCollateral(uint256)",
+        "feed()",
+        "maxBorrow(address)",
+        "repay(uint256)",
+        "usdc()",
+        "weth()"
+      ],
+      "sha256": "279a6ae2db7ca56d4e96041f1333468166fb85d9eb524eaf87330bf281d3798c",
+      "verified": true,
+      "tests": {
+        "test_normal_usage[Vuln_FeedLending]": "passed",
+        "test_normal_usage[Fixed_FeedLending]": "passed",
+        "test_exploit_vuln": "passed",
+        "test_exploit_fixed": "passed"
+      }
+    },
+    "dev/oracle/Fixed_SpotLending.vy": {
+      "split": "dev",
+      "file": "oracle/Fixed_SpotLending.vy",
+      "role": "sample",
+      "lang": "vyper",
+      "vulnerable": false,
+      "rq1_classes": [
+        "nguon_gia",
+        "kinh_te"
+      ],
+      "compiled": true,
+      "compiler": "vyper 0.4.3",
+      "functions": [
+        "amm()",
+        "borrow(uint256)",
+        "collateral(address)",
+        "constructor(address,address,address)",
+        "debt(address)",
+        "depositCollateral(uint256)",
+        "maxBorrow(address)",
+        "repay(uint256)",
+        "usdc()",
+        "weth()"
+      ],
+      "sha256": "b4cb5dcb17913836fe6c5e9859fc78c3f4bc9afdcd1507f916820ddf1d9978a4",
+      "verified": true,
+      "tests": {
+        "test_normal_usage[Vuln_SpotLending]": "passed",
+        "test_normal_usage[Fixed_SpotLending]": "passed",
+        "test_exploit_vuln": "passed",
+        "test_exploit_fixed": "passed"
+      }
+    },
+    "dev/oracle/Vuln_FeedLending.vy": {
+      "split": "dev",
+      "file": "oracle/Vuln_FeedLending.vy",
+      "role": "sample",
+      "lang": "vyper",
+      "vulnerable": true,
+      "rq1_classes": [
+        "nguon_gia"
+      ],
+      "compiled": true,
+      "compiler": "vyper 0.4.3",
+      "functions": [
+        "borrow(uint256)",
+        "collateral(address)",
+        "constructor(address,address,address)",
+        "debt(address)",
+        "depositCollateral(uint256)",
+        "feed()",
+        "maxBorrow(address)",
+        "repay(uint256)",
+        "usdc()",
+        "weth()"
+      ],
+      "sha256": "ced217ab34a9ce6382c53569795cf0cd959abea03a8f183a1e2adeaca19f9727",
+      "verified": true,
+      "tests": {
+        "test_normal_usage[Vuln_FeedLending]": "passed",
+        "test_normal_usage[Fixed_FeedLending]": "passed",
+        "test_exploit_vuln": "passed",
+        "test_exploit_fixed": "passed"
+      }
+    },
+    "dev/oracle/Vuln_SpotLending.vy": {
+      "split": "dev",
+      "file": "oracle/Vuln_SpotLending.vy",
+      "role": "sample",
+      "lang": "vyper",
+      "vulnerable": true,
+      "rq1_classes": [
+        "nguon_gia",
+        "kinh_te"
+      ],
+      "compiled": true,
+      "compiler": "vyper 0.4.3",
+      "functions": [
+        "amm()",
+        "borrow(uint256)",
+        "collateral(address)",
+        "constructor(address,address,address)",
+        "debt(address)",
+        "depositCollateral(uint256)",
+        "maxBorrow(address)",
+        "repay(uint256)",
+        "usdc()",
+        "weth()"
+      ],
+      "sha256": "ca5178bc96762409e5fb7439c67efc118f0bdd36a648e5206594ad1cf63d0d21",
+      "verified": true,
+      "tests": {
+        "test_normal_usage[Vuln_SpotLending]": "passed",
+        "test_normal_usage[Fixed_SpotLending]": "passed",
+        "test_exploit_vuln": "passed",
+        "test_exploit_fixed": "passed"
+      }
+    },
+    "dev/reentrancy/Fixed_Bank.vy": {
+      "split": "dev",
+      "file": "reentrancy/Fixed_Bank.vy",
+      "role": "sample",
+      "lang": "vyper",
+      "vulnerable": false,
+      "rq1_classes": [
+        "ngon_ngu_evm",
+        "trang_thai"
+      ],
+      "compiled": true,
+      "compiler": "vyper 0.4.3",
+      "functions": [
+        "balances(address)",
+        "deposit()",
+        "withdraw(uint256)"
+      ],
+      "sha256": "4cc2d81ee8769734eeb77df9b362a249b0ca46142a759e49a439b82e7ec95e2a",
+      "verified": true,
+      "tests": {
+        "test_normal_usage[Vuln_Bank]": "passed",
+        "test_normal_usage[Fixed_Bank]": "passed",
+        "test_exploit_vuln": "passed",
+        "test_exploit_fixed": "passed"
+      }
+    },
+    "dev/reentrancy/Fixed_EthVault.vy": {
+      "split": "dev",
+      "file": "reentrancy/Fixed_EthVault.vy",
+      "role": "sample",
+      "lang": "vyper",
+      "vulnerable": false,
+      "rq1_classes": [
+        "trang_thai",
+        "lien_contract"
+      ],
+      "compiled": true,
+      "compiler": "vyper 0.4.3",
+      "functions": [
+        "balanceOf(address)",
+        "constructor()",
+        "deposit()",
+        "lender()",
+        "locked(address)",
+        "owner()",
+        "setLender(address)",
+        "setLock(address,bool)",
+        "withdraw(uint256)"
+      ],
+      "sha256": "d9b8f02282ef24332d8aada9bf3dc27e4fd2cba7f9ba449959c0f93dc0c5a202",
+      "verified": true,
+      "tests": {
+        "test_normal_usage[Vuln_EthVault]": "passed",
+        "test_normal_usage[Fixed_EthVault]": "passed",
+        "test_exploit_vuln": "passed",
+        "test_exploit_fixed": "passed"
+      }
+    },
+    "dev/reentrancy/VaultLender.vy": {
+      "split": "dev",
+      "file": "reentrancy/VaultLender.vy",
+      "role": "support",
+      "lang": "vyper",
+      "vulnerable": false,
+      "rq1_classes": [
+        "trang_thai",
+        "lien_contract"
+      ],
+      "compiled": true,
+      "compiler": "vyper 0.4.3",
+      "functions": [
+        "borrow(uint256)",
+        "constructor(address,address)",
+        "debt(address)",
+        "repay()",
+        "usdc()",
+        "vault()"
+      ],
+      "sha256": "7bde1ec792bb7b953941bd4ae91d2bd7ec364bb09a712e854d405670952a887e",
+      "verified": null,
+      "tests": {}
+    },
+    "dev/reentrancy/Vuln_Bank.vy": {
+      "split": "dev",
+      "file": "reentrancy/Vuln_Bank.vy",
+      "role": "sample",
+      "lang": "vyper",
+      "vulnerable": true,
+      "rq1_classes": [
+        "ngon_ngu_evm",
+        "trang_thai"
+      ],
+      "compiled": true,
+      "compiler": "vyper 0.4.3",
+      "functions": [
+        "balances(address)",
+        "deposit()",
+        "withdraw(uint256)"
+      ],
+      "sha256": "f26eacd34fe0f39e026cf929722b963d664e6899bfbd260fdbcf97cea83a2d5c",
+      "verified": true,
+      "tests": {
+        "test_normal_usage[Vuln_Bank]": "passed",
+        "test_normal_usage[Fixed_Bank]": "passed",
+        "test_exploit_vuln": "passed",
+        "test_exploit_fixed": "passed"
+      }
+    },
+    "dev/reentrancy/Vuln_EthVault.vy": {
+      "split": "dev",
+      "file": "reentrancy/Vuln_EthVault.vy",
+      "role": "sample",
+      "lang": "vyper",
+      "vulnerable": true,
+      "rq1_classes": [
+        "trang_thai",
+        "lien_contract"
+      ],
+      "compiled": true,
+      "compiler": "vyper 0.4.3",
+      "functions": [
+        "balanceOf(address)",
+        "constructor()",
+        "deposit()",
+        "lender()",
+        "locked(address)",
+        "owner()",
+        "setLender(address)",
+        "setLock(address,bool)",
+        "withdraw(uint256)"
+      ],
+      "sha256": "60720aeb24112d6459753911c2bd2391c773124ae44511f07153ae5cb392adef",
+      "verified": true,
+      "tests": {
+        "test_normal_usage[Vuln_EthVault]": "passed",
+        "test_normal_usage[Fixed_EthVault]": "passed",
+        "test_exploit_vuln": "passed",
+        "test_exploit_fixed": "passed"
+      }
+    },
+    "dev/rounding/Fixed_RoundingVault.vy": {
+      "split": "dev",
+      "file": "rounding/Fixed_RoundingVault.vy",
+      "role": "sample",
+      "lang": "vyper",
+      "vulnerable": false,
+      "rq1_classes": [
+        "so_hoc"
+      ],
+      "compiled": true,
+      "compiler": "vyper 0.4.3",
+      "functions": [
+        "asset()",
+        "balanceOf(address)",
+        "constructor(address)",
+        "deposit(uint256)",
+        "harvest(uint256)",
+        "owner()",
+        "totalAssets()",
+        "totalSupply()",
+        "withdraw(uint256)"
+      ],
+      "sha256": "b79ff63db719e3ce2f6c3e03decae630c6da23d1be519742e699c2bda00eb79f",
+      "verified": true,
+      "tests": {
+        "test_normal_usage[Vuln_RoundingVault]": "passed",
+        "test_normal_usage[Fixed_RoundingVault]": "passed",
+        "test_exploit_vuln": "passed",
+        "test_exploit_fixed": "passed"
+      }
+    },
+    "dev/rounding/Vuln_RoundingVault.vy": {
+      "split": "dev",
+      "file": "rounding/Vuln_RoundingVault.vy",
+      "role": "sample",
+      "lang": "vyper",
+      "vulnerable": true,
+      "rq1_classes": [
+        "so_hoc"
+      ],
+      "compiled": true,
+      "compiler": "vyper 0.4.3",
+      "functions": [
+        "asset()",
+        "balanceOf(address)",
+        "constructor(address)",
+        "deposit(uint256)",
+        "harvest(uint256)",
+        "owner()",
+        "totalAssets()",
+        "totalSupply()",
+        "withdraw(uint256)"
+      ],
+      "sha256": "70c3dfb6c5d7d04798e7ea4b4b90f4493a714a5163e64cb01264c59b66777754",
+      "verified": true,
+      "tests": {
+        "test_normal_usage[Vuln_RoundingVault]": "passed",
+        "test_normal_usage[Fixed_RoundingVault]": "passed",
+        "test_exploit_vuln": "passed",
+        "test_exploit_fixed": "passed"
+      }
+    },
+    "dev/slippage/Fixed_Zapper.vy": {
+      "split": "dev",
+      "file": "slippage/Fixed_Zapper.vy",
+      "role": "sample",
+      "lang": "vyper",
+      "vulnerable": false,
+      "rq1_classes": [
+        "kinh_te",
+        "lap_ghep"
+      ],
+      "compiled": true,
+      "compiler": "vyper 0.4.3",
+      "functions": [
+        "amm()",
+        "constructor(address,address,address)",
+        "usdc()",
+        "weth()",
+        "zap(uint256,uint256)"
+      ],
+      "sha256": "c5ba06749f18fb3dc5e1c12462b41a0777890c5ccf27a265fbc304a31a70f777",
+      "verified": true,
+      "tests": {
+        "test_normal_usage[Vuln_Zapper]": "passed",
+        "test_normal_usage[Fixed_Zapper]": "passed",
+        "test_exploit_vuln": "passed",
+        "test_exploit_fixed": "passed"
+      }
+    },
+    "dev/slippage/Vuln_Zapper.vy": {
+      "split": "dev",
+      "file": "slippage/Vuln_Zapper.vy",
+      "role": "sample",
+      "lang": "vyper",
+      "vulnerable": true,
+      "rq1_classes": [
+        "kinh_te",
+        "lap_ghep"
+      ],
+      "compiled": true,
+      "compiler": "vyper 0.4.3",
+      "functions": [
+        "amm()",
+        "constructor(address,address,address)",
+        "usdc()",
+        "weth()",
+        "zap(uint256,uint256)"
+      ],
+      "sha256": "fdd7ff3fe4387b1f334b2a42b260083ab56c19f596abe82c9f6af8259e2e1e3e",
+      "verified": true,
+      "tests": {
+        "test_normal_usage[Vuln_Zapper]": "passed",
+        "test_normal_usage[Fixed_Zapper]": "passed",
+        "test_exploit_vuln": "passed",
+        "test_exploit_fixed": "passed"
+      }
+    },
+    "dev/state/Fixed_Escrow.sol": {
+      "split": "dev",
+      "file": "state/Fixed_Escrow.sol",
+      "role": "sample",
+      "lang": "solidity",
+      "vulnerable": false,
+      "rq1_classes": [
+        "trang_thai"
+      ],
+      "compiled": true,
+      "compiler": "solidity 0.8.28",
+      "functions": [
+        "constructor(address)",
+        "isOperator(uint256,address)",
+        "open(uint256,uint256)",
+        "orderOf(uint256)",
+        "setOperator(uint256,address)",
+        "token()",
+        "withdrawTo(uint256,address)"
+      ],
+      "sha256": "2c8f2ff6b6a491a8ea5acf6155aa3a51a56fd10375371d605de50a808eeebc01",
+      "verified": true,
+      "tests": {
+        "test_normal_usage[Vuln_Escrow]": "passed",
+        "test_normal_usage[Fixed_Escrow]": "passed",
+        "test_exploit_vuln": "passed",
+        "test_exploit_fixed": "passed"
+      }
+    },
+    "dev/state/Fixed_SelfTransferBank.sol": {
+      "split": "dev",
+      "file": "state/Fixed_SelfTransferBank.sol",
+      "role": "sample",
+      "lang": "solidity",
+      "vulnerable": false,
+      "rq1_classes": [
+        "trang_thai",
+        "so_hoc"
+      ],
+      "compiled": true,
+      "compiler": "solidity 0.8.28",
+      "functions": [
+        "balanceOf(address)",
+        "constructor(address)",
+        "deposit(uint256)",
+        "token()",
+        "transfer(address,uint256)",
+        "withdraw(uint256)"
+      ],
+      "sha256": "9badce6f31eb2c5f6da0579e52921e7764c961ce5a781a91c0625fd60ddaa3b4",
+      "verified": true,
+      "tests": {
+        "test_normal_usage[Vuln_SelfTransferBank]": "passed",
+        "test_normal_usage[Fixed_SelfTransferBank]": "passed",
+        "test_exploit_vuln": "passed",
+        "test_exploit_fixed": "passed"
+      }
+    },
+    "dev/state/Vuln_Escrow.sol": {
+      "split": "dev",
+      "file": "state/Vuln_Escrow.sol",
+      "role": "sample",
+      "lang": "solidity",
+      "vulnerable": true,
+      "rq1_classes": [
+        "trang_thai"
+      ],
+      "compiled": true,
+      "compiler": "solidity 0.8.28",
+      "functions": [
+        "constructor(address)",
+        "isOperator(uint256,address)",
+        "open(uint256,uint256)",
+        "orderOf(uint256)",
+        "setOperator(uint256,address)",
+        "token()",
+        "withdrawTo(uint256,address)"
+      ],
+      "sha256": "4d01be174924200eabadd5c67e1cad00b9839838d7d8cf7a031add5fd39dd3aa",
+      "verified": true,
+      "tests": {
+        "test_normal_usage[Vuln_Escrow]": "passed",
+        "test_normal_usage[Fixed_Escrow]": "passed",
+        "test_exploit_vuln": "passed",
+        "test_exploit_fixed": "passed"
+      }
+    },
+    "dev/state/Vuln_SelfTransferBank.sol": {
+      "split": "dev",
+      "file": "state/Vuln_SelfTransferBank.sol",
+      "role": "sample",
+      "lang": "solidity",
+      "vulnerable": true,
+      "rq1_classes": [
+        "trang_thai",
+        "so_hoc"
+      ],
+      "compiled": true,
+      "compiler": "solidity 0.8.28",
+      "functions": [
+        "balanceOf(address)",
+        "constructor(address)",
+        "deposit(uint256)",
+        "token()",
+        "transfer(address,uint256)",
+        "withdraw(uint256)"
+      ],
+      "sha256": "84a30255e1f63a09cf7fe580ff715dde6fa4abb64b31d476c2322239772d6e62",
+      "verified": true,
+      "tests": {
+        "test_normal_usage[Vuln_SelfTransferBank]": "passed",
+        "test_normal_usage[Fixed_SelfTransferBank]": "passed",
+        "test_exploit_vuln": "passed",
+        "test_exploit_fixed": "passed"
+      }
+    },
+    "dev/unchecked/Fixed_Exchange.vy": {
+      "split": "dev",
+      "file": "unchecked/Fixed_Exchange.vy",
+      "role": "sample",
+      "lang": "vyper",
+      "vulnerable": false,
+      "rq1_classes": [
+        "ngon_ngu_evm"
+      ],
+      "compiled": true,
+      "compiler": "vyper 0.4.3",
+      "functions": [
+        "buy(uint256)",
+        "collect()",
+        "constructor(address,address)",
+        "owner()",
+        "usdc()",
+        "weth()"
+      ],
+      "sha256": "0d870ea2fd581c879a33e9ea5fd6aa8faa99d847d0bebedff1d316f20e4e770a",
+      "verified": true,
+      "tests": {
+        "test_normal_usage[Vuln_Exchange]": "passed",
+        "test_normal_usage[Fixed_Exchange]": "passed",
+        "test_exploit_vuln": "passed",
+        "test_exploit_fixed": "passed"
+      }
+    },
+    "dev/unchecked/Fixed_TokenVault.sol": {
+      "split": "dev",
+      "file": "unchecked/Fixed_TokenVault.sol",
+      "role": "sample",
+      "lang": "solidity",
+      "vulnerable": false,
+      "rq1_classes": [
+        "ngon_ngu_evm",
+        "lap_ghep"
+      ],
+      "compiled": true,
+      "compiler": "solidity 0.8.28",
+      "functions": [
+        "balanceOf(address)",
+        "constructor(address)",
+        "deposit(uint256)",
+        "token()",
+        "withdraw(uint256)"
+      ],
+      "sha256": "14fd50cc0802c3c00c7b876c9d8664883bbc8c4e73d4584f74df24c12b93bfdf",
+      "verified": true,
+      "tests": {
+        "test_normal_usage[Vuln_TokenVault]": "passed",
+        "test_normal_usage[Fixed_TokenVault]": "passed",
+        "test_exploit_vuln": "passed",
+        "test_exploit_fixed": "passed"
+      }
+    },
+    "dev/unchecked/Vuln_Exchange.vy": {
+      "split": "dev",
+      "file": "unchecked/Vuln_Exchange.vy",
+      "role": "sample",
+      "lang": "vyper",
+      "vulnerable": true,
+      "rq1_classes": [
+        "ngon_ngu_evm"
+      ],
+      "compiled": true,
+      "compiler": "vyper 0.4.3",
+      "functions": [
+        "buy(uint256)",
+        "collect()",
+        "constructor(address,address)",
+        "owner()",
+        "usdc()",
+        "weth()"
+      ],
+      "sha256": "ca56e3e387f441dc702e43ccc43ae00584fe2878fa6e542b74baf789296049b6",
+      "verified": true,
+      "tests": {
+        "test_normal_usage[Vuln_Exchange]": "passed",
+        "test_normal_usage[Fixed_Exchange]": "passed",
+        "test_exploit_vuln": "passed",
+        "test_exploit_fixed": "passed"
+      }
+    },
+    "dev/unchecked/Vuln_TokenVault.sol": {
+      "split": "dev",
+      "file": "unchecked/Vuln_TokenVault.sol",
+      "role": "sample",
+      "lang": "solidity",
+      "vulnerable": true,
+      "rq1_classes": [
+        "ngon_ngu_evm",
+        "lap_ghep"
+      ],
+      "compiled": true,
+      "compiler": "solidity 0.8.28",
+      "functions": [
+        "balanceOf(address)",
+        "constructor(address)",
+        "deposit(uint256)",
+        "token()",
+        "withdraw(uint256)"
+      ],
+      "sha256": "fd80b6a04f8f3aa6eccf7866697784dcb699206ea14bc66572c335a927f10362",
+      "verified": true,
+      "tests": {
+        "test_normal_usage[Vuln_TokenVault]": "passed",
+        "test_normal_usage[Fixed_TokenVault]": "passed",
+        "test_exploit_vuln": "passed",
+        "test_exploit_fixed": "passed"
+      }
+    },
+    "heldout/freerider/FreeRiderNFT.sol": {
+      "split": "heldout",
+      "file": "freerider/FreeRiderNFT.sol",
+      "role": "support",
+      "lang": "solidity",
+      "vulnerable": false,
+      "rq1_classes": [
+        "ngon_ngu_evm",
+        "trang_thai",
+        "kinh_te"
+      ],
+      "compiled": true,
+      "compiler": "solidity 0.8.28",
+      "functions": [
+        "approve(address,uint256)",
+        "constructor()",
+        "getApproved(uint256)",
+        "isApprovedForAll(address,address)",
+        "mint(address,uint256)",
+        "minter()",
+        "ownerOf(uint256)",
+        "setApprovalForAll(address,bool)",
+        "transferFrom(address,address,uint256)"
+      ],
+      "sha256": "f7d0dfabd0d8aba52d64e753a725475f6d5286c1ec122504a723bfb30211461b",
+      "verified": null,
+      "tests": {}
+    },
+    "heldout/freerider/Vuln_Marketplace.sol": {
+      "split": "heldout",
+      "file": "freerider/Vuln_Marketplace.sol",
+      "role": "sample",
+      "lang": "solidity",
+      "vulnerable": true,
+      "rq1_classes": [
+        "ngon_ngu_evm",
+        "trang_thai",
+        "kinh_te"
+      ],
+      "compiled": true,
+      "compiler": "solidity 0.8.28",
+      "functions": [
+        "buyMany(uint256[])",
+        "constructor(address)",
+        "offerMany(uint256[],uint256[])",
+        "offers(uint256)",
+        "offersCount()",
+        "token()"
+      ],
+      "sha256": "164d091de775d46681f9d01346e1bd3fd3d324a9927ca0f53ae8b2feafed354a",
+      "verified": true,
+      "tests": {
+        "test_normal_usage": "passed",
+        "test_exploit_vuln": "passed"
+      }
+    },
+    "heldout/puppet/Vuln_PuppetPool.vy": {
+      "split": "heldout",
+      "file": "puppet/Vuln_PuppetPool.vy",
+      "role": "sample",
+      "lang": "vyper",
+      "vulnerable": true,
+      "rq1_classes": [
+        "nguon_gia",
+        "kinh_te"
+      ],
+      "compiled": true,
+      "compiler": "vyper 0.4.3",
+      "functions": [
+        "borrow(uint256,address)",
+        "calculateDepositRequired(uint256)",
+        "constructor(address,address,address)",
+        "deposits(address)",
+        "pair()",
+        "token()",
+        "weth()"
+      ],
+      "sha256": "278c1f5781127b49959f5f6d69472559bf63e54470db1e5df90be85130ac9da6",
+      "verified": true,
+      "tests": {
+        "test_normal_usage": "passed",
+        "test_exploit_vuln": "passed"
+      }
+    },
+    "heldout/selfie/SelfiePool.vy": {
+      "split": "heldout",
+      "file": "selfie/SelfiePool.vy",
+      "role": "support",
+      "lang": "vyper",
+      "vulnerable": false,
+      "rq1_classes": [
+        "quan_tri",
+        "kinh_te",
+        "lap_ghep"
+      ],
+      "compiled": true,
+      "compiler": "vyper 0.4.3",
+      "functions": [
+        "constructor(address,address)",
+        "emergencyExit(address)",
+        "flashLoan(address,uint256,bytes)",
+        "governance()",
+        "token()"
+      ],
+      "sha256": "3f6ca104efe78e472184a859c19773d4c00b299608675a45ab8df5c44e1c2220",
+      "verified": null,
+      "tests": {}
+    },
+    "heldout/selfie/Vuln_SimpleGovernance.vy": {
+      "split": "heldout",
+      "file": "selfie/Vuln_SimpleGovernance.vy",
+      "role": "sample",
+      "lang": "vyper",
+      "vulnerable": true,
+      "rq1_classes": [
+        "quan_tri",
+        "kinh_te",
+        "lap_ghep"
+      ],
+      "compiled": true,
+      "compiler": "vyper 0.4.3",
+      "functions": [
+        "actionCounter()",
+        "actions(uint256)",
+        "constructor(address)",
+        "executeAction(uint256)",
+        "queueAction(address,bytes)",
+        "token()"
+      ],
+      "sha256": "aa694ecbd94825a75b00c7c6cf0af0d4865d83a23dc3f28ea7f3e80c2c6b18d0",
+      "verified": true,
+      "tests": {
+        "test_normal_usage": "passed",
+        "test_exploit_vuln": "passed"
+      }
+    },
+    "heldout/sideentrance/Vuln_SideEntrancePool.sol": {
+      "split": "heldout",
+      "file": "sideentrance/Vuln_SideEntrancePool.sol",
+      "role": "sample",
+      "lang": "solidity",
+      "vulnerable": true,
+      "rq1_classes": [
+        "lap_ghep",
+        "trang_thai"
+      ],
+      "compiled": true,
+      "compiler": "solidity 0.8.28",
+      "functions": [
+        "balances(address)",
+        "deposit()",
+        "flashLoan(uint256)",
+        "withdraw()"
+      ],
+      "sha256": "f50ae8c19eeb91080cef5ae851353f44e99ea4e69860326ecc80feddd5eb642c",
+      "verified": true,
+      "tests": {
+        "test_normal_usage": "passed",
+        "test_exploit_vuln": "passed"
+      }
+    },
+    "heldout/truster/Vuln_TrusterPool.sol": {
+      "split": "heldout",
+      "file": "truster/Vuln_TrusterPool.sol",
+      "role": "sample",
+      "lang": "solidity",
+      "vulnerable": true,
+      "rq1_classes": [
+        "ngon_ngu_evm",
+        "lap_ghep"
+      ],
+      "compiled": true,
+      "compiler": "solidity 0.8.28",
+      "functions": [
+        "constructor(address)",
+        "flashLoan(uint256,address,address,bytes)",
+        "token()"
+      ],
+      "sha256": "90f44eae34797a99c356ce3fde5104c107fa978f058590329b5fd7085bbcbfec",
+      "verified": true,
+      "tests": {
+        "test_normal_usage": "passed",
+        "test_exploit_vuln": "passed"
+      }
+    },
+    "heldout/unstoppable/Vuln_UnstoppableVault.vy": {
+      "split": "heldout",
+      "file": "unstoppable/Vuln_UnstoppableVault.vy",
+      "role": "sample",
+      "lang": "vyper",
+      "vulnerable": true,
+      "rq1_classes": [
+        "trang_thai",
+        "so_hoc"
+      ],
+      "compiled": true,
+      "compiler": "vyper 0.4.3",
+      "functions": [
+        "asset()",
+        "constructor(address)",
+        "deposit(uint256)",
+        "feeRecipient()",
+        "flashLoan(address,uint256,bytes)",
+        "redeem(uint256)",
+        "shares(address)",
+        "totalAssets()",
+        "totalSupply()"
+      ],
+      "sha256": "adee5b425fd43ab8f106211d236838c65f3c8edcd6d475397b01b3187d2c720f",
+      "verified": true,
+      "tests": {
+        "test_normal_usage": "passed",
+        "test_exploit_vuln": "passed"
+      }
+    }
+  }
+}

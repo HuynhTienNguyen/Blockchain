@@ -1,10 +1,10 @@
 # pragma version 0.4.3
 """
 @title Vuln_RewardPool: gửi token để nhận phần thưởng (BẢN CÓ LỖI)
-@notice Nhóm lỗi: tấn công có vay chớp nhoáng.
-        Lỗi cần cài: phần thưởng chia theo số dư gửi TẠI THỜI ĐIỂM claim
+@notice Nhóm lỗi: tấn công có vay chớp nhoáng (kinh tế + ghép nối giao thức).
+        Lỗi: phần thưởng chia theo số dư gửi TẠI THỜI ĐIỂM claim, không quan tâm đã gửi bao lâu
         → vay chớp nhoáng thật nhiều, gửi, claim, rút, trả nợ, tất cả trong 1 giao dịch.
-@dev    Nguồn gốc và kịch bản tấn công: dataset/README.md, nhóm `flashloan`.
+@dev    Tự thiết kế, lấy ý tưởng phần vay chớp nhoáng của DeFiVulnLabs Price_manipulation.sol.
 """
 from ethereum.ercs import IERC20
 
@@ -17,37 +17,36 @@ claimed: public(HashMap[address, bool])      # mỗi địa chỉ chỉ claim 1 
 
 @deploy
 def __init__(_token: IERC20):
-    # TODO
-    pass
+    self.token = _token
 
 
 @external
 def fundRewards(_amount: uint256):
-    """Ai cũng nạp được quỹ thưởng: rewardPot += _amount; transferFrom."""
-    # TODO
-    pass
+    self.rewardPot += _amount
+    assert extcall self.token.transferFrom(msg.sender, self, _amount)
 
 
 @external
 def deposit(_amount: uint256):
-    """Tăng stake và totalStaked; transferFrom."""
-    # TODO
-    pass
+    self.stake[msg.sender] += _amount
+    self.totalStaked += _amount
+    assert extcall self.token.transferFrom(msg.sender, self, _amount)
 
 
 @external
 def withdraw(_amount: uint256):
-    """Giảm stake và totalStaked; transfer trả lại."""
-    # TODO
-    pass
+    self.stake[msg.sender] -= _amount
+    self.totalStaked -= _amount
+    assert extcall self.token.transfer(msg.sender, _amount)
 
 
 @external
 def claim() -> uint256:
-    """
-    Nhận thưởng = rewardPot * stake[msg.sender] // totalStaked. Trả về số thưởng.
-    assert chưa claim; đánh dấu claimed; trừ rewardPot; transfer.
-    LỖI CỐ Ý: dùng stake ngay lúc này, không quan tâm đã gửi từ bao giờ.
-    """
-    # TODO
-    return 0
+    """Nhận thưởng = rewardPot * stake // totalStaked. LỖI CỐ Ý: dùng stake ngay lúc này."""
+    assert not self.claimed[msg.sender], "already claimed"
+    assert self.totalStaked > 0, "nothing staked"
+    reward: uint256 = self.rewardPot * self.stake[msg.sender] // self.totalStaked
+    self.claimed[msg.sender] = True
+    self.rewardPot -= reward
+    assert extcall self.token.transfer(msg.sender, reward)
+    return reward

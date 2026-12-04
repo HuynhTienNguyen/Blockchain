@@ -6,17 +6,24 @@ import pytest
 
 from core.dataset import Dataset, resolve_source
 from core.deploy import deploy
-from core.env import E18, DeFiEnv  # noqa: F401  (E18 được các file test nhập lại từ đây)
+from core.env import E18, MAX_UINT, DeFiEnv  # noqa: F401  (E18, MAX_UINT được các file test nhập lại từ đây)
 
 TESTS = Path(__file__).resolve().parent
 MOCKS = TESTS / "mocks"
 ATTACKERS = TESTS / "dataset" / "attackers"
+HELDOUT_ATTACKERS = TESTS / "heldout" / "attackers"
 DATASET = Dataset()
 
 
 @pytest.fixture(autouse=True)
 def isolate():
-    """Mỗi test chạy trên một bản sao trạng thái, xong thì quay về (giống snapshot)."""
+    """
+    Mỗi test chạy trên một bản sao trạng thái, xong thì quay về (giống snapshot).
+    Xoá dấu vết sha3/sstore của boa (chỉ dùng để in storage khi contract revert): để tích luỹ qua nhiều test,
+    boa có thể giải mã nhầm khoá mapping và tự lỗi AttributeError ngay lúc dựng thông báo revert.
+    """
+    boa.env.sha3_trace = {}
+    boa.env.sstore_trace = {}
     with boa.env.anchor():
         yield
 
@@ -71,3 +78,13 @@ def load_dev(group, name, *args, **kwargs):
 def load_attacker(name, *args, **kwargs):
     """Triển khai tests/dataset/attackers/<name> (.vy hoặc .sol)."""
     return deploy(resolve_source(ATTACKERS, name), *args, **kwargs)
+
+
+def load_heldout(group, name, *args, **kwargs):
+    """Triển khai dataset/heldout/<group>/<name> (.vy hoặc .sol)."""
+    return DATASET.load(group, name, *args, split="heldout", **kwargs)
+
+
+def load_heldout_attacker(name, *args, **kwargs):
+    """Triển khai tests/heldout/attackers/<name> (.vy hoặc .sol)."""
+    return deploy(resolve_source(HELDOUT_ATTACKERS, name), *args, **kwargs)

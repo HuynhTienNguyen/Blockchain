@@ -2,7 +2,7 @@
 
 **Câu hỏi:** Chạy công cụ (không chỉnh sửa) trên `dataset/heldout/`; tìm được lỗi nào, sinh được chuỗi giao dịch tấn công chạy lại được không; bỏ sót vì sao.
 
-**Dùng lại:** toàn bộ `core/`.
+**Dùng lại:** toàn bộ `core/`. Đáp án để chấm: `labels.csv` (split heldout) và test tấn công trong `tests/heldout/`.
 
 **Sẽ có:**
 - `run_rq3.py`: chạy trên tập held-out.
