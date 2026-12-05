@@ -1,7 +1,9 @@
 """Fixture dùng chung cho mọi test: môi trường DeFi tối thiểu trên EVM giả lập titanoboa (lấy từ core.env)."""
 from pathlib import Path
+from tempfile import gettempdir
 
 import boa
+import boa.interpret
 import pytest
 
 from core.dataset import Dataset, resolve_source
@@ -9,6 +11,7 @@ from core.deploy import deploy
 from core.env import E18, MAX_UINT, DeFiEnv  # noqa: F401  (E18, MAX_UINT được các file test nhập lại từ đây)
 
 TESTS = Path(__file__).resolve().parent
+boa.interpret.set_cache_dir(str(Path(gettempdir()) / "blockchain-titanoboa-cache"))
 MOCKS = TESTS / "mocks"
 ATTACKERS = TESTS / "dataset" / "attackers"
 HELDOUT_ATTACKERS = TESTS / "heldout" / "attackers"

@@ -184,11 +184,11 @@ Hiện trạng:
 ## 10. Đóng băng (`freeze`) và dùng dataset
 
 `freeze` chỉ chạy khi kiểm định không có lỗi và mọi nhãn đã kiểm chứng. Nó ghi `manifest.json` gồm:
-- sha256 của mọi file ảnh hưởng tới nhãn: contract, `labels.csv`, catalog, `sources.json`, `tests/conftest.py`, test và attacker;
+- sha256 của mọi file ảnh hưởng tới nhãn: contract, `labels.csv`, catalog, `sources.json`, `tests/conftest.py`, test và attacker; trước khi băm, CRLF được chuẩn hoá thành LF để cùng dữ liệu cho cùng hash trên Windows và Unix;
 - thông tin từng mẫu: ngôn ngữ, compiler, chữ ký hàm, lớp, đã kiểm chứng hay chưa;
 - `dataset_version` = 12 ký tự đầu sha256 của danh sách hash.
 
-Manifest không chứa thời điểm tạo, nên cùng dữ liệu luôn cho cùng manifest.
+Manifest không chứa thời điểm tạo, nên cùng dữ liệu luôn cho cùng manifest. Chỉ khác kiểu xuống dòng LF/CRLF không được tính là sửa nội dung.
 
 RQ1–RQ3 gọi `Dataset().check_ready()` trước khi chạy. Nếu có file bị sửa, thêm hay mất so với manifest thì hàm này báo `DatasetNotReady`.
 Kết quả của RQ nên ghi kèm `dataset_version`.

@@ -93,7 +93,9 @@ class ValidationResult:
 
 
 def sha256_file(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    # Tracked files are text; Git may check them out with CRLF on Windows.
+    # Hash the canonical LF form so the frozen manifest is portable.
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
 def abi_signatures(abi: list) -> list[str]:
@@ -395,7 +397,8 @@ def _check_tests(layout: Layout, entries: list[ContractEntry], res: ValidationRe
     with tempfile.TemporaryDirectory() as tmp:
         xml = Path(tmp) / "junit.xml"
         proc = subprocess.run(
-            [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", f"--junitxml={xml}",
+            [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider",
+             f"--rootdir={layout.root}", f"--junitxml={xml}",
              *[str(p) for p in sorted(files)]],
             cwd=layout.root, capture_output=True, text=True,
         )

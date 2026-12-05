@@ -1,6 +1,6 @@
 {
   "manifest_version": 1,
-  "dataset_version": "1d836989070a",
+  "dataset_version": "961130b4b17c",
   "n_samples": 46,
   "entries": [
     {
@@ -1134,15 +1134,15 @@
     }
   ],
   "files": {
-    "dataset/catalog/candidates.csv": "13aa3a4f71a01ed7da0676fa8cf39ec9f2b01d48581e17d57c75aaaa1d42c90c",
+    "dataset/catalog/candidates.csv": "3683a45ed59ba2a113dac64fb58a4a9b430418f8ed3b4adca3f706e9b4e14c75",
     "dataset/common/ERC20.vy": "da42805ab3594fa6dc5b85543761441a4e1e8a0c4c845f5e1a6303ee35fb6a35",
     "dataset/common/FeeERC20.vy": "52eab412128526cc8630ce8b6cd47d7fd83690ff6cb778be7f6ce22e0416fd19",
     "dataset/common/FlashLender.vy": "fa511aa404ed888deefaec0c7f04c1acc550a4bfd3e40d82594c84c9a5fba31b",
-    "dataset/common/MiniAMM.vy": "31afd9a65ad8506e98b91dbde983e59211ccf5d58f0b84a25de806a102dcb47c",
-    "dataset/common/MockPriceFeed.vy": "c674de45bc9634b2824d4f32fbadd7479b567a2d77c6ac14b90edc2ef2ba77d7",
     "dataset/common/interfaces/IERC20.sol": "ced6a1298477d147eb869ff30b96a3dac1d956404a889ae623abe8e0d6f4ae08",
     "dataset/common/interfaces/IFlashLender.sol": "c459efae287f6a6917aa5875aedcbc0a899780ad00a90cd844f92c3cc174fc12",
     "dataset/common/interfaces/IMiniAMM.sol": "9bbdbc2598243445fb081ddd517ef77f05c71bd1b1b0568327ec3d54568262ec",
+    "dataset/common/MiniAMM.vy": "31afd9a65ad8506e98b91dbde983e59211ccf5d58f0b84a25de806a102dcb47c",
+    "dataset/common/MockPriceFeed.vy": "c674de45bc9634b2824d4f32fbadd7479b567a2d77c6ac14b90edc2ef2ba77d7",
     "dataset/dev/access/Fixed_Treasury.sol": "17bb6564de97f7bc56a6fc67478cc0bce04a2f8379be29f7543d783ee5608b0e",
     "dataset/dev/access/Fixed_Treasury.vy": "2cd81b964ea1e82355b359d3ee146b1a7465204d2281f1d831832d7bb933fce5",
     "dataset/dev/access/Vuln_Treasury.sol": "946341ada557acdbe1e74354cf098f91995bff89ba5fcc2704da34b81eaa3d60",
@@ -1194,7 +1194,7 @@
     "dataset/heldout/unstoppable/Vuln_UnstoppableVault.vy": "adee5b425fd43ab8f106211d236838c65f3c8edcd6d475397b01b3187d2c720f",
     "dataset/labels.csv": "6aae1c6770423098a27419fbd6df956eab6129c9023aed1f5170ff21ccb62586",
     "dataset/sources.json": "d3c0c93585c3195227fb8e55c141f599777cb747f21d00f134b35f39be180501",
-    "tests/conftest.py": "fe2a5d051bc6c22b083115f2fb5ac175de922b0797683d48e38ef4780679e3a7",
+    "tests/conftest.py": "31b745725e71c07d5c068a41b19d0f26902ddd7079265aca201617d04a0b137b",
     "tests/dataset/access/test_treasury_sol.py": "7a291d4be6f1bf5fd71fa827f0666ea398dfe9686676bf12cd96d45a23108d68",
     "tests/dataset/access/test_treasury_vy.py": "11463c492c8cfce0bc391eb16bae626443c54a8c5824470b1448afa9af604119",
     "tests/dataset/arith/test_credit_line_sol.py": "7c0d3acc983c2e56008cfcd0f8be891bb07f77fa84a55c6ec2aa9cbca816c812",

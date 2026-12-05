@@ -33,8 +33,12 @@ def setOwner(_new: address):
 FIXED = VULN.replace("def setOwner(_new: address):\n",
                      "def setOwner(_new: address):\n    assert msg.sender == self.owner  # FIX: kiểm tra quyền\n")
 TEST = '''import boa
+import boa.interpret
 import pytest
 from pathlib import Path
+from tempfile import gettempdir
+
+boa.interpret.set_cache_dir(str(Path(gettempdir()) / "blockchain-titanoboa-cache"))
 
 DEV = Path(__file__).resolve().parents[3] / "dataset" / "dev" / "g"
 
@@ -219,8 +223,10 @@ def test_run_tests_freeze_and_tamper(mini):
     m = freeze(mini)
     assert m["n_samples"] == 2 and m == freeze(mini)            # cùng dữ liệu → cùng manifest
     assert check_ready(mini)["dataset_version"] == m["dataset_version"]
-
-    (mini.dataset / "dev" / "g" / "Vuln_Box.vy").write_text(VULN + "\n# sửa sau khi đóng băng\n")
+    source = mini.dataset / "dev" / "g" / "Vuln_Box.vy"
+    source.write_bytes(source.read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n"))
+    assert check_ready(mini)["dataset_version"] == m["dataset_version"]  # chỉ đổi xuống dòng
+    source.write_text(VULN + "\n# sửa sau khi đóng băng\n")
     with pytest.raises(DatasetNotReady, match="đã bị sửa"):
         check_ready(mini)
 

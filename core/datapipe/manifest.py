@@ -73,7 +73,7 @@ def load_manifest(layout: Layout = Layout()) -> dict:
 
 
 def check_ready(layout: Layout = Layout()) -> dict:
-    """Dataset hiện tại phải khớp manifest từng byte, và mọi mẫu đã kiểm chứng."""
+    """Dataset hiện tại phải khớp manifest sau chuẩn hóa xuống dòng, và mọi mẫu đã kiểm chứng."""
     m = load_manifest(layout)
     now = {p.relative_to(layout.root).as_posix(): sha256_file(p) for p in tracked_files(layout)}
     problems = []
