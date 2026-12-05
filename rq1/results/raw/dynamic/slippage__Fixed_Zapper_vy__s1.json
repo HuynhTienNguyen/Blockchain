@@ -1,0 +1,21 @@
+{
+ "file": "slippage/Fixed_Zapper.vy",
+ "seed": 1,
+ "budget": 3000,
+ "found": true,
+ "oracle": "O1",
+ "profit_usd": 4.12e-16,
+ "victim_loss_usd": 0.0,
+ "sequences": 2531,
+ "txs": 11597,
+ "seconds": 31.084,
+ "corpus": 36,
+ "coverage": 49,
+ "o1_time_hits": 0,
+ "trace": [
+  "nạn nhân: victim_zap",
+  "agent: amm.swap(WETH, 1)"
+ ],
+ "functions": [],
+ "o1_time_example": []
+}

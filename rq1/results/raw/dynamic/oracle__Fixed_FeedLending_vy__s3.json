@@ -1,0 +1,18 @@
+{
+ "file": "oracle/Fixed_FeedLending.vy",
+ "seed": 3,
+ "budget": 3000,
+ "found": false,
+ "oracle": "",
+ "profit_usd": 0.0,
+ "victim_loss_usd": 0.0,
+ "sequences": 3000,
+ "txs": 11553,
+ "seconds": 28.604,
+ "corpus": 90,
+ "coverage": 134,
+ "o1_time_hits": 0,
+ "trace": [],
+ "functions": [],
+ "o1_time_example": []
+}

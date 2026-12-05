@@ -1,0 +1,201 @@
+{
+  "contract": "Vuln_FeeVault",
+  "lang": "vyper",
+  "path": "/home/cachyost/Personal/university/hk7/Blockchain/Blockchain/dataset/dev/composability/Vuln_FeeVault.vy",
+  "facts": {
+    "name": "Vuln_FeeVault",
+    "lang": "vyper",
+    "path": "/home/cachyost/Personal/university/hk7/Blockchain/Blockchain/dataset/dev/composability/Vuln_FeeVault.vy",
+    "state_vars": {
+      "token": "IERC20",
+      "balanceOf": "HashMap[(address, uint256)]",
+      "totalDeposits": "uint256"
+    },
+    "functions": [
+      {
+        "name": "__init__",
+        "visibility": "deploy",
+        "mutability": "nonpayable",
+        "params": [
+          [
+            "_token",
+            "IERC20"
+          ]
+        ],
+        "reads": [],
+        "writes": [
+          {
+            "var": "token",
+            "order": 1,
+            "line": 19,
+            "op": "=",
+            "uses": [
+              "_token"
+            ]
+          }
+        ],
+        "calls": [],
+        "sender_checks": [],
+        "auth_vars": [],
+        "param_derived": [
+          "_token"
+        ],
+        "env_reads": [],
+        "arithmetic": [],
+        "nonreentrant": false,
+        "internal_calls": [],
+        "local_copies": {},
+        "line_start": 18,
+        "line_end": 19
+      },
+      {
+        "name": "deposit",
+        "visibility": "external",
+        "mutability": "nonpayable",
+        "params": [
+          [
+            "_amount",
+            "uint256"
+          ]
+        ],
+        "reads": [
+          "token",
+          "balanceOf",
+          "totalDeposits"
+        ],
+        "writes": [
+          {
+            "var": "balanceOf",
+            "order": 5,
+            "line": 27,
+            "op": "+=",
+            "uses": [
+              "credited"
+            ]
+          },
+          {
+            "var": "totalDeposits",
+            "order": 7,
+            "line": 28,
+            "op": "+=",
+            "uses": [
+              "credited"
+            ]
+          }
+        ],
+        "calls": [
+          {
+            "target": "self.token",
+            "function": "transferFrom",
+            "kind": "call",
+            "sends_value": false,
+            "checked": true,
+            "order": 0,
+            "line": 25,
+            "args": [
+              "msg.sender",
+              "self",
+              "_amount"
+            ],
+            "low_level": false
+          }
+        ],
+        "sender_checks": [],
+        "auth_vars": [],
+        "param_derived": [
+          "_amount",
+          "credited"
+        ],
+        "env_reads": [],
+        "arithmetic": [],
+        "nonreentrant": false,
+        "internal_calls": [],
+        "local_copies": {
+          "credited": "_amount"
+        },
+        "line_start": 23,
+        "line_end": 29
+      },
+      {
+        "name": "withdraw",
+        "visibility": "external",
+        "mutability": "nonpayable",
+        "params": [
+          [
+            "_amount",
+            "uint256"
+          ]
+        ],
+        "reads": [
+          "balanceOf",
+          "totalDeposits",
+          "token"
+        ],
+        "writes": [
+          {
+            "var": "balanceOf",
+            "order": 1,
+            "line": 34,
+            "op": "-=",
+            "uses": [
+              "_amount"
+            ]
+          },
+          {
+            "var": "totalDeposits",
+            "order": 3,
+            "line": 35,
+            "op": "-=",
+            "uses": [
+              "_amount"
+            ]
+          }
+        ],
+        "calls": [
+          {
+            "target": "self.token",
+            "function": "transfer",
+            "kind": "call",
+            "sends_value": false,
+            "checked": true,
+            "order": 4,
+            "line": 36,
+            "args": [
+              "msg.sender",
+              "_amount"
+            ],
+            "low_level": false
+          }
+        ],
+        "sender_checks": [],
+        "auth_vars": [],
+        "param_derived": [
+          "_amount"
+        ],
+        "env_reads": [],
+        "arithmetic": [],
+        "nonreentrant": false,
+        "internal_calls": [],
+        "local_copies": {},
+        "line_start": 33,
+        "line_end": 36
+      }
+    ],
+    "compiler": "vyper-0.4.3",
+    "struct_with_mapping": []
+  },
+  "findings": [
+    {
+      "detector": "fee_on_transfer_credit",
+      "rq1_class": "lap_ghep",
+      "function": "deposit",
+      "line": 25,
+      "message": "ghi có đúng '_amount' sau transferFrom, không đo số token thực nhận (sai với token thu phí khi chuyển)",
+      "confidence": "low",
+      "hints": {
+        "entrypoint": "deposit"
+      }
+    }
+  ],
+  "elapsed_s": 0.07627384499937762
+}

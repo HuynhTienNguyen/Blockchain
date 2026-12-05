@@ -25,6 +25,8 @@ class StateWrite:
     var: str                    # tên biến trạng thái, ví dụ "balanceOf", "owner"
     order: int
     line: int
+    op: str = "="               # "=" | "+=" | "-=" | "*=" ... | "delete"
+    uses: list[str] = field(default_factory=list)   # tên (biến trạng thái / local / tham số) xuất hiện ở vế phải
 
 
 @dataclass
@@ -37,6 +39,8 @@ class ExternalCall:
     checked: bool               # kết quả trả về có được kiểm tra (assert/require/revert khi thất bại) không
     order: int
     line: int
+    args: list[str] = field(default_factory=list)   # đối số dạng chuỗi, ví dụ ["msg.sender", "self", "_amount", "0"]
+    low_level: bool = False     # raw_call / .call cấp thấp (không tự revert khi thất bại)
 
 
 @dataclass
@@ -45,6 +49,8 @@ class Arithmetic:
     op: str                     # "div" | "mul" | "add" | "sub" | "mod" | "unsafe_*"
     rounds_up: bool             # đã dùng mẫu làm tròn lên, ví dụ (a + b - 1) // b
     line: int
+    assigned_to: str = ""       # local / biến trạng thái nhận kết quả của câu lệnh chứa phép toán
+    narrowing: bool = False     # ép kiểu xuống số nguyên hẹp hơn 256 bit (op = "downcast")
 
 
 @dataclass
@@ -56,10 +62,14 @@ class FunctionFacts:
     reads: list[str] = field(default_factory=list)                   # biến trạng thái được đọc
     writes: list[StateWrite] = field(default_factory=list)
     calls: list[ExternalCall] = field(default_factory=list)
-    sender_checks: list[str] = field(default_factory=list)  # biến/biểu thức so với msg.sender trước khi làm gì đó, ví dụ ["owner"]
+    sender_checks: list[str] = field(default_factory=list)  # biến trạng thái trong điều kiện có msg.sender (assert/require), ví dụ ["owner"]
+    auth_vars: list[str] = field(default_factory=list)      # biến trạng thái được so BẰNG với msg.sender (msg.sender == self.owner)
+    param_derived: list[str] = field(default_factory=list)  # tham số + local tính từ tham số (kể cả qua abi_decode)
     env_reads: list[str] = field(default_factory=list)      # "block.number", "block.timestamp", "tx.origin", "msg.value", "self.balance"
     arithmetic: list[Arithmetic] = field(default_factory=list)
     nonreentrant: bool = False                              # Vyper @nonreentrant / Solidity modifier nonReentrant
+    internal_calls: list[str] = field(default_factory=list) # hàm internal đã được trải phẳng vào hàm này
+    local_copies: dict[str, str] = field(default_factory=dict)  # local chỉ là bản sao của một tên khác: {x: _amount}
     line_start: int = 0
     line_end: int = 0
 
@@ -76,6 +86,8 @@ class ContractFacts:
     path: str
     state_vars: dict[str, str] = field(default_factory=dict)   # {tên: kiểu}
     functions: list[FunctionFacts] = field(default_factory=list)
+    compiler: str = ""                                      # ví dụ "vyper-0.4.3", "0.7.6"
+    struct_with_mapping: list[str] = field(default_factory=list)  # struct có trường mapping (Solidity)
 
     def function(self, name: str) -> FunctionFacts:
         return next(f for f in self.functions if f.name == name)
@@ -95,4 +107,13 @@ class ContractFacts:
             )
             for f in d["functions"]
         ]
-        return cls(name=d["name"], lang=d["lang"], path=d["path"], state_vars=dict(d["state_vars"]), functions=fns)
+        return cls(name=d["name"], lang=d["lang"], path=d["path"], state_vars=dict(d["state_vars"]), functions=fns,
+                   compiler=d.get("compiler", ""), struct_with_mapping=list(d.get("struct_with_mapping", [])))
+
+    @property
+    def solidity_pre_08(self) -> bool:
+        """Solidity < 0.8: phép toán không tự kiểm tra tràn số."""
+        if self.lang != "solidity":
+            return False
+        major, minor = (int(x) for x in self.compiler.split(".")[:2])
+        return (major, minor) < (0, 8)

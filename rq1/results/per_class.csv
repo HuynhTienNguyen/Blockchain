@@ -1,0 +1,9 @@
+class,name,n_vuln,n_fixed,recall_S_right_class,recall_S,recall_S_med,recall_D,recall_D_time,recall_S∪D,recall_S∩D,recall_Smed∪D,recall_Smed∩D,fp_S,fp_S_med,fp_D,fp_D_time,fp_S∪D,fp_S∩D,fp_Smed∪D,fp_Smed∩D,vuln_files
+ngon_ngu_evm,EVM/ngôn ngữ,7,7,0.714,0.857,0.857,1.0,1.0,1.0,0.857,1.0,0.857,1,0,0,0,1,0,0,0,access/Vuln_Treasury.sol;access/Vuln_Treasury.vy;composability/Vuln_Leverage.vy;governance/Vuln_Council.vy;reentrancy/Vuln_Bank.vy;unchecked/Vuln_Exchange.vy;unchecked/Vuln_TokenVault.sol
+trang_thai,Trạng thái,5,5,0.2,1.0,0.6,0.4,0.4,1.0,0.4,0.8,0.2,3,1,0,0,3,0,1,0,governance/Vuln_Governor.vy;reentrancy/Vuln_Bank.vy;reentrancy/Vuln_EthVault.vy;state/Vuln_Escrow.sol;state/Vuln_SelfTransferBank.sol
+so_hoc,Số học,6,6,0.833,1.0,0.667,0.5,0.5,1.0,0.5,1.0,0.167,5,1,0,0,5,0,1,0,arith/Vuln_CreditLine.sol;arith/Vuln_TimeLock.sol;composability/Vuln_FeeVault.vy;inflation/Vuln_Vault.vy;rounding/Vuln_RoundingVault.vy;state/Vuln_SelfTransferBank.sol
+lien_contract,Liên contract,2,2,0.5,1.0,0.5,0.5,0.5,1.0,0.5,0.5,0.5,0,0,0,0,0,0,0,0,composability/Vuln_Leverage.vy;reentrancy/Vuln_EthVault.vy
+nguon_gia,Oracle,2,2,1.0,1.0,1.0,0.0,0.0,1.0,0.0,1.0,0.0,2,0,0,0,2,0,0,0,oracle/Vuln_FeedLending.vy;oracle/Vuln_SpotLending.vy
+kinh_te,Kinh tế,4,4,0.5,1.0,1.0,0.5,0.5,1.0,0.5,1.0,0.5,3,0,1,1,4,0,1,0,flashloan/Vuln_RewardPool.vy;inflation/Vuln_Vault.vy;oracle/Vuln_SpotLending.vy;slippage/Vuln_Zapper.vy
+lap_ghep,Composability,5,5,0.8,1.0,0.8,1.0,1.0,1.0,1.0,1.0,0.8,2,0,1,1,3,0,1,0,composability/Vuln_FeeVault.vy;composability/Vuln_Leverage.vy;flashloan/Vuln_RewardPool.vy;slippage/Vuln_Zapper.vy;unchecked/Vuln_TokenVault.sol
+quan_tri,Governance,2,2,0.5,0.5,0.5,0.5,0.5,1.0,0.0,1.0,0.0,1,0,0,0,1,0,0,0,governance/Vuln_Council.vy;governance/Vuln_Governor.vy
