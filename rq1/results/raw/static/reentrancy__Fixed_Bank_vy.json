@@ -1,0 +1,102 @@
+{
+  "contract": "Fixed_Bank",
+  "lang": "vyper",
+  "path": "/home/cachyost/Personal/university/hk7/Blockchain/Blockchain/dataset/dev/reentrancy/Fixed_Bank.vy",
+  "facts": {
+    "name": "Fixed_Bank",
+    "lang": "vyper",
+    "path": "/home/cachyost/Personal/university/hk7/Blockchain/Blockchain/dataset/dev/reentrancy/Fixed_Bank.vy",
+    "state_vars": {
+      "balances": "HashMap[(address, uint256)]"
+    },
+    "functions": [
+      {
+        "name": "deposit",
+        "visibility": "external",
+        "mutability": "payable",
+        "params": [],
+        "reads": [
+          "balances"
+        ],
+        "writes": [
+          {
+            "var": "balances",
+            "order": 1,
+            "line": 15,
+            "op": "+=",
+            "uses": []
+          }
+        ],
+        "calls": [],
+        "sender_checks": [],
+        "auth_vars": [],
+        "param_derived": [],
+        "env_reads": [
+          "msg.value"
+        ],
+        "arithmetic": [],
+        "nonreentrant": false,
+        "internal_calls": [],
+        "local_copies": {},
+        "line_start": 14,
+        "line_end": 15
+      },
+      {
+        "name": "withdraw",
+        "visibility": "external",
+        "mutability": "nonpayable",
+        "params": [
+          [
+            "_amount",
+            "uint256"
+          ]
+        ],
+        "reads": [
+          "balances"
+        ],
+        "writes": [
+          {
+            "var": "balances",
+            "order": 3,
+            "line": 22,
+            "op": "-=",
+            "uses": [
+              "_amount"
+            ]
+          }
+        ],
+        "calls": [
+          {
+            "target": "msg.sender",
+            "function": "",
+            "kind": "call",
+            "sends_value": true,
+            "checked": true,
+            "order": 4,
+            "line": 23,
+            "args": [],
+            "low_level": true
+          }
+        ],
+        "sender_checks": [
+          "balances"
+        ],
+        "auth_vars": [],
+        "param_derived": [
+          "_amount"
+        ],
+        "env_reads": [],
+        "arithmetic": [],
+        "nonreentrant": true,
+        "internal_calls": [],
+        "local_copies": {},
+        "line_start": 20,
+        "line_end": 23
+      }
+    ],
+    "compiler": "vyper-0.4.3",
+    "struct_with_mapping": []
+  },
+  "findings": [],
+  "elapsed_s": 0.04298933199606836
+}

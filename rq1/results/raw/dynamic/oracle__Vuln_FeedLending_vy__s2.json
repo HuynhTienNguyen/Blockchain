@@ -1,0 +1,26 @@
+{
+ "file": "oracle/Vuln_FeedLending.vy",
+ "seed": 2,
+ "budget": 3000,
+ "found": true,
+ "oracle": "O1",
+ "profit_usd": 776.6279631452242,
+ "victim_loss_usd": 0.0,
+ "sequences": 1359,
+ "txs": 5386,
+ "seconds": 12.348,
+ "corpus": 93,
+ "coverage": 134,
+ "o1_time_hits": 0,
+ "trace": [
+  "oracle ngừng cập nhật, 1 ngày sau giá WETH giảm 50%",
+  "agent: target.depositCollateral(18446744073709551617)",
+  "agent: target.borrow(10,000e18)",
+  "oracle ngừng cập nhật, 1 ngày sau giá WETH giảm 50%"
+ ],
+ "functions": [
+  "depositCollateral",
+  "borrow"
+ ],
+ "o1_time_example": []
+}

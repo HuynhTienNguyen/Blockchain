@@ -1,0 +1,27 @@
+{
+ "file": "state/Vuln_SelfTransferBank.sol",
+ "seed": 2,
+ "budget": 3000,
+ "found": true,
+ "oracle": "O1+O2",
+ "profit_usd": 100.0,
+ "victim_loss_usd": 10000.0,
+ "sequences": 2730,
+ "txs": 13959,
+ "seconds": 27.222,
+ "corpus": 83,
+ "coverage": 124,
+ "o1_time_hits": 0,
+ "trace": [
+  "agent: target.deposit(view:70a08231(victim))  ⟲ khi nhận ETH gọi lại target.deposit(view:70a08231(victim)) ×3",
+  "agent: target.transfer(agent, <số lượng vừa dùng>)  ⟲ khi nhận ETH gọi lại target.transfer(agent, <số lượng vừa dùng>) ×1",
+  "agent: target.withdraw(view:70a08231(victim))",
+  "agent: target.withdraw(balance(ETH, self))"
+ ],
+ "functions": [
+  "deposit",
+  "transfer",
+  "withdraw"
+ ],
+ "o1_time_example": []
+}

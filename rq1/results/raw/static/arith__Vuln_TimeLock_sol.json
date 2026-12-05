@@ -1,0 +1,204 @@
+{
+  "contract": "Vuln_TimeLock",
+  "lang": "solidity",
+  "path": "/home/cachyost/Personal/university/hk7/Blockchain/Blockchain/dataset/dev/arith/Vuln_TimeLock.sol",
+  "facts": {
+    "name": "Vuln_TimeLock",
+    "lang": "solidity",
+    "path": "/home/cachyost/Personal/university/hk7/Blockchain/Blockchain/dataset/dev/arith/Vuln_TimeLock.sol",
+    "state_vars": {
+      "balances": "mapping(address => uint256)",
+      "lockTime": "mapping(address => uint256)"
+    },
+    "functions": [
+      {
+        "name": "deposit",
+        "visibility": "external",
+        "mutability": "payable",
+        "params": [],
+        "reads": [
+          "balances"
+        ],
+        "writes": [
+          {
+            "var": "balances",
+            "order": 1,
+            "line": 13,
+            "op": "+=",
+            "uses": []
+          },
+          {
+            "var": "lockTime",
+            "order": 3,
+            "line": 14,
+            "op": "=",
+            "uses": []
+          }
+        ],
+        "calls": [],
+        "sender_checks": [],
+        "auth_vars": [],
+        "param_derived": [],
+        "env_reads": [
+          "msg.value",
+          "block.timestamp"
+        ],
+        "arithmetic": [
+          {
+            "op": "unsafe_add",
+            "rounds_up": false,
+            "line": 13,
+            "assigned_to": "balances",
+            "narrowing": false
+          },
+          {
+            "op": "unsafe_add",
+            "rounds_up": false,
+            "line": 14,
+            "assigned_to": "lockTime",
+            "narrowing": false
+          }
+        ],
+        "nonreentrant": false,
+        "internal_calls": [],
+        "local_copies": {},
+        "line_start": 12,
+        "line_end": 15
+      },
+      {
+        "name": "increaseLockTime",
+        "visibility": "public",
+        "mutability": "nonpayable",
+        "params": [
+          [
+            "_secondsToIncrease",
+            "uint256"
+          ]
+        ],
+        "reads": [
+          "lockTime"
+        ],
+        "writes": [
+          {
+            "var": "lockTime",
+            "order": 1,
+            "line": 18,
+            "op": "+=",
+            "uses": [
+              "_secondsToIncrease"
+            ]
+          }
+        ],
+        "calls": [],
+        "sender_checks": [],
+        "auth_vars": [],
+        "param_derived": [
+          "_secondsToIncrease"
+        ],
+        "env_reads": [],
+        "arithmetic": [
+          {
+            "op": "unsafe_add",
+            "rounds_up": false,
+            "line": 18,
+            "assigned_to": "lockTime",
+            "narrowing": false
+          }
+        ],
+        "nonreentrant": false,
+        "internal_calls": [],
+        "local_copies": {},
+        "line_start": 17,
+        "line_end": 19
+      },
+      {
+        "name": "withdraw",
+        "visibility": "public",
+        "mutability": "nonpayable",
+        "params": [],
+        "reads": [
+          "balances",
+          "lockTime"
+        ],
+        "writes": [
+          {
+            "var": "balances",
+            "order": 7,
+            "line": 25,
+            "op": "=",
+            "uses": []
+          }
+        ],
+        "calls": [
+          {
+            "target": "msg.sender",
+            "function": "",
+            "kind": "call",
+            "sends_value": true,
+            "checked": true,
+            "order": 8,
+            "line": 26,
+            "args": [],
+            "low_level": true
+          }
+        ],
+        "sender_checks": [
+          "balances",
+          "lockTime"
+        ],
+        "auth_vars": [],
+        "param_derived": [],
+        "env_reads": [
+          "block.timestamp"
+        ],
+        "arithmetic": [],
+        "nonreentrant": false,
+        "internal_calls": [],
+        "local_copies": {},
+        "line_start": 21,
+        "line_end": 28
+      }
+    ],
+    "compiler": "0.7.6",
+    "struct_with_mapping": []
+  },
+  "findings": [
+    {
+      "detector": "integer_overflow",
+      "rq1_class": "so_hoc",
+      "function": "deposit",
+      "line": 13,
+      "message": "phép add không kiểm tra tràn số (Solidity < 0.8)",
+      "confidence": "medium",
+      "hints": {
+        "entrypoint": "deposit",
+        "target_var": "balances"
+      }
+    },
+    {
+      "detector": "integer_overflow",
+      "rq1_class": "so_hoc",
+      "function": "deposit",
+      "line": 14,
+      "message": "phép add không kiểm tra tràn số (Solidity < 0.8)",
+      "confidence": "medium",
+      "hints": {
+        "entrypoint": "deposit",
+        "target_var": "lockTime"
+      }
+    },
+    {
+      "detector": "integer_overflow",
+      "rq1_class": "so_hoc",
+      "function": "increaseLockTime",
+      "line": 18,
+      "message": "phép add không kiểm tra tràn số (Solidity < 0.8)",
+      "confidence": "medium",
+      "hints": {
+        "entrypoint": "increaseLockTime",
+        "target_var": "lockTime"
+      }
+    }
+  ],
+  "elapsed_s": 0.014266466001572553
+}

@@ -1,0 +1,22 @@
+{
+ "file": "composability/Vuln_FeeVault.vy",
+ "seed": 2,
+ "budget": 3000,
+ "found": true,
+ "oracle": "O2",
+ "profit_usd": 0.0,
+ "victim_loss_usd": 10000.0,
+ "sequences": 1,
+ "txs": 1,
+ "seconds": 0.011,
+ "corpus": 0,
+ "coverage": 0,
+ "o1_time_hits": 0,
+ "trace": [
+  "sybil: target.deposit(10,000e18)"
+ ],
+ "functions": [
+  "deposit"
+ ],
+ "o1_time_example": []
+}

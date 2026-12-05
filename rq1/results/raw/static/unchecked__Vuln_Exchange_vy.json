@@ -1,0 +1,215 @@
+{
+  "contract": "Vuln_Exchange",
+  "lang": "vyper",
+  "path": "/home/cachyost/Personal/university/hk7/Blockchain/Blockchain/dataset/dev/unchecked/Vuln_Exchange.vy",
+  "facts": {
+    "name": "Vuln_Exchange",
+    "lang": "vyper",
+    "path": "/home/cachyost/Personal/university/hk7/Blockchain/Blockchain/dataset/dev/unchecked/Vuln_Exchange.vy",
+    "state_vars": {
+      "weth": "IERC20",
+      "usdc": "IERC20",
+      "owner": "address"
+    },
+    "functions": [
+      {
+        "name": "__init__",
+        "visibility": "deploy",
+        "mutability": "nonpayable",
+        "params": [
+          [
+            "_weth",
+            "IERC20"
+          ],
+          [
+            "_usdc",
+            "IERC20"
+          ]
+        ],
+        "reads": [],
+        "writes": [
+          {
+            "var": "weth",
+            "order": 1,
+            "line": 20,
+            "op": "=",
+            "uses": [
+              "_weth"
+            ]
+          },
+          {
+            "var": "usdc",
+            "order": 3,
+            "line": 21,
+            "op": "=",
+            "uses": [
+              "_usdc"
+            ]
+          },
+          {
+            "var": "owner",
+            "order": 5,
+            "line": 22,
+            "op": "=",
+            "uses": []
+          }
+        ],
+        "calls": [],
+        "sender_checks": [],
+        "auth_vars": [],
+        "param_derived": [
+          "_weth",
+          "_usdc"
+        ],
+        "env_reads": [],
+        "arithmetic": [],
+        "nonreentrant": false,
+        "internal_calls": [],
+        "local_copies": {},
+        "line_start": 19,
+        "line_end": 22
+      },
+      {
+        "name": "buy",
+        "visibility": "external",
+        "mutability": "nonpayable",
+        "params": [
+          [
+            "_wethAmount",
+            "uint256"
+          ]
+        ],
+        "reads": [
+          "usdc",
+          "weth"
+        ],
+        "writes": [],
+        "calls": [
+          {
+            "target": "self.usdc.address",
+            "function": "transferFrom",
+            "kind": "call",
+            "sends_value": false,
+            "checked": false,
+            "order": 6,
+            "line": 31,
+            "args": [
+              "msg.sender",
+              "self",
+              "cost"
+            ],
+            "low_level": true
+          },
+          {
+            "target": "self.weth",
+            "function": "transfer",
+            "kind": "call",
+            "sends_value": false,
+            "checked": true,
+            "order": 8,
+            "line": 38,
+            "args": [
+              "msg.sender",
+              "_wethAmount"
+            ],
+            "low_level": false
+          }
+        ],
+        "sender_checks": [],
+        "auth_vars": [],
+        "param_derived": [
+          "_wethAmount",
+          "cost",
+          "success",
+          "response"
+        ],
+        "env_reads": [],
+        "arithmetic": [
+          {
+            "op": "mul",
+            "rounds_up": false,
+            "line": 28,
+            "assigned_to": "cost",
+            "narrowing": false
+          }
+        ],
+        "nonreentrant": false,
+        "internal_calls": [],
+        "local_copies": {},
+        "line_start": 26,
+        "line_end": 38
+      },
+      {
+        "name": "collect",
+        "visibility": "external",
+        "mutability": "nonpayable",
+        "params": [],
+        "reads": [
+          "owner",
+          "usdc"
+        ],
+        "writes": [],
+        "calls": [
+          {
+            "target": "self.usdc",
+            "function": "transfer",
+            "kind": "call",
+            "sends_value": false,
+            "checked": true,
+            "order": 2,
+            "line": 45,
+            "args": [
+              "self.owner",
+              "self.usdc.balanceOf(self)"
+            ],
+            "low_level": false
+          },
+          {
+            "target": "self.usdc",
+            "function": "balanceOf",
+            "kind": "staticcall",
+            "sends_value": false,
+            "checked": true,
+            "order": 2,
+            "line": 45,
+            "args": [
+              "self"
+            ],
+            "low_level": false
+          }
+        ],
+        "sender_checks": [
+          "owner"
+        ],
+        "auth_vars": [
+          "owner"
+        ],
+        "param_derived": [],
+        "env_reads": [],
+        "arithmetic": [],
+        "nonreentrant": false,
+        "internal_calls": [],
+        "local_copies": {},
+        "line_start": 42,
+        "line_end": 45
+      }
+    ],
+    "compiler": "vyper-0.4.3",
+    "struct_with_mapping": []
+  },
+  "findings": [
+    {
+      "detector": "unchecked_call",
+      "rq1_class": "ngon_ngu_evm",
+      "function": "buy",
+      "line": 31,
+      "message": "lời gọi cấp thấp tới self.usdc.address.transferFrom không kiểm tra kết quả",
+      "confidence": "high",
+      "hints": {
+        "entrypoint": "buy",
+        "call": "transferFrom"
+      }
+    }
+  ],
+  "elapsed_s": 0.11831132099905517
+}
