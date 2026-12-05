@@ -1,0 +1,346 @@
+{
+ "file": "slippage/Fixed_Zapper.vy",
+ "vulnerable": false,
+ "mode": "G",
+ "static_s": 0.2241,
+ "runs": [
+  {
+   "file": "slippage/Fixed_Zapper.vy",
+   "seed": 0,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 12876,
+   "seconds": 125.62,
+   "corpus": 39,
+   "coverage": 49,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.2221,
+   "cov_curve": [
+    [
+     1,
+     3
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     25,
+     18
+    ],
+    [
+     50,
+     20
+    ],
+    [
+     100,
+     28
+    ],
+    [
+     250,
+     43
+    ],
+    [
+     500,
+     46
+    ],
+    [
+     1000,
+     48
+    ],
+    [
+     1500,
+     49
+    ],
+    [
+     2000,
+     49
+    ],
+    [
+     2500,
+     49
+    ],
+    [
+     3000,
+     49
+    ]
+   ]
+  },
+  {
+   "file": "slippage/Fixed_Zapper.vy",
+   "seed": 1,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 12330,
+   "seconds": 116.465,
+   "corpus": 40,
+   "coverage": 49,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.2221,
+   "cov_curve": [
+    [
+     1,
+     2
+    ],
+    [
+     10,
+     10
+    ],
+    [
+     25,
+     15
+    ],
+    [
+     50,
+     17
+    ],
+    [
+     100,
+     22
+    ],
+    [
+     250,
+     36
+    ],
+    [
+     500,
+     44
+    ],
+    [
+     1000,
+     47
+    ],
+    [
+     1500,
+     49
+    ],
+    [
+     2000,
+     49
+    ],
+    [
+     2500,
+     49
+    ],
+    [
+     3000,
+     49
+    ]
+   ]
+  },
+  {
+   "file": "slippage/Fixed_Zapper.vy",
+   "seed": 2,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 12879,
+   "seconds": 114.28,
+   "corpus": 41,
+   "coverage": 49,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.2221,
+   "cov_curve": [
+    [
+     1,
+     2
+    ],
+    [
+     10,
+     9
+    ],
+    [
+     25,
+     14
+    ],
+    [
+     50,
+     20
+    ],
+    [
+     100,
+     28
+    ],
+    [
+     250,
+     41
+    ],
+    [
+     500,
+     46
+    ],
+    [
+     1000,
+     47
+    ],
+    [
+     1500,
+     49
+    ],
+    [
+     2000,
+     49
+    ],
+    [
+     2500,
+     49
+    ],
+    [
+     3000,
+     49
+    ]
+   ]
+  },
+  {
+   "file": "slippage/Fixed_Zapper.vy",
+   "seed": 3,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 12402,
+   "seconds": 111.545,
+   "corpus": 35,
+   "coverage": 49,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.2221,
+   "cov_curve": [
+    [
+     1,
+     2
+    ],
+    [
+     10,
+     9
+    ],
+    [
+     25,
+     17
+    ],
+    [
+     50,
+     22
+    ],
+    [
+     100,
+     28
+    ],
+    [
+     250,
+     42
+    ],
+    [
+     500,
+     45
+    ],
+    [
+     1000,
+     48
+    ],
+    [
+     1500,
+     48
+    ],
+    [
+     2000,
+     48
+    ],
+    [
+     2500,
+     49
+    ],
+    [
+     3000,
+     49
+    ]
+   ]
+  },
+  {
+   "file": "slippage/Fixed_Zapper.vy",
+   "seed": 4,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 461.2335081029605,
+   "victim_loss_usd": 0.0,
+   "sequences": 1248,
+   "txs": 5774,
+   "seconds": 51.188,
+   "corpus": 37,
+   "coverage": 47,
+   "o1_time_hits": 0,
+   "trace": [
+    "nạn nhân: victim_zap",
+    "agent: amm.swap(WETH, balance(WETH, self))",
+    "agent: amm.swap(USDC, balance(USDC, self)*1/4)"
+   ],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.2221,
+   "cov_curve": [
+    [
+     1,
+     2
+    ],
+    [
+     10,
+     9
+    ],
+    [
+     25,
+     17
+    ],
+    [
+     50,
+     21
+    ],
+    [
+     100,
+     26
+    ],
+    [
+     250,
+     40
+    ],
+    [
+     500,
+     46
+    ],
+    [
+     1000,
+     47
+    ]
+   ]
+  }
+ ]
+}

@@ -20,6 +20,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import dataclass, field
+from pathlib import Path
 
 import boa
 from eth_utils import keccak, to_checksum_address
@@ -32,7 +33,7 @@ E18 = 10**18
 MAX_UINT = 2**256 - 1
 ETH_PRICE = 2_000 * E18
 VICTIM_LOSS_TOLERANCE = 0.05          # nạn nhân được phép mất ≤ 5% (phí swap, phí token, làm tròn)
-AGENT_PATH = __file__.rsplit("/", 1)[0] + "/AttackerAgent.vy"
+AGENT_PATH = str(Path(__file__).with_name("AttackerAgent.vy"))
 
 
 def named_address(name: str) -> str:
@@ -161,7 +162,7 @@ class Builder:
 
     def deploy_extra(self, path, *args, name=None):
         c = deploy(path, *args)
-        self._track(c, path, name or str(path).rsplit("/", 1)[-1].split(".")[0])
+        self._track(c, path, name or Path(path).stem)
         self.extras.append(c)
         return c
 

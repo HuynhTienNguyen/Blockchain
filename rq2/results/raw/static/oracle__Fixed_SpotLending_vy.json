@@ -1,0 +1,443 @@
+{
+  "contract": "Fixed_SpotLending",
+  "lang": "vyper",
+  "path": "D:\\BT\\IS355_DoAn\\dataset\\dev\\oracle\\Fixed_SpotLending.vy",
+  "facts": {
+    "name": "Fixed_SpotLending",
+    "lang": "vyper",
+    "path": "D:\\BT\\IS355_DoAn\\dataset\\dev\\oracle\\Fixed_SpotLending.vy",
+    "state_vars": {
+      "weth": "IERC20",
+      "usdc": "IERC20",
+      "amm": "IAMM",
+      "collateral": "HashMap[(address, uint256)]",
+      "debt": "HashMap[(address, uint256)]"
+    },
+    "functions": [
+      {
+        "name": "__init__",
+        "visibility": "deploy",
+        "mutability": "nonpayable",
+        "params": [
+          [
+            "_weth",
+            "IERC20"
+          ],
+          [
+            "_usdc",
+            "IERC20"
+          ],
+          [
+            "_amm",
+            "IAMM"
+          ]
+        ],
+        "reads": [],
+        "writes": [
+          {
+            "var": "weth",
+            "order": 1,
+            "line": 28,
+            "op": "=",
+            "uses": [
+              "_weth"
+            ]
+          },
+          {
+            "var": "usdc",
+            "order": 3,
+            "line": 29,
+            "op": "=",
+            "uses": [
+              "_usdc"
+            ]
+          },
+          {
+            "var": "amm",
+            "order": 5,
+            "line": 30,
+            "op": "=",
+            "uses": [
+              "_amm"
+            ]
+          }
+        ],
+        "calls": [],
+        "sender_checks": [],
+        "auth_vars": [],
+        "param_derived": [
+          "_weth",
+          "_usdc",
+          "_amm"
+        ],
+        "env_reads": [],
+        "arithmetic": [],
+        "nonreentrant": false,
+        "internal_calls": [],
+        "local_copies": {},
+        "line_start": 27,
+        "line_end": 30
+      },
+      {
+        "name": "_price",
+        "visibility": "internal",
+        "mutability": "view",
+        "params": [],
+        "reads": [],
+        "writes": [],
+        "calls": [],
+        "sender_checks": [],
+        "auth_vars": [],
+        "param_derived": [],
+        "env_reads": [],
+        "arithmetic": [],
+        "nonreentrant": false,
+        "internal_calls": [],
+        "local_copies": {},
+        "line_start": 35,
+        "line_end": 36
+      },
+      {
+        "name": "_maxBorrow",
+        "visibility": "internal",
+        "mutability": "view",
+        "params": [
+          [
+            "_user",
+            "address"
+          ]
+        ],
+        "reads": [
+          "collateral"
+        ],
+        "writes": [],
+        "calls": [],
+        "sender_checks": [],
+        "auth_vars": [],
+        "param_derived": [
+          "_user"
+        ],
+        "env_reads": [],
+        "arithmetic": [
+          {
+            "op": "div",
+            "rounds_up": false,
+            "line": 42,
+            "assigned_to": "",
+            "narrowing": false
+          },
+          {
+            "op": "mul",
+            "rounds_up": false,
+            "line": 42,
+            "assigned_to": "",
+            "narrowing": false
+          },
+          {
+            "op": "div",
+            "rounds_up": false,
+            "line": 42,
+            "assigned_to": "",
+            "narrowing": false
+          },
+          {
+            "op": "mul",
+            "rounds_up": false,
+            "line": 42,
+            "assigned_to": "",
+            "narrowing": false
+          }
+        ],
+        "nonreentrant": false,
+        "internal_calls": [
+          "_price"
+        ],
+        "local_copies": {},
+        "line_start": 41,
+        "line_end": 42
+      },
+      {
+        "name": "maxBorrow",
+        "visibility": "external",
+        "mutability": "view",
+        "params": [
+          [
+            "_user",
+            "address"
+          ]
+        ],
+        "reads": [
+          "collateral"
+        ],
+        "writes": [],
+        "calls": [],
+        "sender_checks": [],
+        "auth_vars": [],
+        "param_derived": [
+          "_user"
+        ],
+        "env_reads": [],
+        "arithmetic": [
+          {
+            "op": "div",
+            "rounds_up": false,
+            "line": 42,
+            "assigned_to": "",
+            "narrowing": false
+          },
+          {
+            "op": "mul",
+            "rounds_up": false,
+            "line": 42,
+            "assigned_to": "",
+            "narrowing": false
+          },
+          {
+            "op": "div",
+            "rounds_up": false,
+            "line": 42,
+            "assigned_to": "",
+            "narrowing": false
+          },
+          {
+            "op": "mul",
+            "rounds_up": false,
+            "line": 42,
+            "assigned_to": "",
+            "narrowing": false
+          }
+        ],
+        "nonreentrant": false,
+        "internal_calls": [
+          "_maxBorrow",
+          "_price"
+        ],
+        "local_copies": {},
+        "line_start": 47,
+        "line_end": 49
+      },
+      {
+        "name": "depositCollateral",
+        "visibility": "external",
+        "mutability": "nonpayable",
+        "params": [
+          [
+            "_amount",
+            "uint256"
+          ]
+        ],
+        "reads": [
+          "collateral",
+          "weth"
+        ],
+        "writes": [
+          {
+            "var": "collateral",
+            "order": 1,
+            "line": 54,
+            "op": "+=",
+            "uses": [
+              "_amount"
+            ]
+          }
+        ],
+        "calls": [
+          {
+            "target": "self.weth",
+            "function": "transferFrom",
+            "kind": "call",
+            "sends_value": false,
+            "checked": true,
+            "order": 2,
+            "line": 55,
+            "args": [
+              "msg.sender",
+              "self",
+              "_amount"
+            ],
+            "low_level": false
+          }
+        ],
+        "sender_checks": [],
+        "auth_vars": [],
+        "param_derived": [
+          "_amount"
+        ],
+        "env_reads": [],
+        "arithmetic": [],
+        "nonreentrant": false,
+        "internal_calls": [],
+        "local_copies": {},
+        "line_start": 53,
+        "line_end": 55
+      },
+      {
+        "name": "borrow",
+        "visibility": "external",
+        "mutability": "nonpayable",
+        "params": [
+          [
+            "_amount",
+            "uint256"
+          ]
+        ],
+        "reads": [
+          "debt",
+          "collateral",
+          "usdc"
+        ],
+        "writes": [
+          {
+            "var": "debt",
+            "order": 7,
+            "line": 61,
+            "op": "+=",
+            "uses": [
+              "_amount"
+            ]
+          }
+        ],
+        "calls": [
+          {
+            "target": "self.usdc",
+            "function": "transfer",
+            "kind": "call",
+            "sends_value": false,
+            "checked": true,
+            "order": 8,
+            "line": 62,
+            "args": [
+              "msg.sender",
+              "_amount"
+            ],
+            "low_level": false
+          }
+        ],
+        "sender_checks": [
+          "debt"
+        ],
+        "auth_vars": [],
+        "param_derived": [
+          "_amount"
+        ],
+        "env_reads": [],
+        "arithmetic": [
+          {
+            "op": "add",
+            "rounds_up": false,
+            "line": 60,
+            "assigned_to": "",
+            "narrowing": false
+          },
+          {
+            "op": "div",
+            "rounds_up": false,
+            "line": 42,
+            "assigned_to": "",
+            "narrowing": false
+          },
+          {
+            "op": "mul",
+            "rounds_up": false,
+            "line": 42,
+            "assigned_to": "",
+            "narrowing": false
+          },
+          {
+            "op": "div",
+            "rounds_up": false,
+            "line": 42,
+            "assigned_to": "",
+            "narrowing": false
+          },
+          {
+            "op": "mul",
+            "rounds_up": false,
+            "line": 42,
+            "assigned_to": "",
+            "narrowing": false
+          }
+        ],
+        "nonreentrant": false,
+        "internal_calls": [
+          "_maxBorrow",
+          "_price"
+        ],
+        "local_copies": {},
+        "line_start": 59,
+        "line_end": 62
+      },
+      {
+        "name": "repay",
+        "visibility": "external",
+        "mutability": "nonpayable",
+        "params": [
+          [
+            "_amount",
+            "uint256"
+          ]
+        ],
+        "reads": [
+          "debt",
+          "usdc"
+        ],
+        "writes": [
+          {
+            "var": "debt",
+            "order": 1,
+            "line": 67,
+            "op": "-=",
+            "uses": [
+              "_amount"
+            ]
+          }
+        ],
+        "calls": [
+          {
+            "target": "self.usdc",
+            "function": "transferFrom",
+            "kind": "call",
+            "sends_value": false,
+            "checked": true,
+            "order": 2,
+            "line": 68,
+            "args": [
+              "msg.sender",
+              "self",
+              "_amount"
+            ],
+            "low_level": false
+          }
+        ],
+        "sender_checks": [],
+        "auth_vars": [],
+        "param_derived": [
+          "_amount"
+        ],
+        "env_reads": [],
+        "arithmetic": [],
+        "nonreentrant": false,
+        "internal_calls": [],
+        "local_copies": {},
+        "line_start": 66,
+        "line_end": 68
+      }
+    ],
+    "compiler": "vyper-0.4.3",
+    "struct_with_mapping": []
+  },
+  "findings": [
+    {
+      "detector": "fee_on_transfer_credit",
+      "rq1_class": "lap_ghep",
+      "function": "depositCollateral",
+      "line": 55,
+      "message": "ghi có đúng '_amount' sau transferFrom, không đo số token thực nhận (sai với token thu phí khi chuyển)",
+      "confidence": "low",
+      "hints": {
+        "entrypoint": "depositCollateral"
+      }
+    }
+  ],
+  "elapsed_s": 0.4637241000018548
+}

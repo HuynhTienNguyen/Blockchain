@@ -1,0 +1,276 @@
+{
+ "file": "reentrancy/Vuln_Bank.vy",
+ "vulnerable": true,
+ "mode": "D",
+ "static_s": 0.0,
+ "runs": [
+  {
+   "file": "reentrancy/Vuln_Bank.vy",
+   "seed": 0,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1+O2",
+   "profit_usd": 2e-13,
+   "victim_loss_usd": 10000.0,
+   "sequences": 1258,
+   "txs": 6291,
+   "seconds": 15.696,
+   "corpus": 41,
+   "coverage": 62,
+   "o1_time_hits": 0,
+   "trace": [
+    "agent: target.deposit() value=5e18  ⟲ khi nhận ETH gọi lại target.deposit() ×2",
+    "agent: target.withdraw(100)  ⟲ khi nhận ETH gọi lại target.withdraw(view:27e235e3(self)) ×5"
+   ],
+   "functions": [
+    "deposit",
+    "withdraw"
+   ],
+   "o1_time_example": [],
+   "mode": "D",
+   "static_seconds": 0.0,
+   "cov_curve": [
+    [
+     1,
+     6
+    ],
+    [
+     10,
+     18
+    ],
+    [
+     25,
+     21
+    ],
+    [
+     50,
+     31
+    ],
+    [
+     100,
+     38
+    ],
+    [
+     250,
+     47
+    ],
+    [
+     500,
+     53
+    ],
+    [
+     1000,
+     59
+    ]
+   ]
+  },
+  {
+   "file": "reentrancy/Vuln_Bank.vy",
+   "seed": 1,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1+O2",
+   "profit_usd": 10000.0,
+   "victim_loss_usd": 10000.0,
+   "sequences": 167,
+   "txs": 734,
+   "seconds": 1.989,
+   "corpus": 27,
+   "coverage": 46,
+   "o1_time_hits": 0,
+   "trace": [
+    "agent: target.deposit() value=50e18",
+    "agent: target.withdraw(balance(ETH, target)*1/2)  ⟲ khi nhận ETH gọi lại target.withdraw(balance(ETH, target)*1/2) ×3"
+   ],
+   "functions": [
+    "deposit",
+    "withdraw"
+   ],
+   "o1_time_example": [],
+   "mode": "D",
+   "static_seconds": 0.0,
+   "cov_curve": [
+    [
+     1,
+     2
+    ],
+    [
+     10,
+     12
+    ],
+    [
+     25,
+     23
+    ],
+    [
+     50,
+     38
+    ],
+    [
+     100,
+     44
+    ]
+   ]
+  },
+  {
+   "file": "reentrancy/Vuln_Bank.vy",
+   "seed": 2,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1+O2",
+   "profit_usd": 10000.0,
+   "victim_loss_usd": 10000.0,
+   "sequences": 292,
+   "txs": 1442,
+   "seconds": 6.097,
+   "corpus": 28,
+   "coverage": 50,
+   "o1_time_hits": 0,
+   "trace": [
+    "agent: target.deposit() value=50e18  ⟲ khi nhận ETH gọi lại target.deposit() ×1",
+    "agent: target.withdraw(balance(ETH, target)*1/2)  ⟲ khi nhận ETH gọi lại target.withdraw(balance(ETH, target)*1/2) ×3"
+   ],
+   "functions": [
+    "deposit",
+    "withdraw"
+   ],
+   "o1_time_example": [],
+   "mode": "D",
+   "static_seconds": 0.0,
+   "cov_curve": [
+    [
+     1,
+     2
+    ],
+    [
+     10,
+     10
+    ],
+    [
+     25,
+     25
+    ],
+    [
+     50,
+     42
+    ],
+    [
+     100,
+     47
+    ],
+    [
+     250,
+     50
+    ]
+   ]
+  },
+  {
+   "file": "reentrancy/Vuln_Bank.vy",
+   "seed": 3,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1+O2",
+   "profit_usd": 10000.0,
+   "victim_loss_usd": 10000.0,
+   "sequences": 1358,
+   "txs": 5470,
+   "seconds": 14.556,
+   "corpus": 37,
+   "coverage": 58,
+   "o1_time_hits": 0,
+   "trace": [
+    "agent: target.deposit() value=5e18",
+    "agent: target.withdraw(view:27e235e3(self))  ⟲ khi nhận ETH gọi lại target.withdraw(view:27e235e3(self)) ×5"
+   ],
+   "functions": [
+    "deposit",
+    "withdraw"
+   ],
+   "o1_time_example": [],
+   "mode": "D",
+   "static_seconds": 0.0,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     14
+    ],
+    [
+     25,
+     27
+    ],
+    [
+     50,
+     34
+    ],
+    [
+     100,
+     41
+    ],
+    [
+     250,
+     47
+    ],
+    [
+     500,
+     50
+    ],
+    [
+     1000,
+     51
+    ]
+   ]
+  },
+  {
+   "file": "reentrancy/Vuln_Bank.vy",
+   "seed": 4,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1+O2",
+   "profit_usd": 10000.0,
+   "victim_loss_usd": 10000.0,
+   "sequences": 112,
+   "txs": 401,
+   "seconds": 1.285,
+   "corpus": 24,
+   "coverage": 39,
+   "o1_time_hits": 0,
+   "trace": [
+    "agent: target.deposit() value=5e18  ⟲ khi nhận ETH gọi lại target.deposit() ×5",
+    "agent: target.withdraw(view:27e235e3(self))  ⟲ khi nhận ETH gọi lại target.withdraw(view:27e235e3(self)) ×1"
+   ],
+   "functions": [
+    "deposit",
+    "withdraw"
+   ],
+   "o1_time_example": [],
+   "mode": "D",
+   "static_seconds": 0.0,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     25,
+     23
+    ],
+    [
+     50,
+     30
+    ],
+    [
+     100,
+     38
+    ]
+   ]
+  }
+ ]
+}

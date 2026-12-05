@@ -1,0 +1,373 @@
+{
+  "contract": "Fixed_Escrow",
+  "lang": "solidity",
+  "path": "D:\\BT\\IS355_DoAn\\dataset\\dev\\state\\Fixed_Escrow.sol",
+  "facts": {
+    "name": "Fixed_Escrow",
+    "lang": "solidity",
+    "path": "D:\\BT\\IS355_DoAn\\dataset\\dev\\state\\Fixed_Escrow.sol",
+    "state_vars": {
+      "token": "contract IERC20",
+      "orders": "mapping(uint256 => struct Fixed_Escrow.Order)"
+    },
+    "functions": [
+      {
+        "name": "constructor",
+        "visibility": "deploy",
+        "mutability": "nonpayable",
+        "params": [
+          [
+            "_token",
+            "contract IERC20"
+          ]
+        ],
+        "reads": [],
+        "writes": [
+          {
+            "var": "token",
+            "order": 1,
+            "line": 22,
+            "op": "=",
+            "uses": [
+              "_token"
+            ]
+          }
+        ],
+        "calls": [],
+        "sender_checks": [],
+        "auth_vars": [],
+        "param_derived": [
+          "_token"
+        ],
+        "env_reads": [],
+        "arithmetic": [],
+        "nonreentrant": false,
+        "internal_calls": [],
+        "local_copies": {},
+        "line_start": 21,
+        "line_end": 23
+      },
+      {
+        "name": "orderOf",
+        "visibility": "external",
+        "mutability": "view",
+        "params": [
+          [
+            "id",
+            "uint256"
+          ]
+        ],
+        "reads": [
+          "orders"
+        ],
+        "writes": [],
+        "calls": [],
+        "sender_checks": [],
+        "auth_vars": [],
+        "param_derived": [
+          "id"
+        ],
+        "env_reads": [],
+        "arithmetic": [],
+        "nonreentrant": false,
+        "internal_calls": [],
+        "local_copies": {},
+        "line_start": 25,
+        "line_end": 27
+      },
+      {
+        "name": "isOperator",
+        "visibility": "external",
+        "mutability": "view",
+        "params": [
+          [
+            "id",
+            "uint256"
+          ],
+          [
+            "account",
+            "address"
+          ]
+        ],
+        "reads": [
+          "orders"
+        ],
+        "writes": [],
+        "calls": [],
+        "sender_checks": [],
+        "auth_vars": [],
+        "param_derived": [
+          "id",
+          "account"
+        ],
+        "env_reads": [],
+        "arithmetic": [],
+        "nonreentrant": false,
+        "internal_calls": [],
+        "local_copies": {},
+        "line_start": 29,
+        "line_end": 31
+      },
+      {
+        "name": "open",
+        "visibility": "external",
+        "mutability": "nonpayable",
+        "params": [
+          [
+            "id",
+            "uint256"
+          ],
+          [
+            "amount",
+            "uint256"
+          ]
+        ],
+        "reads": [
+          "orders",
+          "token"
+        ],
+        "writes": [
+          {
+            "var": "orders",
+            "order": 5,
+            "line": 36,
+            "op": "=",
+            "uses": []
+          },
+          {
+            "var": "orders",
+            "order": 7,
+            "line": 37,
+            "op": "=",
+            "uses": [
+              "amount"
+            ]
+          }
+        ],
+        "calls": [
+          {
+            "target": "token",
+            "function": "transferFrom",
+            "kind": "call",
+            "sends_value": false,
+            "checked": true,
+            "order": 8,
+            "line": 38,
+            "args": [
+              "msg.sender",
+              "self",
+              "amount"
+            ],
+            "low_level": false
+          }
+        ],
+        "sender_checks": [],
+        "auth_vars": [],
+        "param_derived": [
+          "id",
+          "amount"
+        ],
+        "env_reads": [],
+        "arithmetic": [],
+        "nonreentrant": false,
+        "internal_calls": [],
+        "local_copies": {},
+        "line_start": 33,
+        "line_end": 39
+      },
+      {
+        "name": "setOperator",
+        "visibility": "external",
+        "mutability": "nonpayable",
+        "params": [
+          [
+            "id",
+            "uint256"
+          ],
+          [
+            "account",
+            "address"
+          ]
+        ],
+        "reads": [
+          "orders"
+        ],
+        "writes": [
+          {
+            "var": "orders",
+            "order": 5,
+            "line": 44,
+            "op": "=",
+            "uses": []
+          }
+        ],
+        "calls": [],
+        "sender_checks": [
+          "orders"
+        ],
+        "auth_vars": [
+          "orders"
+        ],
+        "param_derived": [
+          "id",
+          "account"
+        ],
+        "env_reads": [],
+        "arithmetic": [],
+        "nonreentrant": false,
+        "internal_calls": [],
+        "local_copies": {},
+        "line_start": 41,
+        "line_end": 46
+      },
+      {
+        "name": "withdrawTo",
+        "visibility": "external",
+        "mutability": "nonpayable",
+        "params": [
+          [
+            "id",
+            "uint256"
+          ],
+          [
+            "to",
+            "address"
+          ]
+        ],
+        "reads": [
+          "orders",
+          "token"
+        ],
+        "writes": [
+          {
+            "var": "orders",
+            "order": 17,
+            "line": 61,
+            "op": "delete_value",
+            "uses": []
+          },
+          {
+            "var": "orders",
+            "order": 21,
+            "line": 63,
+            "op": "delete",
+            "uses": []
+          }
+        ],
+        "calls": [
+          {
+            "target": "token",
+            "function": "transfer",
+            "kind": "call",
+            "sends_value": false,
+            "checked": true,
+            "order": 22,
+            "line": 55,
+            "args": [
+              "to",
+              "amount"
+            ],
+            "low_level": false
+          }
+        ],
+        "sender_checks": [
+          "orders"
+        ],
+        "auth_vars": [
+          "orders"
+        ],
+        "param_derived": [
+          "id",
+          "to"
+        ],
+        "env_reads": [],
+        "arithmetic": [
+          {
+            "op": "sub",
+            "rounds_up": false,
+            "line": 61,
+            "assigned_to": "orders",
+            "narrowing": false
+          }
+        ],
+        "nonreentrant": false,
+        "internal_calls": [
+          "_close"
+        ],
+        "local_copies": {},
+        "line_start": 49,
+        "line_end": 56
+      },
+      {
+        "name": "_close",
+        "visibility": "internal",
+        "mutability": "nonpayable",
+        "params": [
+          [
+            "id",
+            "uint256"
+          ]
+        ],
+        "reads": [
+          "orders"
+        ],
+        "writes": [
+          {
+            "var": "orders",
+            "order": 7,
+            "line": 61,
+            "op": "delete_value",
+            "uses": []
+          },
+          {
+            "var": "orders",
+            "order": 11,
+            "line": 63,
+            "op": "delete",
+            "uses": []
+          }
+        ],
+        "calls": [],
+        "sender_checks": [],
+        "auth_vars": [],
+        "param_derived": [
+          "id"
+        ],
+        "env_reads": [],
+        "arithmetic": [
+          {
+            "op": "sub",
+            "rounds_up": false,
+            "line": 61,
+            "assigned_to": "orders",
+            "narrowing": false
+          }
+        ],
+        "nonreentrant": false,
+        "internal_calls": [],
+        "local_copies": {},
+        "line_start": 58,
+        "line_end": 64
+      }
+    ],
+    "compiler": "0.8.28",
+    "struct_with_mapping": [
+      "Order"
+    ]
+  },
+  "findings": [
+    {
+      "detector": "mapping_struct_delete",
+      "rq1_class": "trang_thai",
+      "function": "_close",
+      "line": 63,
+      "message": "delete 'orders' (struct có mapping): các trường mapping KHÔNG bị xoá",
+      "confidence": "medium",
+      "hints": {
+        "entrypoint": "withdrawTo",
+        "target_var": "orders"
+      }
+    }
+  ],
+  "elapsed_s": 0.2591985999897588
+}

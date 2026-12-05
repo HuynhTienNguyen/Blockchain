@@ -1,0 +1,228 @@
+{
+ "file": "governance/Vuln_Council.vy",
+ "vulnerable": true,
+ "mode": "G_seq",
+ "static_s": 0.9623,
+ "runs": [
+  {
+   "file": "governance/Vuln_Council.vy",
+   "seed": 0,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 10.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 2,
+   "txs": 4,
+   "seconds": 0.057,
+   "corpus": 1,
+   "coverage": 4,
+   "o1_time_hits": 0,
+   "trace": [
+    "sybil: target.propose(agent, 10e18)",
+    "sybil: target.execute(balance(ETH, self))"
+   ],
+   "functions": [
+    "propose",
+    "execute"
+   ],
+   "o1_time_example": [],
+   "mode": "G_seq",
+   "static_seconds": 0.9528,
+   "cov_curve": [
+    [
+     1,
+     4
+    ]
+   ]
+  },
+  {
+   "file": "governance/Vuln_Council.vy",
+   "seed": 1,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 2e-18,
+   "victim_loss_usd": 0.0,
+   "sequences": 56,
+   "txs": 159,
+   "seconds": 1.178,
+   "corpus": 20,
+   "coverage": 40,
+   "o1_time_hits": 0,
+   "trace": [
+    "sybil: target.propose(agent, view:42cde4e8())",
+    "sybil: target.execute(balance(ETH, self))"
+   ],
+   "functions": [
+    "propose",
+    "execute"
+   ],
+   "o1_time_example": [],
+   "mode": "G_seq",
+   "static_seconds": 0.9528,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     19
+    ],
+    [
+     25,
+     30
+    ],
+    [
+     50,
+     39
+    ]
+   ]
+  },
+  {
+   "file": "governance/Vuln_Council.vy",
+   "seed": 2,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 1e-18,
+   "victim_loss_usd": 0.0,
+   "sequences": 157,
+   "txs": 546,
+   "seconds": 3.67,
+   "corpus": 33,
+   "coverage": 57,
+   "o1_time_hits": 0,
+   "trace": [
+    "attacker: target.propose(sybil, 1)",
+    "attacker: target.execute(<số lượng vừa dùng>)"
+   ],
+   "functions": [
+    "propose",
+    "execute"
+   ],
+   "o1_time_example": [],
+   "mode": "G_seq",
+   "static_seconds": 0.9528,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     20
+    ],
+    [
+     25,
+     25
+    ],
+    [
+     50,
+     38
+    ],
+    [
+     100,
+     47
+    ]
+   ]
+  },
+  {
+   "file": "governance/Vuln_Council.vy",
+   "seed": 3,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 50000.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 244,
+   "txs": 693,
+   "seconds": 4.378,
+   "corpus": 33,
+   "coverage": 59,
+   "o1_time_hits": 0,
+   "trace": [
+    "agent: target.propose(attacker, 50,000e18)",
+    "agent: target.execute(balance(ETH, target))"
+   ],
+   "functions": [
+    "propose",
+    "execute"
+   ],
+   "o1_time_example": [],
+   "mode": "G_seq",
+   "static_seconds": 0.9528,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     24
+    ],
+    [
+     25,
+     31
+    ],
+    [
+     50,
+     35
+    ],
+    [
+     100,
+     48
+    ]
+   ]
+  },
+  {
+   "file": "governance/Vuln_Council.vy",
+   "seed": 4,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 3e-18,
+   "victim_loss_usd": 0.0,
+   "sequences": 229,
+   "txs": 688,
+   "seconds": 4.487,
+   "corpus": 39,
+   "coverage": 59,
+   "o1_time_hits": 0,
+   "trace": [
+    "attacker: target.propose(self, 3)",
+    "sybil: target.execute(balance(USDC, self))"
+   ],
+   "functions": [
+    "propose",
+    "execute"
+   ],
+   "o1_time_example": [],
+   "mode": "G_seq",
+   "static_seconds": 0.9528,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     22
+    ],
+    [
+     25,
+     31
+    ],
+    [
+     50,
+     35
+    ],
+    [
+     100,
+     44
+    ]
+   ]
+  }
+ ]
+}

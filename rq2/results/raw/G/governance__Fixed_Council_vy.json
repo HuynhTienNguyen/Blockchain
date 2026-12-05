@@ -1,0 +1,358 @@
+{
+ "file": "governance/Fixed_Council.vy",
+ "vulnerable": false,
+ "mode": "G",
+ "static_s": 0.717,
+ "runs": [
+  {
+   "file": "governance/Fixed_Council.vy",
+   "seed": 0,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 11747,
+   "seconds": 107.045,
+   "corpus": 48,
+   "coverage": 68,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.7141,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     13
+    ],
+    [
+     25,
+     25
+    ],
+    [
+     50,
+     35
+    ],
+    [
+     100,
+     43
+    ],
+    [
+     250,
+     53
+    ],
+    [
+     500,
+     62
+    ],
+    [
+     1000,
+     66
+    ],
+    [
+     1500,
+     68
+    ],
+    [
+     2000,
+     68
+    ],
+    [
+     2500,
+     68
+    ],
+    [
+     3000,
+     68
+    ]
+   ]
+  },
+  {
+   "file": "governance/Fixed_Council.vy",
+   "seed": 1,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 12047,
+   "seconds": 105.051,
+   "corpus": 47,
+   "coverage": 68,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.7141,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     18
+    ],
+    [
+     25,
+     18
+    ],
+    [
+     50,
+     26
+    ],
+    [
+     100,
+     36
+    ],
+    [
+     250,
+     51
+    ],
+    [
+     500,
+     60
+    ],
+    [
+     1000,
+     66
+    ],
+    [
+     1500,
+     68
+    ],
+    [
+     2000,
+     68
+    ],
+    [
+     2500,
+     68
+    ],
+    [
+     3000,
+     68
+    ]
+   ]
+  },
+  {
+   "file": "governance/Fixed_Council.vy",
+   "seed": 2,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 12637,
+   "seconds": 76.557,
+   "corpus": 47,
+   "coverage": 68,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.7141,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     15
+    ],
+    [
+     25,
+     20
+    ],
+    [
+     50,
+     25
+    ],
+    [
+     100,
+     39
+    ],
+    [
+     250,
+     54
+    ],
+    [
+     500,
+     60
+    ],
+    [
+     1000,
+     64
+    ],
+    [
+     1500,
+     65
+    ],
+    [
+     2000,
+     65
+    ],
+    [
+     2500,
+     68
+    ],
+    [
+     3000,
+     68
+    ]
+   ]
+  },
+  {
+   "file": "governance/Fixed_Council.vy",
+   "seed": 3,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 11681,
+   "seconds": 92.753,
+   "corpus": 46,
+   "coverage": 68,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.7141,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     13
+    ],
+    [
+     25,
+     18
+    ],
+    [
+     50,
+     26
+    ],
+    [
+     100,
+     41
+    ],
+    [
+     250,
+     51
+    ],
+    [
+     500,
+     60
+    ],
+    [
+     1000,
+     64
+    ],
+    [
+     1500,
+     66
+    ],
+    [
+     2000,
+     67
+    ],
+    [
+     2500,
+     67
+    ],
+    [
+     3000,
+     68
+    ]
+   ]
+  },
+  {
+   "file": "governance/Fixed_Council.vy",
+   "seed": 4,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 11128,
+   "seconds": 84.314,
+   "corpus": 50,
+   "coverage": 68,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.7141,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     18
+    ],
+    [
+     25,
+     20
+    ],
+    [
+     50,
+     25
+    ],
+    [
+     100,
+     37
+    ],
+    [
+     250,
+     51
+    ],
+    [
+     500,
+     63
+    ],
+    [
+     1000,
+     67
+    ],
+    [
+     1500,
+     67
+    ],
+    [
+     2000,
+     68
+    ],
+    [
+     2500,
+     68
+    ],
+    [
+     3000,
+     68
+    ]
+   ]
+  }
+ ]
+}

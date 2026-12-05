@@ -1,0 +1,166 @@
+{
+  "contract": "Fixed_Treasury",
+  "lang": "solidity",
+  "path": "D:\\BT\\IS355_DoAn\\dataset\\dev\\access\\Fixed_Treasury.sol",
+  "facts": {
+    "name": "Fixed_Treasury",
+    "lang": "solidity",
+    "path": "D:\\BT\\IS355_DoAn\\dataset\\dev\\access\\Fixed_Treasury.sol",
+    "state_vars": {
+      "token": "contract IERC20",
+      "owner": "address"
+    },
+    "functions": [
+      {
+        "name": "constructor",
+        "visibility": "deploy",
+        "mutability": "nonpayable",
+        "params": [
+          [
+            "_token",
+            "contract IERC20"
+          ]
+        ],
+        "reads": [],
+        "writes": [
+          {
+            "var": "token",
+            "order": 1,
+            "line": 16,
+            "op": "=",
+            "uses": [
+              "_token"
+            ]
+          },
+          {
+            "var": "owner",
+            "order": 3,
+            "line": 17,
+            "op": "=",
+            "uses": []
+          }
+        ],
+        "calls": [],
+        "sender_checks": [],
+        "auth_vars": [],
+        "param_derived": [
+          "_token"
+        ],
+        "env_reads": [],
+        "arithmetic": [],
+        "nonreentrant": false,
+        "internal_calls": [],
+        "local_copies": {},
+        "line_start": 15,
+        "line_end": 18
+      },
+      {
+        "name": "setOwner",
+        "visibility": "public",
+        "mutability": "nonpayable",
+        "params": [
+          [
+            "_newOwner",
+            "address"
+          ]
+        ],
+        "reads": [
+          "owner"
+        ],
+        "writes": [
+          {
+            "var": "owner",
+            "order": 5,
+            "line": 24,
+            "op": "=",
+            "uses": [
+              "_newOwner"
+            ]
+          }
+        ],
+        "calls": [],
+        "sender_checks": [
+          "owner"
+        ],
+        "auth_vars": [
+          "owner"
+        ],
+        "param_derived": [
+          "_newOwner"
+        ],
+        "env_reads": [],
+        "arithmetic": [],
+        "nonreentrant": false,
+        "internal_calls": [],
+        "local_copies": {},
+        "line_start": 21,
+        "line_end": 25
+      },
+      {
+        "name": "withdrawAll",
+        "visibility": "external",
+        "mutability": "nonpayable",
+        "params": [
+          [
+            "_to",
+            "address"
+          ]
+        ],
+        "reads": [
+          "owner",
+          "token"
+        ],
+        "writes": [],
+        "calls": [
+          {
+            "target": "token",
+            "function": "balanceOf",
+            "kind": "staticcall",
+            "sends_value": false,
+            "checked": true,
+            "order": 2,
+            "line": 29,
+            "args": [
+              "self"
+            ],
+            "low_level": false
+          },
+          {
+            "target": "token",
+            "function": "transfer",
+            "kind": "call",
+            "sends_value": false,
+            "checked": true,
+            "order": 4,
+            "line": 30,
+            "args": [
+              "_to",
+              "amount"
+            ],
+            "low_level": false
+          }
+        ],
+        "sender_checks": [
+          "owner"
+        ],
+        "auth_vars": [
+          "owner"
+        ],
+        "param_derived": [
+          "_to"
+        ],
+        "env_reads": [],
+        "arithmetic": [],
+        "nonreentrant": false,
+        "internal_calls": [],
+        "local_copies": {},
+        "line_start": 27,
+        "line_end": 32
+      }
+    ],
+    "compiler": "0.8.28",
+    "struct_with_mapping": []
+  },
+  "findings": [],
+  "elapsed_s": 0.2904616000014357
+}

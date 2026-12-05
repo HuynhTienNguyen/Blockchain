@@ -1,0 +1,358 @@
+{
+ "file": "inflation/Fixed_Vault.vy",
+ "vulnerable": false,
+ "mode": "G",
+ "static_s": 0.4965,
+ "runs": [
+  {
+   "file": "inflation/Fixed_Vault.vy",
+   "seed": 0,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 11824,
+   "seconds": 92.888,
+   "corpus": 48,
+   "coverage": 67,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.4925,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     18
+    ],
+    [
+     25,
+     28
+    ],
+    [
+     50,
+     37
+    ],
+    [
+     100,
+     43
+    ],
+    [
+     250,
+     58
+    ],
+    [
+     500,
+     61
+    ],
+    [
+     1000,
+     66
+    ],
+    [
+     1500,
+     67
+    ],
+    [
+     2000,
+     67
+    ],
+    [
+     2500,
+     67
+    ],
+    [
+     3000,
+     67
+    ]
+   ]
+  },
+  {
+   "file": "inflation/Fixed_Vault.vy",
+   "seed": 1,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 11290,
+   "seconds": 86.424,
+   "corpus": 42,
+   "coverage": 67,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.4925,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     13
+    ],
+    [
+     25,
+     22
+    ],
+    [
+     50,
+     26
+    ],
+    [
+     100,
+     44
+    ],
+    [
+     250,
+     56
+    ],
+    [
+     500,
+     59
+    ],
+    [
+     1000,
+     64
+    ],
+    [
+     1500,
+     66
+    ],
+    [
+     2000,
+     67
+    ],
+    [
+     2500,
+     67
+    ],
+    [
+     3000,
+     67
+    ]
+   ]
+  },
+  {
+   "file": "inflation/Fixed_Vault.vy",
+   "seed": 2,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 12069,
+   "seconds": 86.515,
+   "corpus": 42,
+   "coverage": 67,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.4925,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     22
+    ],
+    [
+     25,
+     34
+    ],
+    [
+     50,
+     43
+    ],
+    [
+     100,
+     53
+    ],
+    [
+     250,
+     59
+    ],
+    [
+     500,
+     62
+    ],
+    [
+     1000,
+     66
+    ],
+    [
+     1500,
+     67
+    ],
+    [
+     2000,
+     67
+    ],
+    [
+     2500,
+     67
+    ],
+    [
+     3000,
+     67
+    ]
+   ]
+  },
+  {
+   "file": "inflation/Fixed_Vault.vy",
+   "seed": 3,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 11417,
+   "seconds": 91.667,
+   "corpus": 45,
+   "coverage": 67,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.4925,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     16
+    ],
+    [
+     25,
+     30
+    ],
+    [
+     50,
+     36
+    ],
+    [
+     100,
+     44
+    ],
+    [
+     250,
+     56
+    ],
+    [
+     500,
+     61
+    ],
+    [
+     1000,
+     65
+    ],
+    [
+     1500,
+     66
+    ],
+    [
+     2000,
+     66
+    ],
+    [
+     2500,
+     66
+    ],
+    [
+     3000,
+     67
+    ]
+   ]
+  },
+  {
+   "file": "inflation/Fixed_Vault.vy",
+   "seed": 4,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 12483,
+   "seconds": 98.589,
+   "corpus": 47,
+   "coverage": 67,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.4925,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     17
+    ],
+    [
+     25,
+     26
+    ],
+    [
+     50,
+     36
+    ],
+    [
+     100,
+     48
+    ],
+    [
+     250,
+     58
+    ],
+    [
+     500,
+     64
+    ],
+    [
+     1000,
+     67
+    ],
+    [
+     1500,
+     67
+    ],
+    [
+     2000,
+     67
+    ],
+    [
+     2500,
+     67
+    ],
+    [
+     3000,
+     67
+    ]
+   ]
+  }
+ ]
+}

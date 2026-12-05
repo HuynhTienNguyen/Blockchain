@@ -1,0 +1,358 @@
+{
+ "file": "governance/Vuln_Governor.vy",
+ "vulnerable": true,
+ "mode": "G_seq",
+ "static_s": 0.7932,
+ "runs": [
+  {
+   "file": "governance/Vuln_Governor.vy",
+   "seed": 0,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 10658,
+   "seconds": 77.453,
+   "corpus": 111,
+   "coverage": 148,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "G_seq",
+   "static_seconds": 0.7898,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     28
+    ],
+    [
+     25,
+     33
+    ],
+    [
+     50,
+     41
+    ],
+    [
+     100,
+     52
+    ],
+    [
+     250,
+     79
+    ],
+    [
+     500,
+     102
+    ],
+    [
+     1000,
+     126
+    ],
+    [
+     1500,
+     133
+    ],
+    [
+     2000,
+     136
+    ],
+    [
+     2500,
+     139
+    ],
+    [
+     3000,
+     148
+    ]
+   ]
+  },
+  {
+   "file": "governance/Vuln_Governor.vy",
+   "seed": 1,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 11385,
+   "seconds": 80.622,
+   "corpus": 116,
+   "coverage": 153,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "G_seq",
+   "static_seconds": 0.7898,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     22
+    ],
+    [
+     25,
+     28
+    ],
+    [
+     50,
+     44
+    ],
+    [
+     100,
+     58
+    ],
+    [
+     250,
+     79
+    ],
+    [
+     500,
+     107
+    ],
+    [
+     1000,
+     128
+    ],
+    [
+     1500,
+     139
+    ],
+    [
+     2000,
+     145
+    ],
+    [
+     2500,
+     149
+    ],
+    [
+     3000,
+     153
+    ]
+   ]
+  },
+  {
+   "file": "governance/Vuln_Governor.vy",
+   "seed": 2,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 12044,
+   "seconds": 86.88,
+   "corpus": 105,
+   "coverage": 153,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "G_seq",
+   "static_seconds": 0.7898,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     24
+    ],
+    [
+     25,
+     40
+    ],
+    [
+     50,
+     47
+    ],
+    [
+     100,
+     67
+    ],
+    [
+     250,
+     94
+    ],
+    [
+     500,
+     114
+    ],
+    [
+     1000,
+     132
+    ],
+    [
+     1500,
+     144
+    ],
+    [
+     2000,
+     148
+    ],
+    [
+     2500,
+     150
+    ],
+    [
+     3000,
+     153
+    ]
+   ]
+  },
+  {
+   "file": "governance/Vuln_Governor.vy",
+   "seed": 3,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 12149,
+   "seconds": 81.121,
+   "corpus": 104,
+   "coverage": 145,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "G_seq",
+   "static_seconds": 0.7898,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     27
+    ],
+    [
+     25,
+     36
+    ],
+    [
+     50,
+     46
+    ],
+    [
+     100,
+     63
+    ],
+    [
+     250,
+     87
+    ],
+    [
+     500,
+     113
+    ],
+    [
+     1000,
+     133
+    ],
+    [
+     1500,
+     141
+    ],
+    [
+     2000,
+     145
+    ],
+    [
+     2500,
+     145
+    ],
+    [
+     3000,
+     145
+    ]
+   ]
+  },
+  {
+   "file": "governance/Vuln_Governor.vy",
+   "seed": 4,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 11112,
+   "seconds": 78.861,
+   "corpus": 106,
+   "coverage": 145,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "G_seq",
+   "static_seconds": 0.7898,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     28
+    ],
+    [
+     25,
+     37
+    ],
+    [
+     50,
+     53
+    ],
+    [
+     100,
+     62
+    ],
+    [
+     250,
+     85
+    ],
+    [
+     500,
+     110
+    ],
+    [
+     1000,
+     130
+    ],
+    [
+     1500,
+     136
+    ],
+    [
+     2000,
+     138
+    ],
+    [
+     2500,
+     140
+    ],
+    [
+     3000,
+     145
+    ]
+   ]
+  }
+ ]
+}

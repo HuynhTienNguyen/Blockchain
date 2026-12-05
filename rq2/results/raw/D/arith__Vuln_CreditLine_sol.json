@@ -1,0 +1,358 @@
+{
+ "file": "arith/Vuln_CreditLine.sol",
+ "vulnerable": true,
+ "mode": "D",
+ "static_s": 0.0,
+ "runs": [
+  {
+   "file": "arith/Vuln_CreditLine.sol",
+   "seed": 0,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 13524,
+   "seconds": 126.241,
+   "corpus": 147,
+   "coverage": 201,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "D",
+   "static_seconds": 0.0,
+   "cov_curve": [
+    [
+     1,
+     6
+    ],
+    [
+     10,
+     30
+    ],
+    [
+     25,
+     43
+    ],
+    [
+     50,
+     64
+    ],
+    [
+     100,
+     84
+    ],
+    [
+     250,
+     135
+    ],
+    [
+     500,
+     160
+    ],
+    [
+     1000,
+     189
+    ],
+    [
+     1500,
+     195
+    ],
+    [
+     2000,
+     200
+    ],
+    [
+     2500,
+     200
+    ],
+    [
+     3000,
+     201
+    ]
+   ]
+  },
+  {
+   "file": "arith/Vuln_CreditLine.sol",
+   "seed": 1,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 14231,
+   "seconds": 152.354,
+   "corpus": 141,
+   "coverage": 201,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "D",
+   "static_seconds": 0.0,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     8
+    ],
+    [
+     25,
+     25
+    ],
+    [
+     50,
+     53
+    ],
+    [
+     100,
+     89
+    ],
+    [
+     250,
+     138
+    ],
+    [
+     500,
+     171
+    ],
+    [
+     1000,
+     193
+    ],
+    [
+     1500,
+     199
+    ],
+    [
+     2000,
+     201
+    ],
+    [
+     2500,
+     201
+    ],
+    [
+     3000,
+     201
+    ]
+   ]
+  },
+  {
+   "file": "arith/Vuln_CreditLine.sol",
+   "seed": 2,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 13254,
+   "seconds": 122.351,
+   "corpus": 145,
+   "coverage": 200,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "D",
+   "static_seconds": 0.0,
+   "cov_curve": [
+    [
+     1,
+     2
+    ],
+    [
+     10,
+     21
+    ],
+    [
+     25,
+     46
+    ],
+    [
+     50,
+     65
+    ],
+    [
+     100,
+     82
+    ],
+    [
+     250,
+     128
+    ],
+    [
+     500,
+     168
+    ],
+    [
+     1000,
+     193
+    ],
+    [
+     1500,
+     198
+    ],
+    [
+     2000,
+     198
+    ],
+    [
+     2500,
+     200
+    ],
+    [
+     3000,
+     200
+    ]
+   ]
+  },
+  {
+   "file": "arith/Vuln_CreditLine.sol",
+   "seed": 3,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 12455,
+   "seconds": 134.329,
+   "corpus": 145,
+   "coverage": 201,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "D",
+   "static_seconds": 0.0,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     13
+    ],
+    [
+     25,
+     29
+    ],
+    [
+     50,
+     54
+    ],
+    [
+     100,
+     76
+    ],
+    [
+     250,
+     129
+    ],
+    [
+     500,
+     165
+    ],
+    [
+     1000,
+     190
+    ],
+    [
+     1500,
+     197
+    ],
+    [
+     2000,
+     201
+    ],
+    [
+     2500,
+     201
+    ],
+    [
+     3000,
+     201
+    ]
+   ]
+  },
+  {
+   "file": "arith/Vuln_CreditLine.sol",
+   "seed": 4,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 15006,
+   "seconds": 139.946,
+   "corpus": 140,
+   "coverage": 201,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "D",
+   "static_seconds": 0.0,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     29
+    ],
+    [
+     25,
+     47
+    ],
+    [
+     50,
+     66
+    ],
+    [
+     100,
+     85
+    ],
+    [
+     250,
+     130
+    ],
+    [
+     500,
+     167
+    ],
+    [
+     1000,
+     190
+    ],
+    [
+     1500,
+     199
+    ],
+    [
+     2000,
+     201
+    ],
+    [
+     2500,
+     201
+    ],
+    [
+     3000,
+     201
+    ]
+   ]
+  }
+ ]
+}

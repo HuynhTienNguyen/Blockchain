@@ -1,0 +1,286 @@
+{
+ "file": "state/Vuln_SelfTransferBank.sol",
+ "vulnerable": true,
+ "mode": "G_seq",
+ "static_s": 0.2479,
+ "runs": [
+  {
+   "file": "state/Vuln_SelfTransferBank.sol",
+   "seed": 0,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 11042,
+   "seconds": 76.8,
+   "corpus": 88,
+   "coverage": 124,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "G_seq",
+   "static_seconds": 0.2452,
+   "cov_curve": [
+    [
+     1,
+     6
+    ],
+    [
+     10,
+     34
+    ],
+    [
+     25,
+     44
+    ],
+    [
+     50,
+     54
+    ],
+    [
+     100,
+     73
+    ],
+    [
+     250,
+     97
+    ],
+    [
+     500,
+     109
+    ],
+    [
+     1000,
+     119
+    ],
+    [
+     1500,
+     121
+    ],
+    [
+     2000,
+     123
+    ],
+    [
+     2500,
+     123
+    ],
+    [
+     3000,
+     124
+    ]
+   ]
+  },
+  {
+   "file": "state/Vuln_SelfTransferBank.sol",
+   "seed": 1,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1+O2",
+   "profit_usd": 10000.0,
+   "victim_loss_usd": 10000.0,
+   "sequences": 220,
+   "txs": 736,
+   "seconds": 5.43,
+   "corpus": 55,
+   "coverage": 92,
+   "o1_time_hits": 0,
+   "trace": [
+    "attacker: target.deposit(view:70a08231(victim))",
+    "attacker: target.transfer(attacker, view:70a08231(victim))",
+    "attacker: target.withdraw(view:70a08231(self))"
+   ],
+   "functions": [
+    "deposit",
+    "transfer",
+    "withdraw"
+   ],
+   "o1_time_example": [],
+   "mode": "G_seq",
+   "static_seconds": 0.2452,
+   "cov_curve": [
+    [
+     1,
+     6
+    ],
+    [
+     10,
+     33
+    ],
+    [
+     25,
+     39
+    ],
+    [
+     50,
+     47
+    ],
+    [
+     100,
+     74
+    ]
+   ]
+  },
+  {
+   "file": "state/Vuln_SelfTransferBank.sol",
+   "seed": 2,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1+O2",
+   "profit_usd": 5000.0,
+   "victim_loss_usd": 10000.0,
+   "sequences": 618,
+   "txs": 2443,
+   "seconds": 17.908,
+   "corpus": 75,
+   "coverage": 113,
+   "o1_time_hits": 0,
+   "trace": [
+    "agent: target.deposit(5,000e18)",
+    "agent: target.transfer(agent, <số lượng vừa dùng>)",
+    "agent: target.withdraw(view:70a08231(self))"
+   ],
+   "functions": [
+    "deposit",
+    "transfer",
+    "withdraw"
+   ],
+   "o1_time_example": [],
+   "mode": "G_seq",
+   "static_seconds": 0.2452,
+   "cov_curve": [
+    [
+     1,
+     6
+    ],
+    [
+     10,
+     32
+    ],
+    [
+     25,
+     45
+    ],
+    [
+     50,
+     59
+    ],
+    [
+     100,
+     70
+    ],
+    [
+     250,
+     88
+    ],
+    [
+     500,
+     110
+    ]
+   ]
+  },
+  {
+   "file": "state/Vuln_SelfTransferBank.sol",
+   "seed": 3,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1+O2",
+   "profit_usd": 1000.0,
+   "victim_loss_usd": 10000.0,
+   "sequences": 353,
+   "txs": 1159,
+   "seconds": 8.58,
+   "corpus": 61,
+   "coverage": 94,
+   "o1_time_hits": 0,
+   "trace": [
+    "attacker: target.deposit(5,000e18)",
+    "attacker: target.transfer(self, balance(ETH, self))",
+    "attacker: target.withdraw(view:70a08231(self))"
+   ],
+   "functions": [
+    "deposit",
+    "transfer",
+    "withdraw"
+   ],
+   "o1_time_example": [],
+   "mode": "G_seq",
+   "static_seconds": 0.2452,
+   "cov_curve": [
+    [
+     1,
+     6
+    ],
+    [
+     10,
+     30
+    ],
+    [
+     25,
+     41
+    ],
+    [
+     50,
+     53
+    ],
+    [
+     100,
+     64
+    ],
+    [
+     250,
+     86
+    ]
+   ]
+  },
+  {
+   "file": "state/Vuln_SelfTransferBank.sol",
+   "seed": 4,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1+O2",
+   "profit_usd": 10000.0,
+   "victim_loss_usd": 10000.0,
+   "sequences": 74,
+   "txs": 207,
+   "seconds": 1.684,
+   "corpus": 27,
+   "coverage": 59,
+   "o1_time_hits": 0,
+   "trace": [
+    "attacker: target.deposit(view:70a08231(victim))",
+    "attacker: target.transfer(self, view:70a08231(self))",
+    "attacker: target.withdraw(balance(USDC, target))"
+   ],
+   "functions": [
+    "deposit",
+    "transfer",
+    "withdraw"
+   ],
+   "o1_time_example": [],
+   "mode": "G_seq",
+   "static_seconds": 0.2452,
+   "cov_curve": [
+    [
+     1,
+     6
+    ],
+    [
+     10,
+     33
+    ],
+    [
+     25,
+     44
+    ],
+    [
+     50,
+     49
+    ]
+   ]
+  }
+ ]
+}

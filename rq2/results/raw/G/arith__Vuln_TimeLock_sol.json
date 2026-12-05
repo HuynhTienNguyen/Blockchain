@@ -1,0 +1,358 @@
+{
+ "file": "arith/Vuln_TimeLock.sol",
+ "vulnerable": true,
+ "mode": "G",
+ "static_s": 0.2132,
+ "runs": [
+  {
+   "file": "arith/Vuln_TimeLock.sol",
+   "seed": 0,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 11036,
+   "seconds": 35.323,
+   "corpus": 41,
+   "coverage": 63,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.2112,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     14
+    ],
+    [
+     25,
+     19
+    ],
+    [
+     50,
+     26
+    ],
+    [
+     100,
+     37
+    ],
+    [
+     250,
+     45
+    ],
+    [
+     500,
+     53
+    ],
+    [
+     1000,
+     54
+    ],
+    [
+     1500,
+     55
+    ],
+    [
+     2000,
+     56
+    ],
+    [
+     2500,
+     57
+    ],
+    [
+     3000,
+     63
+    ]
+   ]
+  },
+  {
+   "file": "arith/Vuln_TimeLock.sol",
+   "seed": 1,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 13872,
+   "seconds": 54.491,
+   "corpus": 41,
+   "coverage": 69,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.2112,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     14
+    ],
+    [
+     25,
+     22
+    ],
+    [
+     50,
+     31
+    ],
+    [
+     100,
+     39
+    ],
+    [
+     250,
+     46
+    ],
+    [
+     500,
+     51
+    ],
+    [
+     1000,
+     57
+    ],
+    [
+     1500,
+     64
+    ],
+    [
+     2000,
+     65
+    ],
+    [
+     2500,
+     67
+    ],
+    [
+     3000,
+     69
+    ]
+   ]
+  },
+  {
+   "file": "arith/Vuln_TimeLock.sol",
+   "seed": 2,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 12987,
+   "seconds": 56.639,
+   "corpus": 47,
+   "coverage": 76,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.2112,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     14
+    ],
+    [
+     25,
+     21
+    ],
+    [
+     50,
+     30
+    ],
+    [
+     100,
+     40
+    ],
+    [
+     250,
+     51
+    ],
+    [
+     500,
+     55
+    ],
+    [
+     1000,
+     57
+    ],
+    [
+     1500,
+     69
+    ],
+    [
+     2000,
+     72
+    ],
+    [
+     2500,
+     75
+    ],
+    [
+     3000,
+     76
+    ]
+   ]
+  },
+  {
+   "file": "arith/Vuln_TimeLock.sol",
+   "seed": 3,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 10999,
+   "seconds": 38.294,
+   "corpus": 46,
+   "coverage": 67,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.2112,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     14
+    ],
+    [
+     25,
+     28
+    ],
+    [
+     50,
+     38
+    ],
+    [
+     100,
+     44
+    ],
+    [
+     250,
+     47
+    ],
+    [
+     500,
+     52
+    ],
+    [
+     1000,
+     56
+    ],
+    [
+     1500,
+     58
+    ],
+    [
+     2000,
+     64
+    ],
+    [
+     2500,
+     65
+    ],
+    [
+     3000,
+     67
+    ]
+   ]
+  },
+  {
+   "file": "arith/Vuln_TimeLock.sol",
+   "seed": 4,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 12092,
+   "seconds": 46.972,
+   "corpus": 46,
+   "coverage": 63,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.2112,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     25,
+     17
+    ],
+    [
+     50,
+     31
+    ],
+    [
+     100,
+     35
+    ],
+    [
+     250,
+     44
+    ],
+    [
+     500,
+     51
+    ],
+    [
+     1000,
+     53
+    ],
+    [
+     1500,
+     55
+    ],
+    [
+     2000,
+     57
+    ],
+    [
+     2500,
+     59
+    ],
+    [
+     3000,
+     63
+    ]
+   ]
+  }
+ ]
+}

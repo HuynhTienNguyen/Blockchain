@@ -1,0 +1,358 @@
+{
+ "file": "oracle/Fixed_SpotLending.vy",
+ "vulnerable": false,
+ "mode": "G",
+ "static_s": 0.4671,
+ "runs": [
+  {
+   "file": "oracle/Fixed_SpotLending.vy",
+   "seed": 0,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 11611,
+   "seconds": 90.042,
+   "corpus": 101,
+   "coverage": 137,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.4637,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     19
+    ],
+    [
+     25,
+     32
+    ],
+    [
+     50,
+     50
+    ],
+    [
+     100,
+     62
+    ],
+    [
+     250,
+     89
+    ],
+    [
+     500,
+     108
+    ],
+    [
+     1000,
+     132
+    ],
+    [
+     1500,
+     135
+    ],
+    [
+     2000,
+     136
+    ],
+    [
+     2500,
+     136
+    ],
+    [
+     3000,
+     137
+    ]
+   ]
+  },
+  {
+   "file": "oracle/Fixed_SpotLending.vy",
+   "seed": 1,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 11489,
+   "seconds": 93.411,
+   "corpus": 99,
+   "coverage": 138,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.4637,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     21
+    ],
+    [
+     25,
+     42
+    ],
+    [
+     50,
+     56
+    ],
+    [
+     100,
+     74
+    ],
+    [
+     250,
+     98
+    ],
+    [
+     500,
+     113
+    ],
+    [
+     1000,
+     129
+    ],
+    [
+     1500,
+     134
+    ],
+    [
+     2000,
+     137
+    ],
+    [
+     2500,
+     138
+    ],
+    [
+     3000,
+     138
+    ]
+   ]
+  },
+  {
+   "file": "oracle/Fixed_SpotLending.vy",
+   "seed": 2,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 10386,
+   "seconds": 101.949,
+   "corpus": 102,
+   "coverage": 136,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.4637,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     24
+    ],
+    [
+     25,
+     35
+    ],
+    [
+     50,
+     51
+    ],
+    [
+     100,
+     69
+    ],
+    [
+     250,
+     92
+    ],
+    [
+     500,
+     112
+    ],
+    [
+     1000,
+     122
+    ],
+    [
+     1500,
+     127
+    ],
+    [
+     2000,
+     134
+    ],
+    [
+     2500,
+     134
+    ],
+    [
+     3000,
+     136
+    ]
+   ]
+  },
+  {
+   "file": "oracle/Fixed_SpotLending.vy",
+   "seed": 3,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 11795,
+   "seconds": 80.153,
+   "corpus": 93,
+   "coverage": 136,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.4637,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     27
+    ],
+    [
+     25,
+     35
+    ],
+    [
+     50,
+     51
+    ],
+    [
+     100,
+     75
+    ],
+    [
+     250,
+     100
+    ],
+    [
+     500,
+     115
+    ],
+    [
+     1000,
+     126
+    ],
+    [
+     1500,
+     130
+    ],
+    [
+     2000,
+     134
+    ],
+    [
+     2500,
+     136
+    ],
+    [
+     3000,
+     136
+    ]
+   ]
+  },
+  {
+   "file": "oracle/Fixed_SpotLending.vy",
+   "seed": 4,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 11940,
+   "seconds": 79.991,
+   "corpus": 98,
+   "coverage": 139,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.4637,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     24
+    ],
+    [
+     25,
+     33
+    ],
+    [
+     50,
+     45
+    ],
+    [
+     100,
+     67
+    ],
+    [
+     250,
+     98
+    ],
+    [
+     500,
+     123
+    ],
+    [
+     1000,
+     131
+    ],
+    [
+     1500,
+     134
+    ],
+    [
+     2000,
+     139
+    ],
+    [
+     2500,
+     139
+    ],
+    [
+     3000,
+     139
+    ]
+   ]
+  }
+ ]
+}

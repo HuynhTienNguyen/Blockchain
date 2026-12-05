@@ -1,0 +1,334 @@
+{
+ "file": "slippage/Fixed_Zapper.vy",
+ "vulnerable": false,
+ "mode": "D",
+ "static_s": 0.0,
+ "runs": [
+  {
+   "file": "slippage/Fixed_Zapper.vy",
+   "seed": 0,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 13069,
+   "seconds": 120.224,
+   "corpus": 33,
+   "coverage": 48,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "D",
+   "static_seconds": 0.0,
+   "cov_curve": [
+    [
+     1,
+     6
+    ],
+    [
+     10,
+     20
+    ],
+    [
+     25,
+     23
+    ],
+    [
+     50,
+     27
+    ],
+    [
+     100,
+     36
+    ],
+    [
+     250,
+     44
+    ],
+    [
+     500,
+     46
+    ],
+    [
+     1000,
+     47
+    ],
+    [
+     1500,
+     48
+    ],
+    [
+     2000,
+     48
+    ],
+    [
+     2500,
+     48
+    ],
+    [
+     3000,
+     48
+    ]
+   ]
+  },
+  {
+   "file": "slippage/Fixed_Zapper.vy",
+   "seed": 1,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 4.12e-16,
+   "victim_loss_usd": 0.0,
+   "sequences": 2531,
+   "txs": 11597,
+   "seconds": 102.37,
+   "corpus": 36,
+   "coverage": 49,
+   "o1_time_hits": 0,
+   "trace": [
+    "nạn nhân: victim_zap",
+    "agent: amm.swap(WETH, 1)"
+   ],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "D",
+   "static_seconds": 0.0,
+   "cov_curve": [
+    [
+     1,
+     3
+    ],
+    [
+     10,
+     10
+    ],
+    [
+     25,
+     16
+    ],
+    [
+     50,
+     23
+    ],
+    [
+     100,
+     28
+    ],
+    [
+     250,
+     36
+    ],
+    [
+     500,
+     43
+    ],
+    [
+     1000,
+     49
+    ],
+    [
+     1500,
+     49
+    ],
+    [
+     2000,
+     49
+    ],
+    [
+     2500,
+     49
+    ]
+   ]
+  },
+  {
+   "file": "slippage/Fixed_Zapper.vy",
+   "seed": 2,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 116.32599238259247,
+   "victim_loss_usd": 0.0,
+   "sequences": 2385,
+   "txs": 10789,
+   "seconds": 92.042,
+   "corpus": 38,
+   "coverage": 49,
+   "o1_time_hits": 10,
+   "trace": [
+    "nạn nhân: victim_zap",
+    "agent: amm.swap(WETH, 18446744073709551617)"
+   ],
+   "functions": [],
+   "o1_time_example": [
+    "nạn nhân: victim_zap",
+    "agent: amm.swap(WETH, 3)",
+    "tua thời gian 12 giây"
+   ],
+   "mode": "D",
+   "static_seconds": 0.0,
+   "cov_curve": [
+    [
+     1,
+     2
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     25,
+     22
+    ],
+    [
+     50,
+     26
+    ],
+    [
+     100,
+     28
+    ],
+    [
+     250,
+     41
+    ],
+    [
+     500,
+     47
+    ],
+    [
+     1000,
+     48
+    ],
+    [
+     1500,
+     48
+    ],
+    [
+     2000,
+     49
+    ]
+   ]
+  },
+  {
+   "file": "slippage/Fixed_Zapper.vy",
+   "seed": 3,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 1737.5165311484016,
+   "victim_loss_usd": 0.0,
+   "sequences": 766,
+   "txs": 3312,
+   "seconds": 29.07,
+   "corpus": 35,
+   "coverage": 47,
+   "o1_time_hits": 0,
+   "trace": [
+    "nạn nhân: victim_zap",
+    "agent: amm.swap(WETH, 10e18)"
+   ],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "D",
+   "static_seconds": 0.0,
+   "cov_curve": [
+    [
+     1,
+     3
+    ],
+    [
+     10,
+     8
+    ],
+    [
+     25,
+     18
+    ],
+    [
+     50,
+     25
+    ],
+    [
+     100,
+     32
+    ],
+    [
+     250,
+     42
+    ],
+    [
+     500,
+     47
+    ]
+   ]
+  },
+  {
+   "file": "slippage/Fixed_Zapper.vy",
+   "seed": 4,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 116.32599238259247,
+   "victim_loss_usd": 0.0,
+   "sequences": 2402,
+   "txs": 10651,
+   "seconds": 100.246,
+   "corpus": 39,
+   "coverage": 49,
+   "o1_time_hits": 0,
+   "trace": [
+    "nạn nhân: victim_zap",
+    "agent: amm.swap(WETH, 18446744073709551617)"
+   ],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "D",
+   "static_seconds": 0.0,
+   "cov_curve": [
+    [
+     1,
+     3
+    ],
+    [
+     10,
+     8
+    ],
+    [
+     25,
+     16
+    ],
+    [
+     50,
+     22
+    ],
+    [
+     100,
+     30
+    ],
+    [
+     250,
+     40
+    ],
+    [
+     500,
+     45
+    ],
+    [
+     1000,
+     47
+    ],
+    [
+     1500,
+     48
+    ],
+    [
+     2000,
+     49
+    ]
+   ]
+  }
+ ]
+}

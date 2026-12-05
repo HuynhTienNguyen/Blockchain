@@ -1,0 +1,224 @@
+{
+  "contract": "Fixed_Leverage",
+  "lang": "vyper",
+  "path": "D:\\BT\\IS355_DoAn\\dataset\\dev\\composability\\Fixed_Leverage.vy",
+  "facts": {
+    "name": "Fixed_Leverage",
+    "lang": "vyper",
+    "path": "D:\\BT\\IS355_DoAn\\dataset\\dev\\composability\\Fixed_Leverage.vy",
+    "state_vars": {
+      "token": "IERC20",
+      "lender": "IFlashLender",
+      "owner": "address"
+    },
+    "functions": [
+      {
+        "name": "__init__",
+        "visibility": "deploy",
+        "mutability": "nonpayable",
+        "params": [
+          [
+            "_token",
+            "IERC20"
+          ],
+          [
+            "_lender",
+            "IFlashLender"
+          ]
+        ],
+        "reads": [],
+        "writes": [
+          {
+            "var": "token",
+            "order": 1,
+            "line": 22,
+            "op": "=",
+            "uses": [
+              "_token"
+            ]
+          },
+          {
+            "var": "lender",
+            "order": 3,
+            "line": 23,
+            "op": "=",
+            "uses": [
+              "_lender"
+            ]
+          },
+          {
+            "var": "owner",
+            "order": 5,
+            "line": 24,
+            "op": "=",
+            "uses": []
+          }
+        ],
+        "calls": [],
+        "sender_checks": [],
+        "auth_vars": [],
+        "param_derived": [
+          "_token",
+          "_lender"
+        ],
+        "env_reads": [],
+        "arithmetic": [],
+        "nonreentrant": false,
+        "internal_calls": [],
+        "local_copies": {},
+        "line_start": 21,
+        "line_end": 24
+      },
+      {
+        "name": "run",
+        "visibility": "external",
+        "mutability": "nonpayable",
+        "params": [
+          [
+            "_loanAmount",
+            "uint256"
+          ],
+          [
+            "_recipient",
+            "address"
+          ],
+          [
+            "_payout",
+            "uint256"
+          ]
+        ],
+        "reads": [
+          "owner",
+          "lender"
+        ],
+        "writes": [],
+        "calls": [
+          {
+            "target": "self.lender",
+            "function": "flashLoan",
+            "kind": "call",
+            "sends_value": false,
+            "checked": true,
+            "order": 2,
+            "line": 31,
+            "args": [
+              "self",
+              "_loanAmount",
+              "abi_encode(_recipient, _payout)"
+            ],
+            "low_level": false
+          }
+        ],
+        "sender_checks": [
+          "owner"
+        ],
+        "auth_vars": [
+          "owner"
+        ],
+        "param_derived": [
+          "_loanAmount",
+          "_recipient",
+          "_payout"
+        ],
+        "env_reads": [],
+        "arithmetic": [],
+        "nonreentrant": false,
+        "internal_calls": [],
+        "local_copies": {},
+        "line_start": 28,
+        "line_end": 31
+      },
+      {
+        "name": "onFlashLoan",
+        "visibility": "external",
+        "mutability": "nonpayable",
+        "params": [
+          [
+            "_initiator",
+            "address"
+          ],
+          [
+            "_amount",
+            "uint256"
+          ],
+          [
+            "_fee",
+            "uint256"
+          ],
+          [
+            "_data",
+            "Bytes[1024]"
+          ]
+        ],
+        "reads": [
+          "lender",
+          "token"
+        ],
+        "writes": [],
+        "calls": [
+          {
+            "target": "self.token",
+            "function": "transfer",
+            "kind": "call",
+            "sends_value": false,
+            "checked": true,
+            "order": 12,
+            "line": 42,
+            "args": [
+              "recipient",
+              "payout"
+            ],
+            "low_level": false
+          },
+          {
+            "target": "self.token",
+            "function": "transfer",
+            "kind": "call",
+            "sends_value": false,
+            "checked": true,
+            "order": 14,
+            "line": 43,
+            "args": [
+              "self.lender.address",
+              "(_amount Add _fee)"
+            ],
+            "low_level": false
+          }
+        ],
+        "sender_checks": [
+          "lender"
+        ],
+        "auth_vars": [
+          "lender"
+        ],
+        "param_derived": [
+          "_initiator",
+          "_amount",
+          "_fee",
+          "_data",
+          "recipient",
+          "payout"
+        ],
+        "env_reads": [],
+        "arithmetic": [
+          {
+            "op": "add",
+            "rounds_up": false,
+            "line": 43,
+            "assigned_to": "",
+            "narrowing": false
+          }
+        ],
+        "nonreentrant": false,
+        "internal_calls": [],
+        "local_copies": {},
+        "line_start": 35,
+        "line_end": 44
+      }
+    ],
+    "compiler": "vyper-0.4.3",
+    "struct_with_mapping": []
+  },
+  "findings": [],
+  "elapsed_s": 0.5703603000147268
+}

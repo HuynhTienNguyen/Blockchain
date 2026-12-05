@@ -1,0 +1,176 @@
+{
+ "file": "reentrancy/Vuln_EthVault.vy",
+ "vulnerable": true,
+ "mode": "G",
+ "static_s": 0.3215,
+ "runs": [
+  {
+   "file": "reentrancy/Vuln_EthVault.vy",
+   "seed": 0,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 1000.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 5,
+   "txs": 16,
+   "seconds": 0.159,
+   "corpus": 3,
+   "coverage": 7,
+   "o1_time_hits": 0,
+   "trace": [
+    "agent: target.deposit() value=5e18",
+    "agent: target.withdraw(view:70a08231(self))  ⟲ khi nhận ETH gọi lại VaultLender.borrow(1,000e18) ×1"
+   ],
+   "functions": [
+    "deposit",
+    "withdraw"
+   ],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.3194,
+   "cov_curve": [
+    [
+     1,
+     3
+    ]
+   ]
+  },
+  {
+   "file": "reentrancy/Vuln_EthVault.vy",
+   "seed": 1,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 1e-16,
+   "victim_loss_usd": 0.0,
+   "sequences": 32,
+   "txs": 124,
+   "seconds": 0.708,
+   "corpus": 15,
+   "coverage": 31,
+   "o1_time_hits": 0,
+   "trace": [
+    "agent: target.deposit() value=5e18",
+    "agent: target.withdraw(view:70a08231(self))  ⟲ khi nhận ETH gọi lại VaultLender.borrow(100) ×1"
+   ],
+   "functions": [
+    "deposit",
+    "withdraw"
+   ],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.3194,
+   "cov_curve": [
+    [
+     1,
+     3
+    ],
+    [
+     10,
+     13
+    ],
+    [
+     25,
+     25
+    ]
+   ]
+  },
+  {
+   "file": "reentrancy/Vuln_EthVault.vy",
+   "seed": 2,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 95.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 5,
+   "txs": 16,
+   "seconds": 0.156,
+   "corpus": 3,
+   "coverage": 7,
+   "o1_time_hits": 0,
+   "trace": [
+    "agent: target.deposit() value=5e18",
+    "agent: target.withdraw(view:70a08231(victim))  ⟲ khi nhận ETH gọi lại VaultLender.borrow(balance(ETH, self)) ×1"
+   ],
+   "functions": [
+    "deposit",
+    "withdraw"
+   ],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.3194,
+   "cov_curve": [
+    [
+     1,
+     3
+    ]
+   ]
+  },
+  {
+   "file": "reentrancy/Vuln_EthVault.vy",
+   "seed": 3,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 10.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 1,
+   "txs": 4,
+   "seconds": 0.077,
+   "corpus": 0,
+   "coverage": 0,
+   "o1_time_hits": 0,
+   "trace": [
+    "agent: target.deposit() value=50e18",
+    "agent: target.withdraw(view:70a08231(self))  ⟲ khi nhận ETH gọi lại VaultLender.borrow(10e18) ×1"
+   ],
+   "functions": [
+    "deposit",
+    "withdraw"
+   ],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.3194,
+   "cov_curve": [
+    [
+     1,
+     3
+    ]
+   ]
+  },
+  {
+   "file": "reentrancy/Vuln_EthVault.vy",
+   "seed": 4,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 10.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 1,
+   "txs": 4,
+   "seconds": 0.082,
+   "corpus": 0,
+   "coverage": 0,
+   "o1_time_hits": 0,
+   "trace": [
+    "agent: target.deposit() value=5e18",
+    "agent: target.withdraw(view:70a08231(self))  ⟲ khi nhận ETH gọi lại VaultLender.borrow(10e18) ×1"
+   ],
+   "functions": [
+    "deposit",
+    "withdraw"
+   ],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.3194,
+   "cov_curve": [
+    [
+     1,
+     3
+    ]
+   ]
+  }
+ ]
+}

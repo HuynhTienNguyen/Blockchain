@@ -1,0 +1,358 @@
+{
+ "file": "state/Vuln_Escrow.sol",
+ "vulnerable": true,
+ "mode": "G_seed",
+ "static_s": 0.2681,
+ "runs": [
+  {
+   "file": "state/Vuln_Escrow.sol",
+   "seed": 0,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 13606,
+   "seconds": 53.435,
+   "corpus": 82,
+   "coverage": 116,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "G_seed",
+   "static_seconds": 0.2651,
+   "cov_curve": [
+    [
+     1,
+     5
+    ],
+    [
+     10,
+     12
+    ],
+    [
+     25,
+     24
+    ],
+    [
+     50,
+     36
+    ],
+    [
+     100,
+     47
+    ],
+    [
+     250,
+     72
+    ],
+    [
+     500,
+     90
+    ],
+    [
+     1000,
+     100
+    ],
+    [
+     1500,
+     106
+    ],
+    [
+     2000,
+     110
+    ],
+    [
+     2500,
+     113
+    ],
+    [
+     3000,
+     116
+    ]
+   ]
+  },
+  {
+   "file": "state/Vuln_Escrow.sol",
+   "seed": 1,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 19185,
+   "seconds": 52.296,
+   "corpus": 79,
+   "coverage": 116,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "G_seed",
+   "static_seconds": 0.2651,
+   "cov_curve": [
+    [
+     1,
+     3
+    ],
+    [
+     10,
+     24
+    ],
+    [
+     25,
+     33
+    ],
+    [
+     50,
+     43
+    ],
+    [
+     100,
+     57
+    ],
+    [
+     250,
+     70
+    ],
+    [
+     500,
+     84
+    ],
+    [
+     1000,
+     100
+    ],
+    [
+     1500,
+     107
+    ],
+    [
+     2000,
+     111
+    ],
+    [
+     2500,
+     115
+    ],
+    [
+     3000,
+     116
+    ]
+   ]
+  },
+  {
+   "file": "state/Vuln_Escrow.sol",
+   "seed": 2,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 16230,
+   "seconds": 49.319,
+   "corpus": 77,
+   "coverage": 111,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "G_seed",
+   "static_seconds": 0.2651,
+   "cov_curve": [
+    [
+     1,
+     2
+    ],
+    [
+     10,
+     14
+    ],
+    [
+     25,
+     21
+    ],
+    [
+     50,
+     37
+    ],
+    [
+     100,
+     54
+    ],
+    [
+     250,
+     78
+    ],
+    [
+     500,
+     95
+    ],
+    [
+     1000,
+     102
+    ],
+    [
+     1500,
+     104
+    ],
+    [
+     2000,
+     109
+    ],
+    [
+     2500,
+     111
+    ],
+    [
+     3000,
+     111
+    ]
+   ]
+  },
+  {
+   "file": "state/Vuln_Escrow.sol",
+   "seed": 3,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 15042,
+   "seconds": 44.475,
+   "corpus": 80,
+   "coverage": 110,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "G_seed",
+   "static_seconds": 0.2651,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     20
+    ],
+    [
+     25,
+     25
+    ],
+    [
+     50,
+     37
+    ],
+    [
+     100,
+     47
+    ],
+    [
+     250,
+     67
+    ],
+    [
+     500,
+     79
+    ],
+    [
+     1000,
+     95
+    ],
+    [
+     1500,
+     101
+    ],
+    [
+     2000,
+     105
+    ],
+    [
+     2500,
+     109
+    ],
+    [
+     3000,
+     110
+    ]
+   ]
+  },
+  {
+   "file": "state/Vuln_Escrow.sol",
+   "seed": 4,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 16176,
+   "seconds": 45.187,
+   "corpus": 74,
+   "coverage": 108,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "G_seed",
+   "static_seconds": 0.2651,
+   "cov_curve": [
+    [
+     1,
+     3
+    ],
+    [
+     10,
+     7
+    ],
+    [
+     25,
+     20
+    ],
+    [
+     50,
+     32
+    ],
+    [
+     100,
+     49
+    ],
+    [
+     250,
+     66
+    ],
+    [
+     500,
+     81
+    ],
+    [
+     1000,
+     88
+    ],
+    [
+     1500,
+     94
+    ],
+    [
+     2000,
+     99
+    ],
+    [
+     2500,
+     104
+    ],
+    [
+     3000,
+     108
+    ]
+   ]
+  }
+ ]
+}
