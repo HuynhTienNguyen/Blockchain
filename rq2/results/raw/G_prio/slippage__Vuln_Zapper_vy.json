@@ -1,0 +1,283 @@
+{
+ "file": "slippage/Vuln_Zapper.vy",
+ "vulnerable": true,
+ "mode": "G_prio",
+ "static_s": 0.2288,
+ "runs": [
+  {
+   "file": "slippage/Vuln_Zapper.vy",
+   "seed": 0,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 8.24e-16,
+   "victim_loss_usd": 0.0,
+   "sequences": 568,
+   "txs": 2381,
+   "seconds": 23.629,
+   "corpus": 30,
+   "coverage": 42,
+   "o1_time_hits": 0,
+   "trace": [
+    "nạn nhân: victim_zap",
+    "agent: amm.swap(WETH, 2)"
+   ],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "G_prio",
+   "static_seconds": 0.2265,
+   "cov_curve": [
+    [
+     1,
+     5
+    ],
+    [
+     10,
+     17
+    ],
+    [
+     25,
+     22
+    ],
+    [
+     50,
+     26
+    ],
+    [
+     100,
+     30
+    ],
+    [
+     250,
+     39
+    ],
+    [
+     500,
+     41
+    ]
+   ]
+  },
+  {
+   "file": "slippage/Vuln_Zapper.vy",
+   "seed": 1,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 4725.881290949812,
+   "victim_loss_usd": 0.0,
+   "sequences": 1153,
+   "txs": 4424,
+   "seconds": 43.005,
+   "corpus": 38,
+   "coverage": 47,
+   "o1_time_hits": 0,
+   "trace": [
+    "attacker: target.zap(balance(USDC, self)*1/2, 1)",
+    "nạn nhân: victim_zap",
+    "agent: amm.swap(WETH, balance(WETH, self))"
+   ],
+   "functions": [
+    "zap"
+   ],
+   "o1_time_example": [],
+   "mode": "G_prio",
+   "static_seconds": 0.2265,
+   "cov_curve": [
+    [
+     1,
+     3
+    ],
+    [
+     10,
+     6
+    ],
+    [
+     25,
+     17
+    ],
+    [
+     50,
+     23
+    ],
+    [
+     100,
+     28
+    ],
+    [
+     250,
+     40
+    ],
+    [
+     500,
+     45
+    ],
+    [
+     1000,
+     47
+    ]
+   ]
+  },
+  {
+   "file": "slippage/Vuln_Zapper.vy",
+   "seed": 2,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 116.32599238259247,
+   "victim_loss_usd": 0.0,
+   "sequences": 1720,
+   "txs": 6516,
+   "seconds": 60.184,
+   "corpus": 39,
+   "coverage": 49,
+   "o1_time_hits": 0,
+   "trace": [
+    "nạn nhân: victim_zap",
+    "agent: amm.swap(WETH, 18446744073709551616)"
+   ],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "G_prio",
+   "static_seconds": 0.2265,
+   "cov_curve": [
+    [
+     1,
+     2
+    ],
+    [
+     10,
+     12
+    ],
+    [
+     25,
+     20
+    ],
+    [
+     50,
+     25
+    ],
+    [
+     100,
+     30
+    ],
+    [
+     250,
+     39
+    ],
+    [
+     500,
+     43
+    ],
+    [
+     1000,
+     46
+    ],
+    [
+     1500,
+     49
+    ]
+   ]
+  },
+  {
+   "file": "slippage/Vuln_Zapper.vy",
+   "seed": 3,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 1737.5165311484016,
+   "victim_loss_usd": 0.0,
+   "sequences": 164,
+   "txs": 799,
+   "seconds": 7.682,
+   "corpus": 22,
+   "coverage": 35,
+   "o1_time_hits": 0,
+   "trace": [
+    "nạn nhân: victim_zap",
+    "agent: amm.swap(WETH, 10e18)"
+   ],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "G_prio",
+   "static_seconds": 0.2265,
+   "cov_curve": [
+    [
+     1,
+     2
+    ],
+    [
+     10,
+     16
+    ],
+    [
+     25,
+     23
+    ],
+    [
+     50,
+     25
+    ],
+    [
+     100,
+     31
+    ]
+   ]
+  },
+  {
+   "file": "slippage/Vuln_Zapper.vy",
+   "seed": 4,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 4.1108e-14,
+   "victim_loss_usd": 0.0,
+   "sequences": 845,
+   "txs": 3457,
+   "seconds": 35.088,
+   "corpus": 34,
+   "coverage": 46,
+   "o1_time_hits": 0,
+   "trace": [
+    "nạn nhân: victim_zap",
+    "agent: target.zap(100, 10,000e18)  ⟲ khi nhận ETH gọi lại target.zap(100, 10,000e18) ×3",
+    "agent: amm.swap(WETH, <số lượng vừa dùng>)"
+   ],
+   "functions": [
+    "zap"
+   ],
+   "o1_time_example": [],
+   "mode": "G_prio",
+   "static_seconds": 0.2265,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     8
+    ],
+    [
+     25,
+     18
+    ],
+    [
+     50,
+     24
+    ],
+    [
+     100,
+     33
+    ],
+    [
+     250,
+     40
+    ],
+    [
+     500,
+     46
+    ]
+   ]
+  }
+ ]
+}

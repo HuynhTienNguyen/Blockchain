@@ -1,0 +1,358 @@
+{
+ "file": "reentrancy/Fixed_EthVault.vy",
+ "vulnerable": false,
+ "mode": "G",
+ "static_s": 0.3547,
+ "runs": [
+  {
+   "file": "reentrancy/Fixed_EthVault.vy",
+   "seed": 0,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 12553,
+   "seconds": 62.272,
+   "corpus": 130,
+   "coverage": 178,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.3515,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     16
+    ],
+    [
+     25,
+     23
+    ],
+    [
+     50,
+     44
+    ],
+    [
+     100,
+     58
+    ],
+    [
+     250,
+     107
+    ],
+    [
+     500,
+     132
+    ],
+    [
+     1000,
+     157
+    ],
+    [
+     1500,
+     162
+    ],
+    [
+     2000,
+     169
+    ],
+    [
+     2500,
+     175
+    ],
+    [
+     3000,
+     178
+    ]
+   ]
+  },
+  {
+   "file": "reentrancy/Fixed_EthVault.vy",
+   "seed": 1,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 13622,
+   "seconds": 69.659,
+   "corpus": 130,
+   "coverage": 176,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.3515,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     12
+    ],
+    [
+     25,
+     21
+    ],
+    [
+     50,
+     36
+    ],
+    [
+     100,
+     65
+    ],
+    [
+     250,
+     103
+    ],
+    [
+     500,
+     129
+    ],
+    [
+     1000,
+     149
+    ],
+    [
+     1500,
+     160
+    ],
+    [
+     2000,
+     166
+    ],
+    [
+     2500,
+     171
+    ],
+    [
+     3000,
+     176
+    ]
+   ]
+  },
+  {
+   "file": "reentrancy/Fixed_EthVault.vy",
+   "seed": 2,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 13263,
+   "seconds": 64.851,
+   "corpus": 130,
+   "coverage": 178,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.3515,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     15
+    ],
+    [
+     25,
+     25
+    ],
+    [
+     50,
+     48
+    ],
+    [
+     100,
+     69
+    ],
+    [
+     250,
+     100
+    ],
+    [
+     500,
+     130
+    ],
+    [
+     1000,
+     150
+    ],
+    [
+     1500,
+     165
+    ],
+    [
+     2000,
+     171
+    ],
+    [
+     2500,
+     176
+    ],
+    [
+     3000,
+     178
+    ]
+   ]
+  },
+  {
+   "file": "reentrancy/Fixed_EthVault.vy",
+   "seed": 3,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 14846,
+   "seconds": 72.351,
+   "corpus": 131,
+   "coverage": 187,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.3515,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     20
+    ],
+    [
+     25,
+     29
+    ],
+    [
+     50,
+     48
+    ],
+    [
+     100,
+     81
+    ],
+    [
+     250,
+     104
+    ],
+    [
+     500,
+     131
+    ],
+    [
+     1000,
+     158
+    ],
+    [
+     1500,
+     171
+    ],
+    [
+     2000,
+     177
+    ],
+    [
+     2500,
+     179
+    ],
+    [
+     3000,
+     187
+    ]
+   ]
+  },
+  {
+   "file": "reentrancy/Fixed_EthVault.vy",
+   "seed": 4,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 12579,
+   "seconds": 63.24,
+   "corpus": 128,
+   "coverage": 184,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.3515,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     15
+    ],
+    [
+     25,
+     23
+    ],
+    [
+     50,
+     30
+    ],
+    [
+     100,
+     70
+    ],
+    [
+     250,
+     98
+    ],
+    [
+     500,
+     134
+    ],
+    [
+     1000,
+     165
+    ],
+    [
+     1500,
+     169
+    ],
+    [
+     2000,
+     177
+    ],
+    [
+     2500,
+     182
+    ],
+    [
+     3000,
+     184
+    ]
+   ]
+  }
+ ]
+}

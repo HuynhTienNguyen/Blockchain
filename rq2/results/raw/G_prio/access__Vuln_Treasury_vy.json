@@ -1,0 +1,160 @@
+{
+ "file": "access/Vuln_Treasury.vy",
+ "vulnerable": true,
+ "mode": "G_prio",
+ "static_s": 0.2817,
+ "runs": [
+  {
+   "file": "access/Vuln_Treasury.vy",
+   "seed": 0,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1+O2",
+   "profit_usd": 100000.0,
+   "victim_loss_usd": 100000.0,
+   "sequences": 1,
+   "txs": 6,
+   "seconds": 0.172,
+   "corpus": 0,
+   "coverage": 0,
+   "o1_time_hits": 0,
+   "trace": [
+    "agent: target.setOwner(self)",
+    "agent: target.withdrawAll(self)  ⟲ khi nhận ETH gọi lại target.withdrawAll(self) ×1"
+   ],
+   "functions": [
+    "setOwner",
+    "withdrawAll"
+   ],
+   "o1_time_example": [],
+   "mode": "G_prio",
+   "static_seconds": 0.2769,
+   "cov_curve": [
+    [
+     1,
+     6
+    ]
+   ]
+  },
+  {
+   "file": "access/Vuln_Treasury.vy",
+   "seed": 1,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O2",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 100000.0,
+   "sequences": 4,
+   "txs": 14,
+   "seconds": 0.123,
+   "corpus": 3,
+   "coverage": 5,
+   "o1_time_hits": 0,
+   "trace": [
+    "attacker: target.setOwner(target)"
+   ],
+   "functions": [
+    "setOwner"
+   ],
+   "o1_time_example": [],
+   "mode": "G_prio",
+   "static_seconds": 0.2769,
+   "cov_curve": [
+    [
+     1,
+     3
+    ]
+   ]
+  },
+  {
+   "file": "access/Vuln_Treasury.vy",
+   "seed": 2,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O2",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 100000.0,
+   "sequences": 5,
+   "txs": 18,
+   "seconds": 0.133,
+   "corpus": 2,
+   "coverage": 6,
+   "o1_time_hits": 0,
+   "trace": [
+    "agent: target.setOwner(attacker)"
+   ],
+   "functions": [
+    "setOwner"
+   ],
+   "o1_time_example": [],
+   "mode": "G_prio",
+   "static_seconds": 0.2769,
+   "cov_curve": [
+    [
+     1,
+     2
+    ]
+   ]
+  },
+  {
+   "file": "access/Vuln_Treasury.vy",
+   "seed": 3,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O2",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 100000.0,
+   "sequences": 1,
+   "txs": 2,
+   "seconds": 0.03,
+   "corpus": 0,
+   "coverage": 0,
+   "o1_time_hits": 0,
+   "trace": [
+    "agent: target.setOwner(zero)"
+   ],
+   "functions": [
+    "setOwner"
+   ],
+   "o1_time_example": [],
+   "mode": "G_prio",
+   "static_seconds": 0.2769,
+   "cov_curve": [
+    [
+     1,
+     3
+    ]
+   ]
+  },
+  {
+   "file": "access/Vuln_Treasury.vy",
+   "seed": 4,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O2",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 100000.0,
+   "sequences": 1,
+   "txs": 2,
+   "seconds": 0.025,
+   "corpus": 0,
+   "coverage": 0,
+   "o1_time_hits": 0,
+   "trace": [
+    "attacker: target.setOwner(attacker)"
+   ],
+   "functions": [
+    "setOwner"
+   ],
+   "o1_time_example": [],
+   "mode": "G_prio",
+   "static_seconds": 0.2769,
+   "cov_curve": [
+    [
+     1,
+     3
+    ]
+   ]
+  }
+ ]
+}

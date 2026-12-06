@@ -1,0 +1,253 @@
+{
+ "file": "unchecked/Vuln_TokenVault.sol",
+ "vulnerable": true,
+ "mode": "G_prio",
+ "static_s": 0.2377,
+ "runs": [
+  {
+   "file": "unchecked/Vuln_TokenVault.sol",
+   "seed": 0,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1+O2",
+   "profit_usd": 10000.0,
+   "victim_loss_usd": 10000.0,
+   "sequences": 365,
+   "txs": 1791,
+   "seconds": 13.462,
+   "corpus": 35,
+   "coverage": 58,
+   "o1_time_hits": 0,
+   "trace": [
+    "sybil: target.deposit(100,000e18)",
+    "sybil: target.withdraw(balance(USDC, target))"
+   ],
+   "functions": [
+    "deposit",
+    "withdraw"
+   ],
+   "o1_time_example": [],
+   "mode": "G_prio",
+   "static_seconds": 0.2354,
+   "cov_curve": [
+    [
+     1,
+     6
+    ],
+    [
+     10,
+     22
+    ],
+    [
+     25,
+     26
+    ],
+    [
+     50,
+     32
+    ],
+    [
+     100,
+     43
+    ],
+    [
+     250,
+     54
+    ]
+   ]
+  },
+  {
+   "file": "unchecked/Vuln_TokenVault.sol",
+   "seed": 1,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1+O2",
+   "profit_usd": 3e-18,
+   "victim_loss_usd": 10000.0,
+   "sequences": 348,
+   "txs": 1643,
+   "seconds": 11.404,
+   "corpus": 35,
+   "coverage": 55,
+   "o1_time_hits": 0,
+   "trace": [
+    "agent: target.deposit(MAX)",
+    "agent: target.withdraw(3)"
+   ],
+   "functions": [
+    "deposit",
+    "withdraw"
+   ],
+   "o1_time_example": [],
+   "mode": "G_prio",
+   "static_seconds": 0.2354,
+   "cov_curve": [
+    [
+     1,
+     3
+    ],
+    [
+     10,
+     20
+    ],
+    [
+     25,
+     29
+    ],
+    [
+     50,
+     39
+    ],
+    [
+     100,
+     45
+    ],
+    [
+     250,
+     54
+    ]
+   ]
+  },
+  {
+   "file": "unchecked/Vuln_TokenVault.sol",
+   "seed": 2,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1+O2",
+   "profit_usd": 10000.0,
+   "victim_loss_usd": 10000.0,
+   "sequences": 119,
+   "txs": 533,
+   "seconds": 3.738,
+   "corpus": 23,
+   "coverage": 43,
+   "o1_time_hits": 0,
+   "trace": [
+    "sybil: target.deposit(10,000e18)",
+    "sybil: target.withdraw(<số lượng vừa dùng>)"
+   ],
+   "functions": [
+    "deposit",
+    "withdraw"
+   ],
+   "o1_time_example": [],
+   "mode": "G_prio",
+   "static_seconds": 0.2354,
+   "cov_curve": [
+    [
+     1,
+     2
+    ],
+    [
+     10,
+     24
+    ],
+    [
+     25,
+     32
+    ],
+    [
+     50,
+     37
+    ],
+    [
+     100,
+     43
+    ]
+   ]
+  },
+  {
+   "file": "unchecked/Vuln_TokenVault.sol",
+   "seed": 3,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1+O2",
+   "profit_usd": 18.446744073709553,
+   "victim_loss_usd": 10000.0,
+   "sequences": 320,
+   "txs": 1249,
+   "seconds": 9.186,
+   "corpus": 39,
+   "coverage": 56,
+   "o1_time_hits": 0,
+   "trace": [
+    "agent: target.deposit(MAX)  ⟲ khi nhận ETH gọi lại target.withdraw(balance(ETH, target)) ×3",
+    "agent: target.withdraw(18446744073709551617)"
+   ],
+   "functions": [
+    "deposit",
+    "withdraw"
+   ],
+   "o1_time_example": [],
+   "mode": "G_prio",
+   "static_seconds": 0.2354,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     20
+    ],
+    [
+     25,
+     23
+    ],
+    [
+     50,
+     33
+    ],
+    [
+     100,
+     40
+    ],
+    [
+     250,
+     55
+    ]
+   ]
+  },
+  {
+   "file": "unchecked/Vuln_TokenVault.sol",
+   "seed": 4,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1+O2",
+   "profit_usd": 10000.0,
+   "victim_loss_usd": 10000.0,
+   "sequences": 35,
+   "txs": 161,
+   "seconds": 1.138,
+   "corpus": 17,
+   "coverage": 29,
+   "o1_time_hits": 0,
+   "trace": [
+    "agent: target.deposit(balance(USDC, self)*1/2)",
+    "agent: target.deposit(balance(USDC, target))",
+    "agent: target.withdraw(<số lượng vừa dùng>)  ⟲ khi nhận ETH gọi lại target.withdraw(balance(ETH, self)) ×2"
+   ],
+   "functions": [
+    "deposit",
+    "withdraw"
+   ],
+   "o1_time_example": [],
+   "mode": "G_prio",
+   "static_seconds": 0.2354,
+   "cov_curve": [
+    [
+     1,
+     3
+    ],
+    [
+     10,
+     13
+    ],
+    [
+     25,
+     24
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,284 @@
+{
+ "file": "slippage/Vuln_Zapper.vy",
+ "vulnerable": true,
+ "mode": "G_seed",
+ "static_s": 0.2288,
+ "runs": [
+  {
+   "file": "slippage/Vuln_Zapper.vy",
+   "seed": 0,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 18434.74937774285,
+   "victim_loss_usd": 0.0,
+   "sequences": 605,
+   "txs": 2260,
+   "seconds": 25.246,
+   "corpus": 34,
+   "coverage": 45,
+   "o1_time_hits": 0,
+   "trace": [
+    "attacker: target.zap(balance(USDC, self), balance(WETH, self))",
+    "nạn nhân: victim_zap",
+    "attacker: amm.swap(WETH, balance(WETH, self))"
+   ],
+   "functions": [
+    "zap"
+   ],
+   "o1_time_example": [],
+   "mode": "G_seed",
+   "static_seconds": 0.2265,
+   "cov_curve": [
+    [
+     1,
+     5
+    ],
+    [
+     10,
+     15
+    ],
+    [
+     25,
+     23
+    ],
+    [
+     50,
+     27
+    ],
+    [
+     100,
+     30
+    ],
+    [
+     250,
+     39
+    ],
+    [
+     500,
+     45
+    ]
+   ]
+  },
+  {
+   "file": "slippage/Vuln_Zapper.vy",
+   "seed": 1,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 18434.74937774285,
+   "victim_loss_usd": 0.0,
+   "sequences": 1107,
+   "txs": 3932,
+   "seconds": 40.058,
+   "corpus": 38,
+   "coverage": 48,
+   "o1_time_hits": 0,
+   "trace": [
+    "attacker: target.zap(balance(USDC, self), balance(USDC, self))",
+    "nạn nhân: victim_zap",
+    "attacker: amm.swap(WETH, balance(WETH, self))"
+   ],
+   "functions": [
+    "zap"
+   ],
+   "o1_time_example": [],
+   "mode": "G_seed",
+   "static_seconds": 0.2265,
+   "cov_curve": [
+    [
+     1,
+     2
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     25,
+     20
+    ],
+    [
+     50,
+     23
+    ],
+    [
+     100,
+     29
+    ],
+    [
+     250,
+     44
+    ],
+    [
+     500,
+     48
+    ],
+    [
+     1000,
+     48
+    ]
+   ]
+  },
+  {
+   "file": "slippage/Vuln_Zapper.vy",
+   "seed": 2,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 3473.670506223542,
+   "victim_loss_usd": 0.0,
+   "sequences": 251,
+   "txs": 962,
+   "seconds": 10.403,
+   "corpus": 32,
+   "coverage": 44,
+   "o1_time_hits": 0,
+   "trace": [
+    "attacker: target.zap(20,000e18, 20,000e18)",
+    "nạn nhân: victim_zap",
+    "attacker: amm.swap(WETH, balance(WETH, self))"
+   ],
+   "functions": [
+    "zap"
+   ],
+   "o1_time_example": [],
+   "mode": "G_seed",
+   "static_seconds": 0.2265,
+   "cov_curve": [
+    [
+     1,
+     2
+    ],
+    [
+     10,
+     10
+    ],
+    [
+     25,
+     16
+    ],
+    [
+     50,
+     27
+    ],
+    [
+     100,
+     33
+    ],
+    [
+     250,
+     44
+    ]
+   ]
+  },
+  {
+   "file": "slippage/Vuln_Zapper.vy",
+   "seed": 3,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 200.78361435286624,
+   "victim_loss_usd": 0.0,
+   "sequences": 1301,
+   "txs": 5323,
+   "seconds": 51.054,
+   "corpus": 42,
+   "coverage": 49,
+   "o1_time_hits": 0,
+   "trace": [
+    "attacker: target.zap(1,000e18, balance(USDC, self))",
+    "nạn nhân: victim_zap",
+    "attacker: amm.swap(WETH, balance(WETH, self))"
+   ],
+   "functions": [
+    "zap"
+   ],
+   "o1_time_example": [],
+   "mode": "G_seed",
+   "static_seconds": 0.2265,
+   "cov_curve": [
+    [
+     1,
+     3
+    ],
+    [
+     10,
+     8
+    ],
+    [
+     25,
+     18
+    ],
+    [
+     50,
+     21
+    ],
+    [
+     100,
+     29
+    ],
+    [
+     250,
+     39
+    ],
+    [
+     500,
+     46
+    ],
+    [
+     1000,
+     47
+    ]
+   ]
+  },
+  {
+   "file": "slippage/Vuln_Zapper.vy",
+   "seed": 4,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 398.3367048687851,
+   "victim_loss_usd": 0.0,
+   "sequences": 237,
+   "txs": 866,
+   "seconds": 8.565,
+   "corpus": 28,
+   "coverage": 39,
+   "o1_time_hits": 0,
+   "trace": [
+    "attacker: target.zap(2,000e18, balance(ETH, target))",
+    "nạn nhân: victim_zap",
+    "attacker: amm.swap(WETH, balance(WETH, self))"
+   ],
+   "functions": [
+    "zap"
+   ],
+   "o1_time_example": [],
+   "mode": "G_seed",
+   "static_seconds": 0.2265,
+   "cov_curve": [
+    [
+     1,
+     3
+    ],
+    [
+     10,
+     9
+    ],
+    [
+     25,
+     18
+    ],
+    [
+     50,
+     25
+    ],
+    [
+     100,
+     31
+    ]
+   ]
+  }
+ ]
+}

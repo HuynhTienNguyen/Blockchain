@@ -1,0 +1,158 @@
+{
+ "file": "rounding/Vuln_RoundingVault.vy",
+ "vulnerable": true,
+ "mode": "G",
+ "static_s": 0.4013,
+ "runs": [
+  {
+   "file": "rounding/Vuln_RoundingVault.vy",
+   "seed": 0,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 2e-18,
+   "victim_loss_usd": 2e-18,
+   "sequences": 1,
+   "txs": 2,
+   "seconds": 0.049,
+   "corpus": 0,
+   "coverage": 0,
+   "o1_time_hits": 0,
+   "trace": [
+    "agent: target.withdraw(2)"
+   ],
+   "functions": [
+    "withdraw"
+   ],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.3982,
+   "cov_curve": [
+    [
+     1,
+     4
+    ]
+   ]
+  },
+  {
+   "file": "rounding/Vuln_RoundingVault.vy",
+   "seed": 1,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 1e-18,
+   "victim_loss_usd": 1e-18,
+   "sequences": 9,
+   "txs": 19,
+   "seconds": 0.203,
+   "corpus": 5,
+   "coverage": 15,
+   "o1_time_hits": 0,
+   "trace": [
+    "agent: target.withdraw(1)"
+   ],
+   "functions": [
+    "withdraw"
+   ],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.3982,
+   "cov_curve": [
+    [
+     1,
+     4
+    ]
+   ]
+  },
+  {
+   "file": "rounding/Vuln_RoundingVault.vy",
+   "seed": 2,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 2e-18,
+   "victim_loss_usd": 2e-18,
+   "sequences": 5,
+   "txs": 10,
+   "seconds": 0.122,
+   "corpus": 2,
+   "coverage": 8,
+   "o1_time_hits": 0,
+   "trace": [
+    "attacker: target.withdraw(2)"
+   ],
+   "functions": [
+    "withdraw"
+   ],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.3982,
+   "cov_curve": [
+    [
+     1,
+     4
+    ]
+   ]
+  },
+  {
+   "file": "rounding/Vuln_RoundingVault.vy",
+   "seed": 3,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 2e-18,
+   "victim_loss_usd": 2e-18,
+   "sequences": 2,
+   "txs": 4,
+   "seconds": 0.061,
+   "corpus": 1,
+   "coverage": 4,
+   "o1_time_hits": 0,
+   "trace": [
+    "attacker: target.withdraw(2)"
+   ],
+   "functions": [
+    "withdraw"
+   ],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.3982,
+   "cov_curve": [
+    [
+     1,
+     4
+    ]
+   ]
+  },
+  {
+   "file": "rounding/Vuln_RoundingVault.vy",
+   "seed": 4,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 2e-18,
+   "victim_loss_usd": 2e-18,
+   "sequences": 5,
+   "txs": 10,
+   "seconds": 0.131,
+   "corpus": 4,
+   "coverage": 13,
+   "o1_time_hits": 0,
+   "trace": [
+    "agent: target.withdraw(2)"
+   ],
+   "functions": [
+    "withdraw"
+   ],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.3982,
+   "cov_curve": [
+    [
+     1,
+     4
+    ]
+   ]
+  }
+ ]
+}

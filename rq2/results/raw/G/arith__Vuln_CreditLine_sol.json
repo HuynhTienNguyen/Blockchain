@@ -1,0 +1,274 @@
+{
+ "file": "arith/Vuln_CreditLine.sol",
+ "vulnerable": true,
+ "mode": "G",
+ "static_s": 0.3727,
+ "runs": [
+  {
+   "file": "arith/Vuln_CreditLine.sol",
+   "seed": 0,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 996.1241799803158,
+   "victim_loss_usd": 0.0,
+   "sequences": 113,
+   "txs": 299,
+   "seconds": 5.147,
+   "corpus": 33,
+   "coverage": 61,
+   "o1_time_hits": 0,
+   "trace": [
+    "agent: target.depositCollateral(balance(WETH, self))",
+    "agent: target.borrow(1,000e18)",
+    "agent: target.repay(view:9b6c56ec(self))",
+    "agent: target.withdrawCollateral(view:a5fdc5de(self))"
+   ],
+   "functions": [
+    "depositCollateral",
+    "borrow",
+    "repay",
+    "withdrawCollateral"
+   ],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.37,
+   "cov_curve": [
+    [
+     1,
+     8
+    ],
+    [
+     10,
+     26
+    ],
+    [
+     25,
+     33
+    ],
+    [
+     50,
+     41
+    ],
+    [
+     100,
+     55
+    ]
+   ]
+  },
+  {
+   "file": "arith/Vuln_CreditLine.sol",
+   "seed": 1,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 49990.67643975288,
+   "victim_loss_usd": 0.0,
+   "sequences": 129,
+   "txs": 411,
+   "seconds": 5.821,
+   "corpus": 39,
+   "coverage": 71,
+   "o1_time_hits": 0,
+   "trace": [
+    "agent: target.depositCollateral(balance(WETH, self))",
+    "agent: target.borrow(50,000e18)",
+    "agent: target.repay(view:9b6c56ec(self))",
+    "agent: target.withdrawCollateral(view:a5fdc5de(self))"
+   ],
+   "functions": [
+    "depositCollateral",
+    "borrow",
+    "repay",
+    "withdrawCollateral"
+   ],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.37,
+   "cov_curve": [
+    [
+     1,
+     8
+    ],
+    [
+     10,
+     23
+    ],
+    [
+     25,
+     33
+    ],
+    [
+     50,
+     41
+    ],
+    [
+     100,
+     64
+    ]
+   ]
+  },
+  {
+   "file": "arith/Vuln_CreditLine.sol",
+   "seed": 2,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 49990.67643975288,
+   "victim_loss_usd": 0.0,
+   "sequences": 273,
+   "txs": 899,
+   "seconds": 10.107,
+   "corpus": 65,
+   "coverage": 106,
+   "o1_time_hits": 0,
+   "trace": [
+    "agent: target.depositCollateral(balance(WETH, self))",
+    "agent: target.borrow(50,000e18)",
+    "agent: target.repay(view:9b6c56ec(self))",
+    "agent: target.withdrawCollateral(view:a5fdc5de(self))"
+   ],
+   "functions": [
+    "depositCollateral",
+    "borrow",
+    "repay",
+    "withdrawCollateral"
+   ],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.37,
+   "cov_curve": [
+    [
+     1,
+     8
+    ],
+    [
+     10,
+     23
+    ],
+    [
+     25,
+     32
+    ],
+    [
+     50,
+     39
+    ],
+    [
+     100,
+     60
+    ],
+    [
+     250,
+     102
+    ]
+   ]
+  },
+  {
+   "file": "arith/Vuln_CreditLine.sol",
+   "seed": 3,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 36.893488147419106,
+   "victim_loss_usd": 0.0,
+   "sequences": 673,
+   "txs": 2436,
+   "seconds": 26.969,
+   "corpus": 92,
+   "coverage": 133,
+   "o1_time_hits": 0,
+   "trace": [
+    "agent: target.depositCollateral(balance(WETH, self))",
+    "agent: target.borrow(<số lượng vừa dùng>)",
+    "agent: target.repay(view:9b6c56ec(self))",
+    "agent: target.withdrawCollateral(view:a5fdc5de(self))"
+   ],
+   "functions": [
+    "depositCollateral",
+    "borrow",
+    "repay",
+    "withdrawCollateral"
+   ],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.37,
+   "cov_curve": [
+    [
+     1,
+     8
+    ],
+    [
+     10,
+     26
+    ],
+    [
+     25,
+     35
+    ],
+    [
+     50,
+     41
+    ],
+    [
+     100,
+     61
+    ],
+    [
+     250,
+     88
+    ],
+    [
+     500,
+     115
+    ]
+   ]
+  },
+  {
+   "file": "arith/Vuln_CreditLine.sol",
+   "seed": 4,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 18.446744073709553,
+   "victim_loss_usd": 0.0,
+   "sequences": 65,
+   "txs": 194,
+   "seconds": 2.97,
+   "corpus": 26,
+   "coverage": 58,
+   "o1_time_hits": 0,
+   "trace": [
+    "agent: target.depositCollateral(balance(WETH, self))",
+    "agent: target.borrow(18446744073709551616)",
+    "agent: target.withdrawCollateral(view:a5fdc5de(self))"
+   ],
+   "functions": [
+    "depositCollateral",
+    "borrow",
+    "withdrawCollateral"
+   ],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.37,
+   "cov_curve": [
+    [
+     1,
+     8
+    ],
+    [
+     10,
+     22
+    ],
+    [
+     25,
+     28
+    ],
+    [
+     50,
+     42
+    ]
+   ]
+  }
+ ]
+}

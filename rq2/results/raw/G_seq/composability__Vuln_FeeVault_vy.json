@@ -1,0 +1,158 @@
+{
+ "file": "composability/Vuln_FeeVault.vy",
+ "vulnerable": true,
+ "mode": "G_seq",
+ "static_s": 0.2467,
+ "runs": [
+  {
+   "file": "composability/Vuln_FeeVault.vy",
+   "seed": 0,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O2",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 10000.0,
+   "sequences": 1,
+   "txs": 2,
+   "seconds": 0.075,
+   "corpus": 0,
+   "coverage": 0,
+   "o1_time_hits": 0,
+   "trace": [
+    "sybil: target.withdraw(<số lượng vừa dùng>)"
+   ],
+   "functions": [
+    "withdraw"
+   ],
+   "o1_time_example": [],
+   "mode": "G_seq",
+   "static_seconds": 0.243,
+   "cov_curve": [
+    [
+     1,
+     4
+    ]
+   ]
+  },
+  {
+   "file": "composability/Vuln_FeeVault.vy",
+   "seed": 1,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O2",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 10000.0,
+   "sequences": 1,
+   "txs": 2,
+   "seconds": 0.056,
+   "corpus": 0,
+   "coverage": 0,
+   "o1_time_hits": 0,
+   "trace": [
+    "attacker: target.withdraw(balance(ETH, target))"
+   ],
+   "functions": [
+    "withdraw"
+   ],
+   "o1_time_example": [],
+   "mode": "G_seq",
+   "static_seconds": 0.243,
+   "cov_curve": [
+    [
+     1,
+     4
+    ]
+   ]
+  },
+  {
+   "file": "composability/Vuln_FeeVault.vy",
+   "seed": 2,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O2",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 10000.0,
+   "sequences": 1,
+   "txs": 2,
+   "seconds": 0.049,
+   "corpus": 0,
+   "coverage": 0,
+   "o1_time_hits": 0,
+   "trace": [
+    "attacker: target.withdraw(10,000e18)"
+   ],
+   "functions": [
+    "withdraw"
+   ],
+   "o1_time_example": [],
+   "mode": "G_seq",
+   "static_seconds": 0.243,
+   "cov_curve": [
+    [
+     1,
+     4
+    ]
+   ]
+  },
+  {
+   "file": "composability/Vuln_FeeVault.vy",
+   "seed": 3,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O2",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 10000.0,
+   "sequences": 3,
+   "txs": 6,
+   "seconds": 0.106,
+   "corpus": 2,
+   "coverage": 6,
+   "o1_time_hits": 0,
+   "trace": [
+    "agent: target.withdraw(MAX)"
+   ],
+   "functions": [
+    "withdraw"
+   ],
+   "o1_time_example": [],
+   "mode": "G_seq",
+   "static_seconds": 0.243,
+   "cov_curve": [
+    [
+     1,
+     4
+    ]
+   ]
+  },
+  {
+   "file": "composability/Vuln_FeeVault.vy",
+   "seed": 4,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O2",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 10000.0,
+   "sequences": 1,
+   "txs": 2,
+   "seconds": 0.058,
+   "corpus": 0,
+   "coverage": 0,
+   "o1_time_hits": 0,
+   "trace": [
+    "attacker: target.withdraw(balance(FEE, self))"
+   ],
+   "functions": [
+    "withdraw"
+   ],
+   "o1_time_example": [],
+   "mode": "G_seq",
+   "static_seconds": 0.243,
+   "cov_curve": [
+    [
+     1,
+     4
+    ]
+   ]
+  }
+ ]
+}

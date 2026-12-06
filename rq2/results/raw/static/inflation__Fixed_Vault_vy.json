@@ -1,0 +1,487 @@
+{
+  "contract": "Fixed_Vault",
+  "lang": "vyper",
+  "path": "D:\\BT\\IS355_DoAn\\dataset\\dev\\inflation\\Fixed_Vault.vy",
+  "facts": {
+    "name": "Fixed_Vault",
+    "lang": "vyper",
+    "path": "D:\\BT\\IS355_DoAn\\dataset\\dev\\inflation\\Fixed_Vault.vy",
+    "state_vars": {
+      "asset": "IERC20",
+      "totalSupply": "uint256",
+      "balanceOf": "HashMap[(address, uint256)]",
+      "managedAssets": "uint256"
+    },
+    "functions": [
+      {
+        "name": "__init__",
+        "visibility": "deploy",
+        "mutability": "nonpayable",
+        "params": [
+          [
+            "_asset",
+            "IERC20"
+          ]
+        ],
+        "reads": [],
+        "writes": [
+          {
+            "var": "asset",
+            "order": 1,
+            "line": 18,
+            "op": "=",
+            "uses": [
+              "_asset"
+            ]
+          }
+        ],
+        "calls": [],
+        "sender_checks": [],
+        "auth_vars": [],
+        "param_derived": [
+          "_asset"
+        ],
+        "env_reads": [],
+        "arithmetic": [],
+        "nonreentrant": false,
+        "internal_calls": [],
+        "local_copies": {},
+        "line_start": 17,
+        "line_end": 18
+      },
+      {
+        "name": "_totalAssets",
+        "visibility": "internal",
+        "mutability": "view",
+        "params": [],
+        "reads": [
+          "managedAssets"
+        ],
+        "writes": [],
+        "calls": [],
+        "sender_checks": [],
+        "auth_vars": [],
+        "param_derived": [],
+        "env_reads": [],
+        "arithmetic": [],
+        "nonreentrant": false,
+        "internal_calls": [],
+        "local_copies": {},
+        "line_start": 23,
+        "line_end": 24
+      },
+      {
+        "name": "_convertToShares",
+        "visibility": "internal",
+        "mutability": "view",
+        "params": [
+          [
+            "_assets",
+            "uint256"
+          ]
+        ],
+        "reads": [
+          "totalSupply",
+          "managedAssets"
+        ],
+        "writes": [],
+        "calls": [],
+        "sender_checks": [],
+        "auth_vars": [],
+        "param_derived": [
+          "_assets"
+        ],
+        "env_reads": [],
+        "arithmetic": [
+          {
+            "op": "div",
+            "rounds_up": false,
+            "line": 32,
+            "assigned_to": "",
+            "narrowing": false
+          },
+          {
+            "op": "mul",
+            "rounds_up": false,
+            "line": 32,
+            "assigned_to": "",
+            "narrowing": false
+          }
+        ],
+        "nonreentrant": false,
+        "internal_calls": [
+          "_totalAssets"
+        ],
+        "local_copies": {},
+        "line_start": 29,
+        "line_end": 32
+      },
+      {
+        "name": "_convertToAssets",
+        "visibility": "internal",
+        "mutability": "view",
+        "params": [
+          [
+            "_shares",
+            "uint256"
+          ]
+        ],
+        "reads": [
+          "totalSupply",
+          "managedAssets"
+        ],
+        "writes": [],
+        "calls": [],
+        "sender_checks": [],
+        "auth_vars": [],
+        "param_derived": [
+          "_shares"
+        ],
+        "env_reads": [],
+        "arithmetic": [
+          {
+            "op": "div",
+            "rounds_up": false,
+            "line": 40,
+            "assigned_to": "",
+            "narrowing": false
+          },
+          {
+            "op": "mul",
+            "rounds_up": false,
+            "line": 40,
+            "assigned_to": "",
+            "narrowing": false
+          }
+        ],
+        "nonreentrant": false,
+        "internal_calls": [
+          "_totalAssets"
+        ],
+        "local_copies": {},
+        "line_start": 37,
+        "line_end": 40
+      },
+      {
+        "name": "totalAssets",
+        "visibility": "external",
+        "mutability": "view",
+        "params": [],
+        "reads": [
+          "managedAssets"
+        ],
+        "writes": [],
+        "calls": [],
+        "sender_checks": [],
+        "auth_vars": [],
+        "param_derived": [],
+        "env_reads": [],
+        "arithmetic": [],
+        "nonreentrant": false,
+        "internal_calls": [
+          "_totalAssets"
+        ],
+        "local_copies": {},
+        "line_start": 45,
+        "line_end": 46
+      },
+      {
+        "name": "convertToShares",
+        "visibility": "external",
+        "mutability": "view",
+        "params": [
+          [
+            "_assets",
+            "uint256"
+          ]
+        ],
+        "reads": [
+          "totalSupply",
+          "managedAssets"
+        ],
+        "writes": [],
+        "calls": [],
+        "sender_checks": [],
+        "auth_vars": [],
+        "param_derived": [
+          "_assets"
+        ],
+        "env_reads": [],
+        "arithmetic": [
+          {
+            "op": "div",
+            "rounds_up": false,
+            "line": 32,
+            "assigned_to": "",
+            "narrowing": false
+          },
+          {
+            "op": "mul",
+            "rounds_up": false,
+            "line": 32,
+            "assigned_to": "",
+            "narrowing": false
+          }
+        ],
+        "nonreentrant": false,
+        "internal_calls": [
+          "_convertToShares",
+          "_totalAssets"
+        ],
+        "local_copies": {},
+        "line_start": 51,
+        "line_end": 52
+      },
+      {
+        "name": "convertToAssets",
+        "visibility": "external",
+        "mutability": "view",
+        "params": [
+          [
+            "_shares",
+            "uint256"
+          ]
+        ],
+        "reads": [
+          "totalSupply",
+          "managedAssets"
+        ],
+        "writes": [],
+        "calls": [],
+        "sender_checks": [],
+        "auth_vars": [],
+        "param_derived": [
+          "_shares"
+        ],
+        "env_reads": [],
+        "arithmetic": [
+          {
+            "op": "div",
+            "rounds_up": false,
+            "line": 40,
+            "assigned_to": "",
+            "narrowing": false
+          },
+          {
+            "op": "mul",
+            "rounds_up": false,
+            "line": 40,
+            "assigned_to": "",
+            "narrowing": false
+          }
+        ],
+        "nonreentrant": false,
+        "internal_calls": [
+          "_convertToAssets",
+          "_totalAssets"
+        ],
+        "local_copies": {},
+        "line_start": 57,
+        "line_end": 58
+      },
+      {
+        "name": "deposit",
+        "visibility": "external",
+        "mutability": "nonpayable",
+        "params": [
+          [
+            "_assets",
+            "uint256"
+          ]
+        ],
+        "reads": [
+          "totalSupply",
+          "managedAssets",
+          "balanceOf",
+          "asset"
+        ],
+        "writes": [
+          {
+            "var": "managedAssets",
+            "order": 13,
+            "line": 66,
+            "op": "+=",
+            "uses": [
+              "_assets"
+            ]
+          },
+          {
+            "var": "totalSupply",
+            "order": 15,
+            "line": 67,
+            "op": "+=",
+            "uses": [
+              "shares"
+            ]
+          },
+          {
+            "var": "balanceOf",
+            "order": 17,
+            "line": 68,
+            "op": "+=",
+            "uses": [
+              "shares"
+            ]
+          }
+        ],
+        "calls": [
+          {
+            "target": "self.asset",
+            "function": "transferFrom",
+            "kind": "call",
+            "sends_value": false,
+            "checked": true,
+            "order": 18,
+            "line": 69,
+            "args": [
+              "msg.sender",
+              "self",
+              "_assets"
+            ],
+            "low_level": false
+          }
+        ],
+        "sender_checks": [],
+        "auth_vars": [],
+        "param_derived": [
+          "_assets",
+          "shares"
+        ],
+        "env_reads": [],
+        "arithmetic": [
+          {
+            "op": "div",
+            "rounds_up": false,
+            "line": 32,
+            "assigned_to": "",
+            "narrowing": false
+          },
+          {
+            "op": "mul",
+            "rounds_up": false,
+            "line": 32,
+            "assigned_to": "",
+            "narrowing": false
+          }
+        ],
+        "nonreentrant": false,
+        "internal_calls": [
+          "_convertToShares",
+          "_totalAssets"
+        ],
+        "local_copies": {},
+        "line_start": 62,
+        "line_end": 70
+      },
+      {
+        "name": "redeem",
+        "visibility": "external",
+        "mutability": "nonpayable",
+        "params": [
+          [
+            "_shares",
+            "uint256"
+          ]
+        ],
+        "reads": [
+          "totalSupply",
+          "managedAssets",
+          "balanceOf",
+          "asset"
+        ],
+        "writes": [
+          {
+            "var": "managedAssets",
+            "order": 11,
+            "line": 77,
+            "op": "-=",
+            "uses": [
+              "assets"
+            ]
+          },
+          {
+            "var": "balanceOf",
+            "order": 13,
+            "line": 78,
+            "op": "-=",
+            "uses": [
+              "_shares"
+            ]
+          },
+          {
+            "var": "totalSupply",
+            "order": 15,
+            "line": 79,
+            "op": "-=",
+            "uses": [
+              "_shares"
+            ]
+          }
+        ],
+        "calls": [
+          {
+            "target": "self.asset",
+            "function": "transfer",
+            "kind": "call",
+            "sends_value": false,
+            "checked": true,
+            "order": 16,
+            "line": 80,
+            "args": [
+              "msg.sender",
+              "assets"
+            ],
+            "low_level": false
+          }
+        ],
+        "sender_checks": [],
+        "auth_vars": [],
+        "param_derived": [
+          "_shares",
+          "assets"
+        ],
+        "env_reads": [],
+        "arithmetic": [
+          {
+            "op": "div",
+            "rounds_up": false,
+            "line": 40,
+            "assigned_to": "",
+            "narrowing": false
+          },
+          {
+            "op": "mul",
+            "rounds_up": false,
+            "line": 40,
+            "assigned_to": "",
+            "narrowing": false
+          }
+        ],
+        "nonreentrant": false,
+        "internal_calls": [
+          "_convertToAssets",
+          "_totalAssets"
+        ],
+        "local_copies": {},
+        "line_start": 74,
+        "line_end": 81
+      }
+    ],
+    "compiler": "vyper-0.4.3",
+    "struct_with_mapping": []
+  },
+  "findings": [
+    {
+      "detector": "fee_on_transfer_credit",
+      "rq1_class": "lap_ghep",
+      "function": "deposit",
+      "line": 69,
+      "message": "ghi có đúng '_assets' sau transferFrom, không đo số token thực nhận (sai với token thu phí khi chuyển)",
+      "confidence": "low",
+      "hints": {
+        "entrypoint": "deposit"
+      }
+    }
+  ],
+  "elapsed_s": 0.4925038999936078
+}

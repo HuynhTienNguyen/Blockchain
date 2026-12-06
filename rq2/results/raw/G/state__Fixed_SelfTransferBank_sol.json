@@ -1,0 +1,358 @@
+{
+ "file": "state/Fixed_SelfTransferBank.sol",
+ "vulnerable": false,
+ "mode": "G",
+ "static_s": 0.2555,
+ "runs": [
+  {
+   "file": "state/Fixed_SelfTransferBank.sol",
+   "seed": 0,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 12009,
+   "seconds": 84.571,
+   "corpus": 81,
+   "coverage": 120,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.2528,
+   "cov_curve": [
+    [
+     1,
+     6
+    ],
+    [
+     10,
+     24
+    ],
+    [
+     25,
+     30
+    ],
+    [
+     50,
+     47
+    ],
+    [
+     100,
+     61
+    ],
+    [
+     250,
+     78
+    ],
+    [
+     500,
+     103
+    ],
+    [
+     1000,
+     114
+    ],
+    [
+     1500,
+     117
+    ],
+    [
+     2000,
+     118
+    ],
+    [
+     2500,
+     118
+    ],
+    [
+     3000,
+     120
+    ]
+   ]
+  },
+  {
+   "file": "state/Fixed_SelfTransferBank.sol",
+   "seed": 1,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 11913,
+   "seconds": 86.76,
+   "corpus": 83,
+   "coverage": 121,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.2528,
+   "cov_curve": [
+    [
+     1,
+     6
+    ],
+    [
+     10,
+     21
+    ],
+    [
+     25,
+     26
+    ],
+    [
+     50,
+     33
+    ],
+    [
+     100,
+     53
+    ],
+    [
+     250,
+     77
+    ],
+    [
+     500,
+     102
+    ],
+    [
+     1000,
+     113
+    ],
+    [
+     1500,
+     117
+    ],
+    [
+     2000,
+     121
+    ],
+    [
+     2500,
+     121
+    ],
+    [
+     3000,
+     121
+    ]
+   ]
+  },
+  {
+   "file": "state/Fixed_SelfTransferBank.sol",
+   "seed": 2,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 12754,
+   "seconds": 85.851,
+   "corpus": 85,
+   "coverage": 122,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.2528,
+   "cov_curve": [
+    [
+     1,
+     6
+    ],
+    [
+     10,
+     18
+    ],
+    [
+     25,
+     28
+    ],
+    [
+     50,
+     46
+    ],
+    [
+     100,
+     63
+    ],
+    [
+     250,
+     89
+    ],
+    [
+     500,
+     106
+    ],
+    [
+     1000,
+     120
+    ],
+    [
+     1500,
+     121
+    ],
+    [
+     2000,
+     121
+    ],
+    [
+     2500,
+     122
+    ],
+    [
+     3000,
+     122
+    ]
+   ]
+  },
+  {
+   "file": "state/Fixed_SelfTransferBank.sol",
+   "seed": 3,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 11303,
+   "seconds": 81.935,
+   "corpus": 87,
+   "coverage": 120,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.2528,
+   "cov_curve": [
+    [
+     1,
+     6
+    ],
+    [
+     10,
+     22
+    ],
+    [
+     25,
+     33
+    ],
+    [
+     50,
+     47
+    ],
+    [
+     100,
+     60
+    ],
+    [
+     250,
+     78
+    ],
+    [
+     500,
+     98
+    ],
+    [
+     1000,
+     113
+    ],
+    [
+     1500,
+     115
+    ],
+    [
+     2000,
+     118
+    ],
+    [
+     2500,
+     120
+    ],
+    [
+     3000,
+     120
+    ]
+   ]
+  },
+  {
+   "file": "state/Fixed_SelfTransferBank.sol",
+   "seed": 4,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 11225,
+   "seconds": 75.747,
+   "corpus": 91,
+   "coverage": 120,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.2528,
+   "cov_curve": [
+    [
+     1,
+     6
+    ],
+    [
+     10,
+     16
+    ],
+    [
+     25,
+     23
+    ],
+    [
+     50,
+     36
+    ],
+    [
+     100,
+     56
+    ],
+    [
+     250,
+     82
+    ],
+    [
+     500,
+     98
+    ],
+    [
+     1000,
+     115
+    ],
+    [
+     1500,
+     118
+    ],
+    [
+     2000,
+     119
+    ],
+    [
+     2500,
+     120
+    ],
+    [
+     3000,
+     120
+    ]
+   ]
+  }
+ ]
+}

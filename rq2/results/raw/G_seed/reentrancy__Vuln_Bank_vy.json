@@ -1,0 +1,244 @@
+{
+ "file": "reentrancy/Vuln_Bank.vy",
+ "vulnerable": true,
+ "mode": "G_seed",
+ "static_s": 0.1138,
+ "runs": [
+  {
+   "file": "reentrancy/Vuln_Bank.vy",
+   "seed": 0,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1+O2",
+   "profit_usd": 10000.0,
+   "victim_loss_usd": 10000.0,
+   "sequences": 30,
+   "txs": 170,
+   "seconds": 0.435,
+   "corpus": 16,
+   "coverage": 32,
+   "o1_time_hits": 0,
+   "trace": [
+    "agent: target.deposit() value=5e18",
+    "agent: target.withdraw(view:27e235e3(self))  ⟲ khi nhận ETH gọi lại target.withdraw(view:27e235e3(self)) ×1"
+   ],
+   "functions": [
+    "deposit",
+    "withdraw"
+   ],
+   "o1_time_example": [],
+   "mode": "G_seed",
+   "static_seconds": 0.1117,
+   "cov_curve": [
+    [
+     1,
+     7
+    ],
+    [
+     10,
+     24
+    ],
+    [
+     25,
+     31
+    ]
+   ]
+  },
+  {
+   "file": "reentrancy/Vuln_Bank.vy",
+   "seed": 1,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1+O2",
+   "profit_usd": 4000.0,
+   "victim_loss_usd": 10000.0,
+   "sequences": 128,
+   "txs": 429,
+   "seconds": 1.464,
+   "corpus": 27,
+   "coverage": 45,
+   "o1_time_hits": 0,
+   "trace": [
+    "agent: target.deposit() value=1e18  ⟲ khi nhận ETH gọi lại target.deposit() ×3",
+    "agent: target.withdraw(view:27e235e3(self))  ⟲ khi nhận ETH gọi lại target.withdraw(view:27e235e3(self)) ×2"
+   ],
+   "functions": [
+    "deposit",
+    "withdraw"
+   ],
+   "o1_time_example": [],
+   "mode": "G_seed",
+   "static_seconds": 0.1117,
+   "cov_curve": [
+    [
+     1,
+     2
+    ],
+    [
+     10,
+     13
+    ],
+    [
+     25,
+     26
+    ],
+    [
+     50,
+     35
+    ],
+    [
+     100,
+     43
+    ]
+   ]
+  },
+  {
+   "file": "reentrancy/Vuln_Bank.vy",
+   "seed": 2,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1+O2",
+   "profit_usd": 10000.0,
+   "victim_loss_usd": 10000.0,
+   "sequences": 197,
+   "txs": 893,
+   "seconds": 2.717,
+   "corpus": 27,
+   "coverage": 45,
+   "o1_time_hits": 0,
+   "trace": [
+    "agent: target.deposit() value=1e18",
+    "agent: target.withdraw(view:27e235e3(self))  ⟲ khi nhận ETH gọi lại target.withdraw(view:27e235e3(self)) ×5"
+   ],
+   "functions": [
+    "deposit",
+    "withdraw"
+   ],
+   "o1_time_example": [],
+   "mode": "G_seed",
+   "static_seconds": 0.1117,
+   "cov_curve": [
+    [
+     1,
+     2
+    ],
+    [
+     10,
+     9
+    ],
+    [
+     25,
+     19
+    ],
+    [
+     50,
+     34
+    ],
+    [
+     100,
+     38
+    ]
+   ]
+  },
+  {
+   "file": "reentrancy/Vuln_Bank.vy",
+   "seed": 3,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1+O2",
+   "profit_usd": 10000.0,
+   "victim_loss_usd": 10000.0,
+   "sequences": 339,
+   "txs": 1309,
+   "seconds": 3.781,
+   "corpus": 32,
+   "coverage": 47,
+   "o1_time_hits": 1,
+   "trace": [
+    "agent: target.deposit() value=5e18",
+    "agent: target.withdraw(view:27e235e3(self))  ⟲ khi nhận ETH gọi lại target.withdraw(view:27e235e3(self)) ×1"
+   ],
+   "functions": [
+    "deposit",
+    "withdraw"
+   ],
+   "o1_time_example": [
+    "agent: target.deposit() value=5e18",
+    "tua thời gian 259201 giây",
+    "agent: target.withdraw(view:27e235e3(self))  ⟲ khi nhận ETH gọi lại target.withdraw(view:27e235e3(self)) ×1"
+   ],
+   "mode": "G_seed",
+   "static_seconds": 0.1117,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     15
+    ],
+    [
+     25,
+     23
+    ],
+    [
+     50,
+     31
+    ],
+    [
+     100,
+     39
+    ],
+    [
+     250,
+     45
+    ]
+   ]
+  },
+  {
+   "file": "reentrancy/Vuln_Bank.vy",
+   "seed": 4,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1+O2",
+   "profit_usd": 4e-15,
+   "victim_loss_usd": 10000.0,
+   "sequences": 51,
+   "txs": 161,
+   "seconds": 0.488,
+   "corpus": 17,
+   "coverage": 34,
+   "o1_time_hits": 0,
+   "trace": [
+    "agent: target.deposit() value=1  ⟲ khi nhận ETH gọi lại target.deposit() ×3",
+    "agent: target.withdraw(view:27e235e3(self))  ⟲ khi nhận ETH gọi lại target.withdraw(view:27e235e3(self)) ×2"
+   ],
+   "functions": [
+    "deposit",
+    "withdraw"
+   ],
+   "o1_time_example": [],
+   "mode": "G_seed",
+   "static_seconds": 0.1117,
+   "cov_curve": [
+    [
+     1,
+     3
+    ],
+    [
+     10,
+     12
+    ],
+    [
+     25,
+     29
+    ],
+    [
+     50,
+     34
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,393 @@
+{
+ "dataset_version": "1d836989070a",
+ "split": "dev",
+ "contracts": 40,
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "budget_sequences": 3000,
+ "modes": [
+  "D",
+  "G",
+  "G_prio",
+  "G_seq",
+  "G_seed"
+ ],
+ "workers": 6,
+ "only": "",
+ "wall_seconds": 6398.3,
+ "started": "2026-12-05 20:02:19",
+ "versions": {
+  "python": "3.12.13",
+  "vyper": "0.4.3",
+  "titanoboa": "0.2.8",
+  "py-solc-x": "2.1.0",
+  "eth-abi": "6.0.0"
+ },
+ "timing": [
+  {
+   "file": "access/Fixed_Treasury.sol",
+   "vulnerable": false,
+   "static_s": 0.2928,
+   "d_hits": 0,
+   "g_hits": 0,
+   "d_seconds_mean": 97.94,
+   "g_seconds_mean": 114.473
+  },
+  {
+   "file": "access/Fixed_Treasury.vy",
+   "vulnerable": false,
+   "static_s": 0.2943,
+   "d_hits": 0,
+   "g_hits": 0,
+   "d_seconds_mean": 91.084,
+   "g_seconds_mean": 89.766
+  },
+  {
+   "file": "access/Vuln_Treasury.sol",
+   "vulnerable": true,
+   "static_s": 0.2831,
+   "d_hits": 5,
+   "g_hits": 5,
+   "d_seconds_mean": 0.205,
+   "g_seconds_mean": 0.081
+  },
+  {
+   "file": "access/Vuln_Treasury.vy",
+   "vulnerable": true,
+   "static_s": 0.2817,
+   "d_hits": 5,
+   "g_hits": 5,
+   "d_seconds_mean": 0.159,
+   "g_seconds_mean": 0.061
+  },
+  {
+   "file": "arith/Fixed_CreditLine.sol",
+   "vulnerable": false,
+   "static_s": 0.3137,
+   "d_hits": 0,
+   "g_hits": 0,
+   "d_seconds_mean": 127.422,
+   "g_seconds_mean": 133.287
+  },
+  {
+   "file": "arith/Fixed_TimeLock.sol",
+   "vulnerable": false,
+   "static_s": 0.2768,
+   "d_hits": 0,
+   "g_hits": 0,
+   "d_seconds_mean": 48.907,
+   "g_seconds_mean": 46.779
+  },
+  {
+   "file": "arith/Vuln_CreditLine.sol",
+   "vulnerable": true,
+   "static_s": 0.3727,
+   "d_hits": 0,
+   "g_hits": 5,
+   "d_seconds_mean": 135.044,
+   "g_seconds_mean": 10.203
+  },
+  {
+   "file": "arith/Vuln_TimeLock.sol",
+   "vulnerable": true,
+   "static_s": 0.2132,
+   "d_hits": 0,
+   "g_hits": 0,
+   "d_seconds_mean": 49.78,
+   "g_seconds_mean": 46.344
+  },
+  {
+   "file": "composability/Fixed_FeeVault.vy",
+   "vulnerable": false,
+   "static_s": 0.6131,
+   "d_hits": 0,
+   "g_hits": 0,
+   "d_seconds_mean": 136.292,
+   "g_seconds_mean": 124.971
+  },
+  {
+   "file": "composability/Fixed_Leverage.vy",
+   "vulnerable": false,
+   "static_s": 0.5748,
+   "d_hits": 0,
+   "g_hits": 0,
+   "d_seconds_mean": 158.56,
+   "g_seconds_mean": 192.166
+  },
+  {
+   "file": "composability/Vuln_FeeVault.vy",
+   "vulnerable": true,
+   "static_s": 0.2467,
+   "d_hits": 5,
+   "g_hits": 5,
+   "d_seconds_mean": 0.089,
+   "g_seconds_mean": 0.059
+  },
+  {
+   "file": "composability/Vuln_Leverage.vy",
+   "vulnerable": true,
+   "static_s": 0.436,
+   "d_hits": 5,
+   "g_hits": 5,
+   "d_seconds_mean": 1.3,
+   "g_seconds_mean": 0.277
+  },
+  {
+   "file": "flashloan/Fixed_RewardPool.vy",
+   "vulnerable": false,
+   "static_s": 0.7356,
+   "d_hits": 0,
+   "g_hits": 0,
+   "d_seconds_mean": 178.644,
+   "g_seconds_mean": 170.643
+  },
+  {
+   "file": "flashloan/Vuln_RewardPool.vy",
+   "vulnerable": true,
+   "static_s": 0.405,
+   "d_hits": 4,
+   "g_hits": 5,
+   "d_seconds_mean": 75.425,
+   "g_seconds_mean": 50.361
+  },
+  {
+   "file": "governance/Fixed_Council.vy",
+   "vulnerable": false,
+   "static_s": 0.717,
+   "d_hits": 0,
+   "g_hits": 0,
+   "d_seconds_mean": 100.572,
+   "g_seconds_mean": 93.144
+  },
+  {
+   "file": "governance/Fixed_Governor.vy",
+   "vulnerable": false,
+   "static_s": 1.091,
+   "d_hits": 0,
+   "g_hits": 0,
+   "d_seconds_mean": 121.247,
+   "g_seconds_mean": 102.814
+  },
+  {
+   "file": "governance/Vuln_Council.vy",
+   "vulnerable": true,
+   "static_s": 0.9623,
+   "d_hits": 5,
+   "g_hits": 5,
+   "d_seconds_mean": 6.96,
+   "g_seconds_mean": 0.248
+  },
+  {
+   "file": "governance/Vuln_Governor.vy",
+   "vulnerable": true,
+   "static_s": 0.7932,
+   "d_hits": 0,
+   "g_hits": 0,
+   "d_seconds_mean": 104.367,
+   "g_seconds_mean": 98.488
+  },
+  {
+   "file": "inflation/Fixed_Vault.vy",
+   "vulnerable": false,
+   "static_s": 0.4965,
+   "d_hits": 0,
+   "g_hits": 0,
+   "d_seconds_mean": 93.829,
+   "g_seconds_mean": 91.217
+  },
+  {
+   "file": "inflation/Vuln_Vault.vy",
+   "vulnerable": true,
+   "static_s": 0.4238,
+   "d_hits": 0,
+   "g_hits": 5,
+   "d_seconds_mean": 94.953,
+   "g_seconds_mean": 0.201
+  },
+  {
+   "file": "oracle/Fixed_FeedLending.vy",
+   "vulnerable": false,
+   "static_s": 0.559,
+   "d_hits": 0,
+   "g_hits": 3,
+   "d_seconds_mean": 97.297,
+   "g_seconds_mean": 71.629
+  },
+  {
+   "file": "oracle/Fixed_SpotLending.vy",
+   "vulnerable": false,
+   "static_s": 0.4671,
+   "d_hits": 0,
+   "g_hits": 0,
+   "d_seconds_mean": 91.249,
+   "g_seconds_mean": 89.109
+  },
+  {
+   "file": "oracle/Vuln_FeedLending.vy",
+   "vulnerable": true,
+   "static_s": 0.4512,
+   "d_hits": 1,
+   "g_hits": 5,
+   "d_seconds_mean": 87.405,
+   "g_seconds_mean": 0.371
+  },
+  {
+   "file": "oracle/Vuln_SpotLending.vy",
+   "vulnerable": true,
+   "static_s": 0.7652,
+   "d_hits": 0,
+   "g_hits": 5,
+   "d_seconds_mean": 86.542,
+   "g_seconds_mean": 0.734
+  },
+  {
+   "file": "reentrancy/Fixed_Bank.vy",
+   "vulnerable": false,
+   "static_s": 0.1171,
+   "d_hits": 0,
+   "g_hits": 0,
+   "d_seconds_mean": 34.274,
+   "g_seconds_mean": 33.549
+  },
+  {
+   "file": "reentrancy/Fixed_EthVault.vy",
+   "vulnerable": false,
+   "static_s": 0.3547,
+   "d_hits": 0,
+   "g_hits": 0,
+   "d_seconds_mean": 71.916,
+   "g_seconds_mean": 66.475
+  },
+  {
+   "file": "reentrancy/Vuln_Bank.vy",
+   "vulnerable": true,
+   "static_s": 0.1138,
+   "d_hits": 5,
+   "g_hits": 5,
+   "d_seconds_mean": 7.925,
+   "g_seconds_mean": 0.182
+  },
+  {
+   "file": "reentrancy/Vuln_EthVault.vy",
+   "vulnerable": true,
+   "static_s": 0.3215,
+   "d_hits": 0,
+   "g_hits": 5,
+   "d_seconds_mean": 70.918,
+   "g_seconds_mean": 0.236
+  },
+  {
+   "file": "rounding/Fixed_RoundingVault.vy",
+   "vulnerable": false,
+   "static_s": 0.4245,
+   "d_hits": 0,
+   "g_hits": 0,
+   "d_seconds_mean": 78.189,
+   "g_seconds_mean": 76.938
+  },
+  {
+   "file": "rounding/Vuln_RoundingVault.vy",
+   "vulnerable": true,
+   "static_s": 0.4013,
+   "d_hits": 5,
+   "g_hits": 5,
+   "d_seconds_mean": 2.809,
+   "g_seconds_mean": 0.113
+  },
+  {
+   "file": "slippage/Fixed_Zapper.vy",
+   "vulnerable": false,
+   "static_s": 0.2241,
+   "d_hits": 4,
+   "g_hits": 1,
+   "d_seconds_mean": 88.79,
+   "g_seconds_mean": 103.82
+  },
+  {
+   "file": "slippage/Vuln_Zapper.vy",
+   "vulnerable": true,
+   "static_s": 0.2288,
+   "d_hits": 4,
+   "g_hits": 5,
+   "d_seconds_mean": 96.328,
+   "g_seconds_mean": 0.16
+  },
+  {
+   "file": "state/Fixed_Escrow.sol",
+   "vulnerable": false,
+   "static_s": 0.2627,
+   "d_hits": 0,
+   "g_hits": 0,
+   "d_seconds_mean": 80.72,
+   "g_seconds_mean": 88.664
+  },
+  {
+   "file": "state/Fixed_SelfTransferBank.sol",
+   "vulnerable": false,
+   "static_s": 0.2555,
+   "d_hits": 0,
+   "g_hits": 0,
+   "d_seconds_mean": 83.721,
+   "g_seconds_mean": 82.973
+  },
+  {
+   "file": "state/Vuln_Escrow.sol",
+   "vulnerable": true,
+   "static_s": 0.2681,
+   "d_hits": 0,
+   "g_hits": 5,
+   "d_seconds_mean": 80.674,
+   "g_seconds_mean": 0.915
+  },
+  {
+   "file": "state/Vuln_SelfTransferBank.sol",
+   "vulnerable": true,
+   "static_s": 0.2479,
+   "d_hits": 4,
+   "g_hits": 5,
+   "d_seconds_mean": 47.142,
+   "g_seconds_mean": 0.235
+  },
+  {
+   "file": "unchecked/Fixed_Exchange.vy",
+   "vulnerable": false,
+   "static_s": 0.3515,
+   "d_hits": 0,
+   "g_hits": 0,
+   "d_seconds_mean": 64.947,
+   "g_seconds_mean": 80.447
+  },
+  {
+   "file": "unchecked/Fixed_TokenVault.sol",
+   "vulnerable": false,
+   "static_s": 0.3268,
+   "d_hits": 0,
+   "g_hits": 0,
+   "d_seconds_mean": 73.697,
+   "g_seconds_mean": 78.261
+  },
+  {
+   "file": "unchecked/Vuln_Exchange.vy",
+   "vulnerable": true,
+   "static_s": 0.3036,
+   "d_hits": 5,
+   "g_hits": 5,
+   "d_seconds_mean": 0.726,
+   "g_seconds_mean": 0.32
+  },
+  {
+   "file": "unchecked/Vuln_TokenVault.sol",
+   "vulnerable": true,
+   "static_s": 0.2377,
+   "d_hits": 5,
+   "g_hits": 5,
+   "d_seconds_mean": 2.503,
+   "g_seconds_mean": 0.238
+  }
+ ]
+}

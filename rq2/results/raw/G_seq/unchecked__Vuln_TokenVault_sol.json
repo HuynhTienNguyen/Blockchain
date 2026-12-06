@@ -1,0 +1,192 @@
+{
+ "file": "unchecked/Vuln_TokenVault.sol",
+ "vulnerable": true,
+ "mode": "G_seq",
+ "static_s": 0.2377,
+ "runs": [
+  {
+   "file": "unchecked/Vuln_TokenVault.sol",
+   "seed": 0,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1+O2",
+   "profit_usd": 10.0,
+   "victim_loss_usd": 10000.0,
+   "sequences": 5,
+   "txs": 10,
+   "seconds": 0.161,
+   "corpus": 2,
+   "coverage": 6,
+   "o1_time_hits": 0,
+   "trace": [
+    "sybil: target.deposit(10e18)",
+    "sybil: target.withdraw(<số lượng vừa dùng>)"
+   ],
+   "functions": [
+    "deposit",
+    "withdraw"
+   ],
+   "o1_time_example": [],
+   "mode": "G_seq",
+   "static_seconds": 0.2354,
+   "cov_curve": [
+    [
+     1,
+     4
+    ]
+   ]
+  },
+  {
+   "file": "unchecked/Vuln_TokenVault.sol",
+   "seed": 1,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1+O2",
+   "profit_usd": 10000.0,
+   "victim_loss_usd": 10000.0,
+   "sequences": 4,
+   "txs": 8,
+   "seconds": 0.154,
+   "corpus": 2,
+   "coverage": 8,
+   "o1_time_hits": 0,
+   "trace": [
+    "sybil: target.deposit(view:70a08231(victim))",
+    "sybil: target.withdraw(<số lượng vừa dùng>)"
+   ],
+   "functions": [
+    "deposit",
+    "withdraw"
+   ],
+   "o1_time_example": [],
+   "mode": "G_seq",
+   "static_seconds": 0.2354,
+   "cov_curve": [
+    [
+     1,
+     4
+    ]
+   ]
+  },
+  {
+   "file": "unchecked/Vuln_TokenVault.sol",
+   "seed": 2,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1+O2",
+   "profit_usd": 10000.0,
+   "victim_loss_usd": 10000.0,
+   "sequences": 30,
+   "txs": 101,
+   "seconds": 0.935,
+   "corpus": 14,
+   "coverage": 32,
+   "o1_time_hits": 0,
+   "trace": [
+    "sybil: target.deposit(view:70a08231(victim))",
+    "sybil: target.withdraw(view:70a08231(victim))"
+   ],
+   "functions": [
+    "deposit",
+    "withdraw"
+   ],
+   "o1_time_example": [],
+   "mode": "G_seq",
+   "static_seconds": 0.2354,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     26
+    ],
+    [
+     25,
+     32
+    ]
+   ]
+  },
+  {
+   "file": "unchecked/Vuln_TokenVault.sol",
+   "seed": 3,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1+O2",
+   "profit_usd": 18.446744073709553,
+   "victim_loss_usd": 10000.0,
+   "sequences": 6,
+   "txs": 12,
+   "seconds": 0.186,
+   "corpus": 4,
+   "coverage": 10,
+   "o1_time_hits": 0,
+   "trace": [
+    "sybil: target.deposit(18446744073709551617)",
+    "sybil: target.withdraw(view:70a08231(self))"
+   ],
+   "functions": [
+    "deposit",
+    "withdraw"
+   ],
+   "o1_time_example": [],
+   "mode": "G_seq",
+   "static_seconds": 0.2354,
+   "cov_curve": [
+    [
+     1,
+     4
+    ]
+   ]
+  },
+  {
+   "file": "unchecked/Vuln_TokenVault.sol",
+   "seed": 4,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1+O2",
+   "profit_usd": 3e-18,
+   "victim_loss_usd": 10000.0,
+   "sequences": 115,
+   "txs": 331,
+   "seconds": 2.807,
+   "corpus": 28,
+   "coverage": 45,
+   "o1_time_hits": 0,
+   "trace": [
+    "sybil: target.deposit(18446744073709551616)",
+    "sybil: target.withdraw(3)"
+   ],
+   "functions": [
+    "deposit",
+    "withdraw"
+   ],
+   "o1_time_example": [],
+   "mode": "G_seq",
+   "static_seconds": 0.2354,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     18
+    ],
+    [
+     25,
+     29
+    ],
+    [
+     50,
+     36
+    ],
+    [
+     100,
+     45
+    ]
+   ]
+  }
+ ]
+}

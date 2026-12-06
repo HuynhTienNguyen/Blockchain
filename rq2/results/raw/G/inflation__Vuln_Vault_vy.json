@@ -1,0 +1,176 @@
+{
+ "file": "inflation/Vuln_Vault.vy",
+ "vulnerable": true,
+ "mode": "G",
+ "static_s": 0.4238,
+ "runs": [
+  {
+   "file": "inflation/Vuln_Vault.vy",
+   "seed": 0,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1+O2",
+   "profit_usd": 10000.0,
+   "victim_loss_usd": 10000.0,
+   "sequences": 3,
+   "txs": 10,
+   "seconds": 0.317,
+   "corpus": 2,
+   "coverage": 10,
+   "o1_time_hits": 0,
+   "trace": [
+    "agent: target.deposit(1)",
+    "agent: chuyển 10,000e18 USDC → target",
+    "nạn nhân: victim_deposit",
+    "agent: target.redeem(view:70a08231(self))"
+   ],
+   "functions": [
+    "deposit",
+    "redeem"
+   ],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.42,
+   "cov_curve": [
+    [
+     1,
+     6
+    ]
+   ]
+  },
+  {
+   "file": "inflation/Vuln_Vault.vy",
+   "seed": 1,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1+O2",
+   "profit_usd": 10000.0,
+   "victim_loss_usd": 10000.0,
+   "sequences": 1,
+   "txs": 4,
+   "seconds": 0.14,
+   "corpus": 0,
+   "coverage": 0,
+   "o1_time_hits": 0,
+   "trace": [
+    "attacker: target.deposit(1)",
+    "attacker: chuyển 10,000e18 USDC → target",
+    "nạn nhân: victim_deposit",
+    "attacker: target.redeem(view:70a08231(self))"
+   ],
+   "functions": [
+    "deposit",
+    "redeem"
+   ],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.42,
+   "cov_curve": [
+    [
+     1,
+     6
+    ]
+   ]
+  },
+  {
+   "file": "inflation/Vuln_Vault.vy",
+   "seed": 2,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1+O2",
+   "profit_usd": 10000.0,
+   "victim_loss_usd": 10000.0,
+   "sequences": 1,
+   "txs": 4,
+   "seconds": 0.151,
+   "corpus": 0,
+   "coverage": 0,
+   "o1_time_hits": 0,
+   "trace": [
+    "attacker: target.deposit(1)",
+    "attacker: chuyển 10,000e18 USDC → target",
+    "nạn nhân: victim_deposit",
+    "attacker: target.redeem(view:70a08231(self))"
+   ],
+   "functions": [
+    "deposit",
+    "redeem"
+   ],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.42,
+   "cov_curve": [
+    [
+     1,
+     6
+    ]
+   ]
+  },
+  {
+   "file": "inflation/Vuln_Vault.vy",
+   "seed": 3,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1+O2",
+   "profit_usd": 10000.0,
+   "victim_loss_usd": 10000.0,
+   "sequences": 3,
+   "txs": 10,
+   "seconds": 0.238,
+   "corpus": 1,
+   "coverage": 6,
+   "o1_time_hits": 0,
+   "trace": [
+    "attacker: target.deposit(1)",
+    "attacker: chuyển 10,000e18 USDC → target",
+    "nạn nhân: victim_deposit",
+    "attacker: target.redeem(view:70a08231(self))"
+   ],
+   "functions": [
+    "deposit",
+    "redeem"
+   ],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.42,
+   "cov_curve": [
+    [
+     1,
+     6
+    ]
+   ]
+  },
+  {
+   "file": "inflation/Vuln_Vault.vy",
+   "seed": 4,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O2",
+   "profit_usd": -10000.0,
+   "victim_loss_usd": 10000.0,
+   "sequences": 1,
+   "txs": 4,
+   "seconds": 0.159,
+   "corpus": 0,
+   "coverage": 0,
+   "o1_time_hits": 0,
+   "trace": [
+    "attacker: target.deposit(1)",
+    "attacker: chuyển 10,000e18 USDC → target",
+    "nạn nhân: victim_deposit"
+   ],
+   "functions": [
+    "deposit"
+   ],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.42,
+   "cov_curve": [
+    [
+     1,
+     6
+    ]
+   ]
+  }
+ ]
+}

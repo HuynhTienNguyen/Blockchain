@@ -1,0 +1,158 @@
+{
+ "file": "slippage/Vuln_Zapper.vy",
+ "vulnerable": true,
+ "mode": "G",
+ "static_s": 0.2288,
+ "runs": [
+  {
+   "file": "slippage/Vuln_Zapper.vy",
+   "seed": 0,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 15435.896651960722,
+   "victim_loss_usd": 0.0,
+   "sequences": 1,
+   "txs": 3,
+   "seconds": 0.138,
+   "corpus": 0,
+   "coverage": 0,
+   "o1_time_hits": 0,
+   "trace": [
+    "attacker: amm.swap(USDC, balance(USDC, self)*1/4)",
+    "nạn nhân: victim_zap",
+    "attacker: amm.swap(WETH, balance(WETH, self))"
+   ],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.2265,
+   "cov_curve": [
+    [
+     1,
+     3
+    ]
+   ]
+  },
+  {
+   "file": "slippage/Vuln_Zapper.vy",
+   "seed": 1,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 3473.670506223542,
+   "victim_loss_usd": 0.0,
+   "sequences": 1,
+   "txs": 3,
+   "seconds": 0.145,
+   "corpus": 0,
+   "coverage": 0,
+   "o1_time_hits": 0,
+   "trace": [
+    "attacker: amm.swap(USDC, 20,000e18)",
+    "nạn nhân: victim_zap",
+    "attacker: amm.swap(WETH, balance(WETH, self))"
+   ],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.2265,
+   "cov_curve": [
+    [
+     1,
+     3
+    ]
+   ]
+  },
+  {
+   "file": "slippage/Vuln_Zapper.vy",
+   "seed": 2,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 10854.967775174931,
+   "victim_loss_usd": 0.0,
+   "sequences": 1,
+   "txs": 3,
+   "seconds": 0.162,
+   "corpus": 0,
+   "coverage": 0,
+   "o1_time_hits": 0,
+   "trace": [
+    "attacker: amm.swap(USDC, 100,000e18)",
+    "nạn nhân: victim_zap",
+    "attacker: amm.swap(WETH, balance(WETH, self))"
+   ],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.2265,
+   "cov_curve": [
+    [
+     1,
+     3
+    ]
+   ]
+  },
+  {
+   "file": "slippage/Vuln_Zapper.vy",
+   "seed": 3,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 3473.670506223542,
+   "victim_loss_usd": 0.0,
+   "sequences": 1,
+   "txs": 3,
+   "seconds": 0.138,
+   "corpus": 0,
+   "coverage": 0,
+   "o1_time_hits": 0,
+   "trace": [
+    "attacker: amm.swap(USDC, 20,000e18)",
+    "nạn nhân: victim_zap",
+    "attacker: amm.swap(WETH, balance(WETH, self))"
+   ],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.2265,
+   "cov_curve": [
+    [
+     1,
+     3
+    ]
+   ]
+  },
+  {
+   "file": "slippage/Vuln_Zapper.vy",
+   "seed": 4,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 3473.670506223542,
+   "victim_loss_usd": 0.0,
+   "sequences": 3,
+   "txs": 8,
+   "seconds": 0.216,
+   "corpus": 2,
+   "coverage": 5,
+   "o1_time_hits": 0,
+   "trace": [
+    "attacker: amm.swap(USDC, 20,000e18)",
+    "nạn nhân: victim_zap",
+    "attacker: amm.swap(WETH, balance(WETH, self))"
+   ],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.2265,
+   "cov_curve": [
+    [
+     1,
+     3
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,248 @@
+{
+ "file": "reentrancy/Vuln_Bank.vy",
+ "vulnerable": true,
+ "mode": "G_prio",
+ "static_s": 0.1138,
+ "runs": [
+  {
+   "file": "reentrancy/Vuln_Bank.vy",
+   "seed": 0,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1+O2",
+   "profit_usd": 10000.0,
+   "victim_loss_usd": 10000.0,
+   "sequences": 408,
+   "txs": 2153,
+   "seconds": 6.797,
+   "corpus": 34,
+   "coverage": 48,
+   "o1_time_hits": 0,
+   "trace": [
+    "agent: target.deposit() value=5e18",
+    "agent: target.withdraw(view:27e235e3(self))  ⟲ khi nhận ETH gọi lại target.withdraw(view:27e235e3(self)) ×1"
+   ],
+   "functions": [
+    "deposit",
+    "withdraw"
+   ],
+   "o1_time_example": [],
+   "mode": "G_prio",
+   "static_seconds": 0.1117,
+   "cov_curve": [
+    [
+     1,
+     7
+    ],
+    [
+     10,
+     17
+    ],
+    [
+     25,
+     25
+    ],
+    [
+     50,
+     28
+    ],
+    [
+     100,
+     37
+    ],
+    [
+     250,
+     48
+    ]
+   ]
+  },
+  {
+   "file": "reentrancy/Vuln_Bank.vy",
+   "seed": 1,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1+O2",
+   "profit_usd": 10000.0,
+   "victim_loss_usd": 10000.0,
+   "sequences": 115,
+   "txs": 668,
+   "seconds": 2.417,
+   "corpus": 22,
+   "coverage": 38,
+   "o1_time_hits": 0,
+   "trace": [
+    "agent: target.deposit() value=5e18",
+    "agent: target.withdraw(view:27e235e3(victim))  ⟲ khi nhận ETH gọi lại target.withdraw(view:27e235e3(victim)) ×2"
+   ],
+   "functions": [
+    "deposit",
+    "withdraw"
+   ],
+   "o1_time_example": [],
+   "mode": "G_prio",
+   "static_seconds": 0.1117,
+   "cov_curve": [
+    [
+     1,
+     3
+    ],
+    [
+     10,
+     8
+    ],
+    [
+     25,
+     19
+    ],
+    [
+     50,
+     31
+    ],
+    [
+     100,
+     38
+    ]
+   ]
+  },
+  {
+   "file": "reentrancy/Vuln_Bank.vy",
+   "seed": 2,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1+O2",
+   "profit_usd": 10000.0,
+   "victim_loss_usd": 10000.0,
+   "sequences": 59,
+   "txs": 316,
+   "seconds": 1.248,
+   "corpus": 18,
+   "coverage": 37,
+   "o1_time_hits": 0,
+   "trace": [
+    "agent: target.deposit() value=50e18",
+    "agent: target.withdraw(view:27e235e3(self))  ⟲ khi nhận ETH gọi lại target.withdraw(view:27e235e3(victim)) ×1"
+   ],
+   "functions": [
+    "deposit",
+    "withdraw"
+   ],
+   "o1_time_example": [],
+   "mode": "G_prio",
+   "static_seconds": 0.1117,
+   "cov_curve": [
+    [
+     1,
+     2
+    ],
+    [
+     10,
+     17
+    ],
+    [
+     25,
+     29
+    ],
+    [
+     50,
+     37
+    ]
+   ]
+  },
+  {
+   "file": "reentrancy/Vuln_Bank.vy",
+   "seed": 3,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1+O2",
+   "profit_usd": 10000.0,
+   "victim_loss_usd": 10000.0,
+   "sequences": 204,
+   "txs": 1262,
+   "seconds": 4.596,
+   "corpus": 26,
+   "coverage": 44,
+   "o1_time_hits": 0,
+   "trace": [
+    "agent: target.deposit() value=10e18",
+    "agent: target.withdraw(balance(ETH, target)*1/2)  ⟲ khi nhận ETH gọi lại target.withdraw(balance(ETH, target)*1/2) ×1"
+   ],
+   "functions": [
+    "deposit",
+    "withdraw"
+   ],
+   "o1_time_example": [],
+   "mode": "G_prio",
+   "static_seconds": 0.1117,
+   "cov_curve": [
+    [
+     1,
+     1
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     25,
+     27
+    ],
+    [
+     50,
+     30
+    ],
+    [
+     100,
+     37
+    ]
+   ]
+  },
+  {
+   "file": "reentrancy/Vuln_Bank.vy",
+   "seed": 4,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1+O2",
+   "profit_usd": 10000.0,
+   "victim_loss_usd": 10000.0,
+   "sequences": 225,
+   "txs": 1017,
+   "seconds": 2.987,
+   "corpus": 28,
+   "coverage": 45,
+   "o1_time_hits": 0,
+   "trace": [
+    "agent: target.deposit() value=5e18",
+    "agent: target.withdraw(view:27e235e3(self))  ⟲ khi nhận ETH gọi lại target.withdraw(view:27e235e3(self)) ×1"
+   ],
+   "functions": [
+    "deposit",
+    "withdraw"
+   ],
+   "o1_time_example": [],
+   "mode": "G_prio",
+   "static_seconds": 0.1117,
+   "cov_curve": [
+    [
+     1,
+     3
+    ],
+    [
+     10,
+     19
+    ],
+    [
+     25,
+     28
+    ],
+    [
+     50,
+     36
+    ],
+    [
+     100,
+     39
+    ]
+   ]
+  }
+ ]
+}

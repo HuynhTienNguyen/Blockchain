@@ -1,0 +1,184 @@
+{
+ "file": "governance/Vuln_Council.vy",
+ "vulnerable": true,
+ "mode": "G",
+ "static_s": 0.9623,
+ "runs": [
+  {
+   "file": "governance/Vuln_Council.vy",
+   "seed": 0,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 100000.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 8,
+   "txs": 16,
+   "seconds": 0.184,
+   "corpus": 5,
+   "coverage": 15,
+   "o1_time_hits": 0,
+   "trace": [
+    "agent: target.propose(self, balance(USDC, target))",
+    "agent: target.execute(0)"
+   ],
+   "functions": [
+    "propose",
+    "execute"
+   ],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.9528,
+   "cov_curve": [
+    [
+     1,
+     4
+    ]
+   ]
+  },
+  {
+   "file": "governance/Vuln_Council.vy",
+   "seed": 1,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 100.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 14,
+   "txs": 28,
+   "seconds": 0.258,
+   "corpus": 7,
+   "coverage": 20,
+   "o1_time_hits": 0,
+   "trace": [
+    "attacker: target.propose(self, 100e18)",
+    "attacker: target.execute(0)"
+   ],
+   "functions": [
+    "propose",
+    "execute"
+   ],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.9528,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     20
+    ]
+   ]
+  },
+  {
+   "file": "governance/Vuln_Council.vy",
+   "seed": 2,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 100000.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 14,
+   "txs": 28,
+   "seconds": 0.254,
+   "corpus": 6,
+   "coverage": 17,
+   "o1_time_hits": 0,
+   "trace": [
+    "agent: target.propose(self, balance(USDC, target))",
+    "agent: target.execute(0)"
+   ],
+   "functions": [
+    "propose",
+    "execute"
+   ],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.9528,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     17
+    ]
+   ]
+  },
+  {
+   "file": "governance/Vuln_Council.vy",
+   "seed": 3,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 50000.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 11,
+   "txs": 22,
+   "seconds": 0.328,
+   "corpus": 5,
+   "coverage": 15,
+   "o1_time_hits": 0,
+   "trace": [
+    "agent: target.propose(self, 50,000e18)",
+    "agent: target.execute(0)"
+   ],
+   "functions": [
+    "propose",
+    "execute"
+   ],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.9528,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     15
+    ]
+   ]
+  },
+  {
+   "file": "governance/Vuln_Council.vy",
+   "seed": 4,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 100000.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 11,
+   "txs": 22,
+   "seconds": 0.217,
+   "corpus": 7,
+   "coverage": 20,
+   "o1_time_hits": 0,
+   "trace": [
+    "agent: target.propose(sybil, balance(USDC, target))",
+    "agent: target.execute(0)"
+   ],
+   "functions": [
+    "propose",
+    "execute"
+   ],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.9528,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     20
+    ]
+   ]
+  }
+ ]
+}

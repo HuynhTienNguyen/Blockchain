@@ -1,0 +1,3 @@
+# Thư viện bổ sung riêng cho module thực thi / đối chiếu RPC của Khôi (không sửa requirements.txt chung)
+web3
+pyyaml
