@@ -520,6 +520,8 @@ def fuzz_with_guide(
             rep.profit_usd = final.profit / E18
             rep.victim_loss_usd = final.victim_loss / E18
             rep.trace = final.trace
+            from core.dynamic.action_codec import encode_actions
+            rep.actions = encode_actions(seq, world)
             rep.functions = _target_functions(seq, str(world.target.address))
             if (it + 1) in COV_CHECKPOINTS or not rep.cov_curve:
                 rep.cov_curve.append([it + 1, len(seen | r.cov)])

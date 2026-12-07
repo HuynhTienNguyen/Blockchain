@@ -562,6 +562,7 @@ class DynamicReport:
     trace: list[str] = field(default_factory=list)
     functions: list[str] = field(default_factory=list)   # hàm của contract đích xuất hiện trong chuỗi khai thác
     o1_time_example: list[str] = field(default_factory=list)
+    actions: list[dict] = field(default_factory=list)  # portable minimized action sequence
 
     def save(self, path):
         Path(path).parent.mkdir(parents=True, exist_ok=True)
@@ -632,6 +633,8 @@ def fuzz(world: World, seed: int = 0, budget: int = 2000, file: str = "") -> Dyn
             rep.profit_usd = final.profit / E18
             rep.victim_loss_usd = final.victim_loss / E18
             rep.trace = final.trace
+            from core.dynamic.action_codec import encode_actions
+            rep.actions = encode_actions(seq, world)
             rep.functions = _target_functions(seq, str(world.target.address))
             break
         new = r.cov - seen
