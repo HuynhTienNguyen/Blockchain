@@ -1,0 +1,26 @@
+{
+ "file": "unchecked/Vuln_TokenVault.sol",
+ "seed": 3,
+ "budget": 3000,
+ "config": "G-E",
+ "found": true,
+ "oracle": "O1+O2",
+ "profit_usd": 2e-18,
+ "victim_loss_usd": 10000.0,
+ "sequences": 296,
+ "txs": 1214,
+ "seconds": 2.837,
+ "corpus": 34,
+ "coverage": 52,
+ "o1_time_hits": 0,
+ "trace": [
+  "agent: chuyển view:70a08231(victim) USDC → sybil",
+  "agent: target.deposit(100,000e18)",
+  "agent: target.withdraw(2)"
+ ],
+ "functions": [
+  "deposit",
+  "withdraw"
+ ],
+ "o1_time_example": []
+}

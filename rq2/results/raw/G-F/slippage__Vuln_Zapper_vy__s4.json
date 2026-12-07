@@ -1,0 +1,19 @@
+{
+ "file": "slippage/Vuln_Zapper.vy",
+ "seed": 4,
+ "budget": 3000,
+ "config": "G-F",
+ "found": false,
+ "oracle": "",
+ "profit_usd": 0.0,
+ "victim_loss_usd": 0.0,
+ "sequences": 3000,
+ "txs": 10757,
+ "seconds": 34.295,
+ "corpus": 38,
+ "coverage": 49,
+ "o1_time_hits": 0,
+ "trace": [],
+ "functions": [],
+ "o1_time_example": []
+}

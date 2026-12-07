@@ -1,0 +1,19 @@
+{
+ "file": "inflation/Vuln_Vault.vy",
+ "seed": 4,
+ "budget": 3000,
+ "config": "G-F",
+ "found": false,
+ "oracle": "",
+ "profit_usd": 0.0,
+ "victim_loss_usd": 0.0,
+ "sequences": 3000,
+ "txs": 11526,
+ "seconds": 25.369,
+ "corpus": 55,
+ "coverage": 74,
+ "o1_time_hits": 0,
+ "trace": [],
+ "functions": [],
+ "o1_time_example": []
+}

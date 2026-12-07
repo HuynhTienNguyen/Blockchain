@@ -1,0 +1,26 @@
+{
+ "file": "rounding/Vuln_RoundingVault.vy",
+ "seed": 4,
+ "budget": 3000,
+ "config": "G-F",
+ "found": true,
+ "oracle": "O1",
+ "profit_usd": 2e-18,
+ "victim_loss_usd": 2e-18,
+ "sequences": 97,
+ "txs": 293,
+ "seconds": 0.818,
+ "corpus": 27,
+ "coverage": 46,
+ "o1_time_hits": 2,
+ "trace": [
+  "agent: target.withdraw(2)  ⟲ khi nhận ETH gọi lại target.withdraw(<số lượng vừa dùng>) ×5"
+ ],
+ "functions": [
+  "withdraw"
+ ],
+ "o1_time_example": [
+  "sybil: target.withdraw(2)",
+  "tua thời gian 3600 giây"
+ ]
+}

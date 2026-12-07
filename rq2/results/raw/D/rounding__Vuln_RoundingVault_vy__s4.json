@@ -1,0 +1,26 @@
+{
+ "file": "rounding/Vuln_RoundingVault.vy",
+ "seed": 4,
+ "budget": 3000,
+ "config": "D",
+ "found": true,
+ "oracle": "O1",
+ "profit_usd": 1e-18,
+ "victim_loss_usd": 1e-18,
+ "sequences": 86,
+ "txs": 383,
+ "seconds": 0.974,
+ "corpus": 29,
+ "coverage": 55,
+ "o1_time_hits": 1,
+ "trace": [
+  "sybil: target.withdraw(1)"
+ ],
+ "functions": [
+  "withdraw"
+ ],
+ "o1_time_example": [
+  "attacker: target.withdraw(2)",
+  "tua thời gian 3600 giây"
+ ]
+}

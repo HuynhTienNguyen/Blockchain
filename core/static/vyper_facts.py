@@ -297,7 +297,7 @@ class _Walker:
             bits = _int_bits(args[1])
             if bits is not None and bits < 256:
                 self.ff.arithmetic.append(Arithmetic(op="downcast", rounds_up=False, line=line,
-                                                     assigned_to=assigned, narrowing=True))
+                                                     assigned_to=assigned, narrowing=True, bits=bits))
         elif fname in UNSAFE:
             self.ff.arithmetic.append(Arithmetic(op=UNSAFE[fname], rounds_up=False, line=line, assigned_to=assigned))
         elif _is(func, "Attribute") and _is(func["value"], "Name") and func["value"]["id"] == "self" \
@@ -314,6 +314,34 @@ class _Walker:
             self._expr(a, o, line, assigned)
 
 
+_FOLD = {"Pow": pow, "Mult": lambda a, b: a * b, "Add": lambda a, b: a + b, "Sub": lambda a, b: a - b,
+         "FloorDiv": lambda a, b: a // b if b else None}
+
+
+def _const_value(n, consts: dict[str, int]) -> int | None:
+    """Giá trị của biểu thức hằng đơn giản (literal, hằng module, phép + - * // ** giữa chúng)."""
+    if _is(n, "Int"):
+        return n["value"]
+    if _is(n, "Name") and n["id"] in consts:
+        return consts[n["id"]]
+    if _is(n, "BinOp") and n["op"]["ast_type"] in _FOLD:
+        a, b = _const_value(n["left"], consts), _const_value(n["right"], consts)
+        if a is not None and b is not None and not (n["op"]["ast_type"] == "Pow" and b > 256):
+            return _FOLD[n["op"]["ast_type"]](a, b)
+    return None
+
+
+def _constants_in(nodes, consts: dict[str, int]) -> list[int]:
+    out = []
+    for root in nodes:
+        for x in _walk(root):
+            if _is(x, "Int", "Name", "BinOp"):
+                v = _const_value(x, consts)
+                if v is not None and v >= 0:
+                    out.append(v)
+    return sorted(set(out))
+
+
 def extract(art: Artifact) -> ContractFacts:
     module = art.ast["ast"]
     body = module["body"]
@@ -325,5 +353,14 @@ def extract(art: Artifact) -> ContractFacts:
     walker = _Walker(set(state_vars), {k: v for k, v in fns.items()
                                        if "internal" in {expr_str(d) for d in v.get("decorator_list", [])}})
     functions = [walker.run(f) for f in fns.values()]
+    consts: dict[str, int] = {}
+    for n in body:
+        if _is(n, "VariableDecl") and n.get("is_constant"):
+            v = _const_value(n.get("value"), consts)
+            if v is not None:
+                consts[n["target"]["id"]] = v
+    for ff in functions:
+        nodes = [fns[ff.name]] + [fns[c] for c in ff.internal_calls if c in fns]
+        ff.constants = _constants_in(nodes, consts)
     return ContractFacts(name=art.name, lang="vyper", path=str(art.path), state_vars=state_vars,
                          functions=functions, compiler=f"vyper-{art.compiler_version}")

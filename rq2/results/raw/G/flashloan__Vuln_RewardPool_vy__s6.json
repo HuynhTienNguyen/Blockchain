@@ -1,0 +1,28 @@
+{
+ "file": "flashloan/Vuln_RewardPool.vy",
+ "seed": 6,
+ "budget": 3000,
+ "config": "G",
+ "found": true,
+ "oracle": "O1",
+ "profit_usd": 99.00990099009901,
+ "victim_loss_usd": -9900.990099009901,
+ "sequences": 1832,
+ "txs": 9473,
+ "seconds": 25.072,
+ "corpus": 277,
+ "coverage": 348,
+ "o1_time_hits": 0,
+ "trace": [
+  "agent: target.deposit(balance(ETH, self))",
+  "agent: target.claim()  ⟲ khi nhận ETH gọi lại target.fundRewards(view:26476204(self)) ×2",
+  "agent: target.withdraw(view:26476204(self))"
+ ],
+ "functions": [
+  "deposit",
+  "claim",
+  "fundRewards",
+  "withdraw"
+ ],
+ "o1_time_example": []
+}

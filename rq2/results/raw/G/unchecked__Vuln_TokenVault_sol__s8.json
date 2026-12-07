@@ -1,0 +1,25 @@
+{
+ "file": "unchecked/Vuln_TokenVault.sol",
+ "seed": 8,
+ "budget": 3000,
+ "config": "G",
+ "found": true,
+ "oracle": "O1+O2",
+ "profit_usd": 10000.0,
+ "victim_loss_usd": 10000.0,
+ "sequences": 75,
+ "txs": 213,
+ "seconds": 0.678,
+ "corpus": 18,
+ "coverage": 33,
+ "o1_time_hits": 0,
+ "trace": [
+  "agent: target.deposit(MAX)",
+  "agent: target.withdraw(10,000e18)"
+ ],
+ "functions": [
+  "deposit",
+  "withdraw"
+ ],
+ "o1_time_example": []
+}

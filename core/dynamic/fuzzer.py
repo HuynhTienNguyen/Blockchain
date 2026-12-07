@@ -316,6 +316,79 @@ class Generator:
         return seq
 
 
+class GuidedGenerator(Generator):
+    """Generator được GuidePlan định hướng. Chỉ khác Generator ở các điểm có cơ chế bật; phần còn lại kế thừa."""
+
+    def __init__(self, world: World, rng: random.Random, guide):
+        super().__init__(world, rng)
+        self.guide = guide
+        self.fn_weight = ([guide.fn_weights.get(f.name, 1.0) for f in self.fns]
+                          if "F" in guide.mechanisms and guide.fn_weights else None)
+        self.guided_vals = [("c", v) for v in guide.values] if "V" in guide.mechanisms else []
+        self.by_name: dict[str, Fn] = {}
+        for f in self.fns:                                   # ưu tiên hàm của contract đích
+            if f.to == "target" or f.name not in self.by_name:
+                self.by_name[f.name] = f
+
+    # V: trộn thêm hằng số / biên ép kiểu lấy từ tĩnh
+    def uint_spec(self, in_flash=False):
+        if self.guided_vals and self.rng.random() < 0.4:
+            return self.rng.choice(self.guided_vals)
+        return super().uint_spec(in_flash)
+
+    # F: chọn hàm theo trọng số thay vì đều
+    def call_spec(self, in_flash=False):
+        fn = self.rng.choices(self.fns, self.fn_weight)[0] if self.fn_weight else self.rng.choice(self.fns)
+        return {"fn": fn, "args": [self.arg_spec(t, in_flash) for t in fn.inputs], "value": self.eth_spec(fn)}
+
+    # Q: một phần số chuỗi đi theo mẫu "dựng trạng thái rồi tới hàm mục tiêu"
+    def sequence(self):
+        if "Q" in self.guide.mechanisms and self.guide.targets and self.rng.random() < 0.6:
+            seq = self._template_sequence()
+            if seq:
+                return seq
+        return super().sequence()
+
+    def _chain_to(self, target: str) -> list[str]:
+        chain = [target]
+        for _ in range(2):
+            preds = [a for a, b in self.guide.rw_edges if b == chain[0] and a not in chain]
+            if not preds or self.rng.random() < 0.4:
+                break
+            chain.insert(0, self.rng.choice(preds))
+        return chain
+
+    def _env_action(self, kind: str):
+        w, rng = self.w, self.rng
+        if kind == "swap" and w.amm is not None:
+            return {"k": "swap", "by": "attacker", "token": rng.choice(["WETH", "USDC"]), "amount": self.uint_spec()}
+        if kind == "flash" and w.lender is not None:
+            return {"k": "flash", "amount": self.uint_spec(),
+                    "queue": [self.action(in_flash=True) for _ in range(rng.randint(1, 2))]}
+        if kind == "time":
+            return {"k": "time", "seconds": rng.choice(TIME_STEPS)}
+        if kind == "transfer" and w.tokens:
+            return {"k": "transfer", "by": "attacker", "token": rng.choice(list(w.tokens)),
+                    "to": "target", "amount": self.uint_spec()}
+        return None
+
+    def _call_action(self, fn: Fn, caller_hint=None):
+        caller = caller_hint if caller_hint and self.rng.random() < 0.7 else self.rng.choice(CALLERS)
+        return {"k": "call", "by": caller, "fn": fn,
+                "args": [self.arg_spec(t) for t in fn.inputs], "value": self.eth_spec(fn)}
+
+    def _template_sequence(self):
+        seq = [a for a in (self._env_action(k) for k in self.guide.env_actions) if a]
+        caller = None
+        for name in self._chain_to(self.rng.choice(self.guide.targets)):
+            fn = self.by_name.get(name)
+            if fn:
+                a = self._call_action(fn, caller)
+                caller = a["by"]
+                seq.append(a)
+        return seq[:MAX_LEN]
+
+
 # ------------------------------------------------------------------ thực thi
 @dataclass
 class RunResult:
@@ -549,6 +622,7 @@ class DynamicReport:
     file: str
     seed: int
     budget: int
+    config: str = ""                    # tên cấu hình: "D" (ngẫu nhiên) hoặc "G", "G-F", ... (có định hướng)
     found: bool = False
     oracle: str = ""                    # "O1" | "O2" | "O1+O2"
     profit_usd: float = 0.0
@@ -603,19 +677,29 @@ def minimize(ex: Executor, seq, check) -> list:
     return seq
 
 
-def fuzz(world: World, seed: int = 0, budget: int = 2000, file: str = "") -> DynamicReport:
+def fuzz(world: World, seed: int = 0, budget: int = 2000, file: str = "",
+         guide=None, config: str = "") -> DynamicReport:
     rng = random.Random(seed)
-    gen = Generator(world, rng)
+    guided = guide is not None and not guide.empty
+    gen = GuidedGenerator(world, rng, guide) if guided else Generator(world, rng)
     ex = Executor(world, gen.ctx)
-    rep = DynamicReport(file=file or world.target_path, seed=seed, budget=budget)
+    rep = DynamicReport(file=file or world.target_path, seed=seed, budget=budget,
+                        config=config or ("G" if guided else "D"))
     if not gen.fns:
         return rep
+    target_addr = str(world.target.address)
+    energy_e = guided and "E" in guide.mechanisms          # E: ưu tiên năng lượng cho seed chạm hàm mục tiêu
     corpus: list[list] = []
+    weights: list[float] = []
     seen: set = set()
     best_profit = best_loss = None
     t0 = time.perf_counter()
     for it in range(budget):
-        seq = gen.mutate(rng.choice(corpus), corpus) if corpus and rng.random() < 0.7 else gen.sequence()
+        if corpus and rng.random() < 0.7:
+            base = rng.choices(corpus, weights)[0] if energy_e else rng.choice(corpus)
+            seq = gen.mutate(base, corpus)
+        else:
+            seq = gen.sequence()
         r = ex.run(seq)
         rep.sequences, rep.txs = it + 1, rep.txs + r.txs
         if r.o1_time:
@@ -640,10 +724,17 @@ def fuzz(world: World, seed: int = 0, budget: int = 2000, file: str = "") -> Dyn
             seen |= r.cov
             best_profit = r.profit if best_profit is None else max(best_profit, r.profit)
             best_loss = r.victim_loss if best_loss is None else max(best_loss, r.victim_loss)
+            wt = 1.0
+            if energy_e:
+                hits = len(set(_target_functions(seq, target_addr)) & set(guide.targets))
+                wt = 1.0 + 2.0 * hits
             if len(corpus) < CORPUS_MAX:
                 corpus.append(seq)
+                weights.append(wt)
             else:
-                corpus[rng.randrange(CORPUS_MAX)] = seq
+                j = rng.randrange(CORPUS_MAX)
+                corpus[j] = seq
+                weights[j] = wt
     rep.seconds = round(time.perf_counter() - t0, 3)
     rep.corpus, rep.coverage = len(corpus), len(seen)
     return rep

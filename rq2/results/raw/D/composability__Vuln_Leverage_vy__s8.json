@@ -1,0 +1,24 @@
+{
+ "file": "composability/Vuln_Leverage.vy",
+ "seed": 8,
+ "budget": 3000,
+ "config": "D",
+ "found": true,
+ "oracle": "O1",
+ "profit_usd": 99.91,
+ "victim_loss_usd": 0.0,
+ "sequences": 14,
+ "txs": 38,
+ "seconds": 0.162,
+ "corpus": 6,
+ "coverage": 12,
+ "o1_time_hits": 0,
+ "trace": [
+  "agent vay chớp nhoáng balance(ETH, self): [agent: target.run(<số tiền vay>, attacker, <số lượng vừa dùng>); agent: target.onFlashLoan(agent, 2, balance(ETH, self), abi_encode(sybil, balance(ETH, self))); agent: target.run(<số tiền vay>, agent, balance(ETH, self))]"
+ ],
+ "functions": [
+  "run",
+  "onFlashLoan"
+ ],
+ "o1_time_example": []
+}

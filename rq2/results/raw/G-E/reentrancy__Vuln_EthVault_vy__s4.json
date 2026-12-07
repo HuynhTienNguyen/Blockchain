@@ -1,0 +1,27 @@
+{
+ "file": "reentrancy/Vuln_EthVault.vy",
+ "seed": 4,
+ "budget": 3000,
+ "config": "G-E",
+ "found": true,
+ "oracle": "O1",
+ "profit_usd": 5.0,
+ "victim_loss_usd": 0.0,
+ "sequences": 880,
+ "txs": 3173,
+ "seconds": 6.508,
+ "corpus": 103,
+ "coverage": 149,
+ "o1_time_hits": 0,
+ "trace": [
+  "agent: target.deposit() value=1e18",
+  "agent: target.deposit() value=5e18",
+  "agent: target.withdraw(view:70a08231(victim))",
+  "agent: target.withdraw(view:70a08231(self))  ⟲ khi nhận ETH gọi lại VaultLender.borrow(<số lượng vừa dùng>) ×2"
+ ],
+ "functions": [
+  "deposit",
+  "withdraw"
+ ],
+ "o1_time_example": []
+}

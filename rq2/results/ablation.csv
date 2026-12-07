@@ -1,0 +1,5 @@
+removed,config,bugs_G,bugs_without,delta_bugs,median_seq_G,median_seq_without
+F,G-F,10,11,-1,15,23
+Q,G-Q,10,10,0,15,16
+V,G-V,10,10,0,15,35
+E,G-E,10,12,-2,15,52

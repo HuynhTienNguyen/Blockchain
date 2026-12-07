@@ -1,0 +1,19 @@
+{
+ "file": "state/Fixed_Escrow.sol",
+ "seed": 5,
+ "budget": 3000,
+ "config": "G",
+ "found": false,
+ "oracle": "",
+ "profit_usd": 0.0,
+ "victim_loss_usd": 0.0,
+ "sequences": 3000,
+ "txs": 13482,
+ "seconds": 23.439,
+ "corpus": 79,
+ "coverage": 110,
+ "o1_time_hits": 0,
+ "trace": [],
+ "functions": [],
+ "o1_time_example": []
+}

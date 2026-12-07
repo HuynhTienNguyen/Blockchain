@@ -51,6 +51,7 @@ class Arithmetic:
     line: int
     assigned_to: str = ""       # local / biến trạng thái nhận kết quả của câu lệnh chứa phép toán
     narrowing: bool = False     # ép kiểu xuống số nguyên hẹp hơn 256 bit (op = "downcast")
+    bits: int = 0               # số bit của kiểu đích khi narrowing (ví dụ 64 cho uint64)
 
 
 @dataclass
@@ -70,6 +71,7 @@ class FunctionFacts:
     nonreentrant: bool = False                              # Vyper @nonreentrant / Solidity modifier nonReentrant
     internal_calls: list[str] = field(default_factory=list) # hàm internal đã được trải phẳng vào hàm này
     local_copies: dict[str, str] = field(default_factory=dict)  # local chỉ là bản sao của một tên khác: {x: _amount}
+    constants: list[int] = field(default_factory=list)      # hằng số nguyên xuất hiện trong thân hàm (kể cả hằng module được dùng)
     line_start: int = 0
     line_end: int = 0
 

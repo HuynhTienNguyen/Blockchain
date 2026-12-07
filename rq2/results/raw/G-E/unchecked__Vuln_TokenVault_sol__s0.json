@@ -1,0 +1,26 @@
+{
+ "file": "unchecked/Vuln_TokenVault.sol",
+ "seed": 0,
+ "budget": 3000,
+ "config": "G-E",
+ "found": true,
+ "oracle": "O1+O2",
+ "profit_usd": 2e-18,
+ "victim_loss_usd": 10000.0,
+ "sequences": 525,
+ "txs": 1602,
+ "seconds": 3.977,
+ "corpus": 38,
+ "coverage": 56,
+ "o1_time_hits": 0,
+ "trace": [
+  "sybil: target.deposit(1)",
+  "sybil: target.deposit(1)",
+  "sybil: target.withdraw(2)"
+ ],
+ "functions": [
+  "deposit",
+  "withdraw"
+ ],
+ "o1_time_example": []
+}

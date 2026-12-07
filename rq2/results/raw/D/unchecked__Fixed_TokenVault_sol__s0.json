@@ -1,0 +1,19 @@
+{
+ "file": "unchecked/Fixed_TokenVault.sol",
+ "seed": 0,
+ "budget": 3000,
+ "config": "D",
+ "found": false,
+ "oracle": "",
+ "profit_usd": 0.0,
+ "victim_loss_usd": 0.0,
+ "sequences": 3000,
+ "txs": 13656,
+ "seconds": 31.117,
+ "corpus": 44,
+ "coverage": 72,
+ "o1_time_hits": 0,
+ "trace": [],
+ "functions": [],
+ "o1_time_example": []
+}

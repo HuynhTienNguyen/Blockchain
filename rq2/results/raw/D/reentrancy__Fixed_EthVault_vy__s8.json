@@ -1,0 +1,19 @@
+{
+ "file": "reentrancy/Fixed_EthVault.vy",
+ "seed": 8,
+ "budget": 3000,
+ "config": "D",
+ "found": false,
+ "oracle": "",
+ "profit_usd": 0.0,
+ "victim_loss_usd": 0.0,
+ "sequences": 3000,
+ "txs": 14129,
+ "seconds": 23.067,
+ "corpus": 144,
+ "coverage": 205,
+ "o1_time_hits": 0,
+ "trace": [],
+ "functions": [],
+ "o1_time_example": []
+}

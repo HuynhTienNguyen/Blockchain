@@ -338,7 +338,7 @@ class _Walker:
             bits = _int_bits(expr_str(n["expression"]))
             if bits is not None and bits < 256:
                 self.ff.arithmetic.append(Arithmetic(op="downcast", rounds_up=False, line=line,
-                                                     assigned_to=assigned, narrowing=True))
+                                                     assigned_to=assigned, narrowing=True, bits=bits))
         elif kind:
             member = callee["memberName"]
             opts = n["expression"] if _is(n["expression"], "FunctionCallOptions") else None
@@ -400,6 +400,29 @@ class _Walker:
         return "", [expr_str(a) for a in args]
 
 
+def _int_const(n) -> int | None:
+    """solc ghi giá trị của biểu thức hằng trong kiểu: "int_const 604800" (bỏ qua số quá dài bị rút gọn)."""
+    t = _type(n)
+    if t.startswith("int_const "):
+        try:
+            return int(t.split(" ", 1)[1])
+        except ValueError:
+            return None
+    return None
+
+
+def _constants_in(nodes, const_decl: dict) -> list[int]:
+    out = []
+    for root in nodes:
+        for x in _walk(root):
+            v = _int_const(x)
+            if v is None and _is(x, "Identifier") and x.get("referencedDeclaration") in const_decl:
+                v = _int_const(const_decl[x["referencedDeclaration"]] or {})
+            if v is not None and v >= 0:
+                out.append(v)
+    return sorted(set(out))
+
+
 def extract(art: Artifact) -> ContractFacts:
     contract = next(n for n in art.ast["nodes"] if _is(n, "ContractDefinition") and n["name"] == art.name)
     state: dict[int, str] = {}
@@ -413,7 +436,12 @@ def extract(art: Artifact) -> ContractFacts:
             structs.append(n["name"])
     major, minor = (int(x) for x in art.compiler_version.split(".")[:2])
     walker = _Walker(contract, state, (major, minor) < (0, 8), Path(art.path).read_bytes())
-    functions = [walker.run(f) for f in contract["nodes"]
-                 if _is(f, "FunctionDefinition") and f.get("implemented", True)]
+    fn_nodes = [f for f in contract["nodes"] if _is(f, "FunctionDefinition") and f.get("implemented", True)]
+    functions = [walker.run(f) for f in fn_nodes]
+    const_decl = {n["id"]: n.get("value") for n in contract["nodes"]
+                  if _is(n, "VariableDeclaration") and n.get("mutability") == "constant"}
+    by_name = {f["name"] or f["kind"]: f for f in fn_nodes}
+    for ff, node in zip(functions, fn_nodes):
+        ff.constants = _constants_in([node] + [by_name[c] for c in ff.internal_calls if c in by_name], const_decl)
     return ContractFacts(name=art.name, lang="solidity", path=str(art.path), state_vars=state_vars,
                          functions=functions, compiler=art.compiler_version, struct_with_mapping=structs)

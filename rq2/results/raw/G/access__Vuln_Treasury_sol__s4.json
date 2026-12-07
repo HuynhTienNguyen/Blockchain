@@ -1,0 +1,25 @@
+{
+ "file": "access/Vuln_Treasury.sol",
+ "seed": 4,
+ "budget": 3000,
+ "config": "G",
+ "found": true,
+ "oracle": "O1+O2",
+ "profit_usd": 100000.0,
+ "victim_loss_usd": 100000.0,
+ "sequences": 3,
+ "txs": 5,
+ "seconds": 0.029,
+ "corpus": 2,
+ "coverage": 4,
+ "o1_time_hits": 0,
+ "trace": [
+  "attacker: target.setOwner(agent)",
+  "agent: target.withdrawAll(attacker)"
+ ],
+ "functions": [
+  "setOwner",
+  "withdrawAll"
+ ],
+ "o1_time_example": []
+}

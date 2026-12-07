@@ -1,0 +1,23 @@
+{
+ "file": "access/Vuln_Treasury.vy",
+ "seed": 3,
+ "budget": 3000,
+ "config": "D",
+ "found": true,
+ "oracle": "O2",
+ "profit_usd": 0.0,
+ "victim_loss_usd": 100000.0,
+ "sequences": 1,
+ "txs": 4,
+ "seconds": 0.015,
+ "corpus": 0,
+ "coverage": 0,
+ "o1_time_hits": 0,
+ "trace": [
+  "agent: target.setOwner(zero)  ⟲ khi nhận ETH gọi lại target.setOwner(zero) ×2"
+ ],
+ "functions": [
+  "setOwner"
+ ],
+ "o1_time_example": []
+}

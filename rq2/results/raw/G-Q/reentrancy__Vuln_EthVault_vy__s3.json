@@ -1,0 +1,19 @@
+{
+ "file": "reentrancy/Vuln_EthVault.vy",
+ "seed": 3,
+ "budget": 3000,
+ "config": "G-Q",
+ "found": false,
+ "oracle": "",
+ "profit_usd": 0.0,
+ "victim_loss_usd": 0.0,
+ "sequences": 3000,
+ "txs": 15262,
+ "seconds": 23.616,
+ "corpus": 140,
+ "coverage": 198,
+ "o1_time_hits": 0,
+ "trace": [],
+ "functions": [],
+ "o1_time_example": []
+}

@@ -1,0 +1,25 @@
+{
+ "file": "reentrancy/Vuln_Bank.vy",
+ "seed": 0,
+ "budget": 3000,
+ "config": "D",
+ "found": true,
+ "oracle": "O1+O2",
+ "profit_usd": 2e-13,
+ "victim_loss_usd": 10000.0,
+ "sequences": 1258,
+ "txs": 6291,
+ "seconds": 5.555,
+ "corpus": 41,
+ "coverage": 62,
+ "o1_time_hits": 0,
+ "trace": [
+  "agent: target.deposit() value=5e18  ⟲ khi nhận ETH gọi lại target.deposit() ×2",
+  "agent: target.withdraw(100)  ⟲ khi nhận ETH gọi lại target.withdraw(view:27e235e3(self)) ×5"
+ ],
+ "functions": [
+  "deposit",
+  "withdraw"
+ ],
+ "o1_time_example": []
+}

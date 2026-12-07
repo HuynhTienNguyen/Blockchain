@@ -1,0 +1,19 @@
+{
+ "file": "inflation/Fixed_Vault.vy",
+ "seed": 6,
+ "budget": 3000,
+ "config": "G",
+ "found": false,
+ "oracle": "",
+ "profit_usd": 0.0,
+ "victim_loss_usd": 0.0,
+ "sequences": 3000,
+ "txs": 9875,
+ "seconds": 21.386,
+ "corpus": 51,
+ "coverage": 67,
+ "o1_time_hits": 0,
+ "trace": [],
+ "functions": [],
+ "o1_time_example": []
+}

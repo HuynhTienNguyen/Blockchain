@@ -1,0 +1,27 @@
+{
+ "file": "slippage/Vuln_Zapper.vy",
+ "seed": 2,
+ "budget": 3000,
+ "config": "D",
+ "found": true,
+ "oracle": "O1",
+ "profit_usd": 865.1482752358899,
+ "victim_loss_usd": 0.0,
+ "sequences": 2863,
+ "txs": 11072,
+ "seconds": 37.625,
+ "corpus": 38,
+ "coverage": 49,
+ "o1_time_hits": 0,
+ "trace": [
+  "agent: target.zap(balance(USDC, self), balance(USDC, target))  ⟲ khi nhận ETH gọi lại target.zap(balance(WETH, target), 1e18) ×3",
+  "nạn nhân: victim_zap",
+  "agent: chuyển 18446744073709551616 WETH → sybil",
+  "attacker: target.zap(10,000e18, 3)",
+  "agent: amm.swap(WETH, balance(WETH, self))"
+ ],
+ "functions": [
+  "zap"
+ ],
+ "o1_time_example": []
+}

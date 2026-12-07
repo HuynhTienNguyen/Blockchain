@@ -1,0 +1,23 @@
+{
+ "file": "slippage/Fixed_Zapper.vy",
+ "seed": 7,
+ "budget": 3000,
+ "config": "G",
+ "found": true,
+ "oracle": "O1",
+ "profit_usd": 200.78361435286624,
+ "victim_loss_usd": 0.0,
+ "sequences": 752,
+ "txs": 2990,
+ "seconds": 8.632,
+ "corpus": 32,
+ "coverage": 45,
+ "o1_time_hits": 0,
+ "trace": [
+  "attacker: amm.swap(USDC, balance(ETH, self))",
+  "nạn nhân: victim_zap",
+  "attacker: amm.swap(WETH, balance(WETH, self))"
+ ],
+ "functions": [],
+ "o1_time_example": []
+}

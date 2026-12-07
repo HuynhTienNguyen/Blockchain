@@ -1,0 +1,19 @@
+{
+ "file": "composability/Fixed_FeeVault.vy",
+ "seed": 6,
+ "budget": 3000,
+ "config": "D",
+ "found": false,
+ "oracle": "",
+ "profit_usd": 0.0,
+ "victim_loss_usd": 0.0,
+ "sequences": 3000,
+ "txs": 17240,
+ "seconds": 32.746,
+ "corpus": 46,
+ "coverage": 72,
+ "o1_time_hits": 0,
+ "trace": [],
+ "functions": [],
+ "o1_time_example": []
+}

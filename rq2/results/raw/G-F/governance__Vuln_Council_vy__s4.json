@@ -1,0 +1,25 @@
+{
+ "file": "governance/Vuln_Council.vy",
+ "seed": 4,
+ "budget": 3000,
+ "config": "G-F",
+ "found": true,
+ "oracle": "O1",
+ "profit_usd": 2e-18,
+ "victim_loss_usd": 0.0,
+ "sequences": 131,
+ "txs": 605,
+ "seconds": 0.994,
+ "corpus": 28,
+ "coverage": 54,
+ "o1_time_hits": 0,
+ "trace": [
+  "agent: target.propose(attacker, view:42cde4e8())  ⟲ khi nhận ETH gọi lại target.propose(attacker, view:42cde4e8()) ×5",
+  "agent: target.execute(balance(ETH, target))  ⟲ khi nhận ETH gọi lại target.propose(self, 5) ×3"
+ ],
+ "functions": [
+  "propose",
+  "execute"
+ ],
+ "o1_time_example": []
+}

@@ -1,0 +1,52 @@
+{
+ "dataset_version": "1d836989070a",
+ "split": "dev",
+ "budget_sequences": 3000,
+ "configs": [
+  "D",
+  "G",
+  "G-F",
+  "G-Q",
+  "G-V",
+  "G-E"
+ ],
+ "seeds_main": 10,
+ "workers": 2,
+ "only": "",
+ "wall_seconds": 8835.7,
+ "started": "2026-12-07 05:25:23",
+ "counts": {
+  "D": {
+   "reuse": 200,
+   "miss": 141,
+   "found": 59
+  },
+  "G": {
+   "miss": 288,
+   "found": 112
+  },
+  "G-F": {
+   "found": 54,
+   "miss": 46
+  },
+  "G-Q": {
+   "found": 52,
+   "miss": 48
+  },
+  "G-V": {
+   "found": 52,
+   "miss": 48
+  },
+  "G-E": {
+   "found": 57,
+   "miss": 43
+  }
+ },
+ "versions": {
+  "python": "3.12.14",
+  "vyper": "0.4.3",
+  "titanoboa": "0.2.8",
+  "py-solc-x": "2.1.0",
+  "eth-abi": "6.0.0"
+ }
+}

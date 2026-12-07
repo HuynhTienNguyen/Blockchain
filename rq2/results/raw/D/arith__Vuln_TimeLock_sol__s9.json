@@ -1,0 +1,19 @@
+{
+ "file": "arith/Vuln_TimeLock.sol",
+ "seed": 9,
+ "budget": 3000,
+ "config": "D",
+ "found": false,
+ "oracle": "",
+ "profit_usd": 0.0,
+ "victim_loss_usd": 0.0,
+ "sequences": 3000,
+ "txs": 13098,
+ "seconds": 9.545,
+ "corpus": 42,
+ "coverage": 65,
+ "o1_time_hits": 0,
+ "trace": [],
+ "functions": [],
+ "o1_time_example": []
+}

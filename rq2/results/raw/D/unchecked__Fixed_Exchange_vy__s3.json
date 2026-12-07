@@ -1,0 +1,19 @@
+{
+ "file": "unchecked/Fixed_Exchange.vy",
+ "seed": 3,
+ "budget": 3000,
+ "config": "D",
+ "found": false,
+ "oracle": "",
+ "profit_usd": 0.0,
+ "victim_loss_usd": 0.0,
+ "sequences": 3000,
+ "txs": 11896,
+ "seconds": 23.552,
+ "corpus": 43,
+ "coverage": 58,
+ "o1_time_hits": 0,
+ "trace": [],
+ "functions": [],
+ "o1_time_example": []
+}

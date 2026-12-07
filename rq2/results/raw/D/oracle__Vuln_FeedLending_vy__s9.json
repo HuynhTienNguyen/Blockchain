@@ -1,0 +1,24 @@
+{
+ "file": "oracle/Vuln_FeedLending.vy",
+ "seed": 9,
+ "budget": 3000,
+ "config": "D",
+ "found": false,
+ "oracle": "",
+ "profit_usd": 0.0,
+ "victim_loss_usd": 0.0,
+ "sequences": 3000,
+ "txs": 13282,
+ "seconds": 27.948,
+ "corpus": 84,
+ "coverage": 134,
+ "o1_time_hits": 5,
+ "trace": [],
+ "functions": [],
+ "o1_time_example": [
+  "oracle ngừng cập nhật, 1 ngày sau giá WETH giảm 50%",
+  "tua thời gian 86400 giây",
+  "agent: target.depositCollateral(balance(WETH, self))",
+  "agent: target.borrow(view:97a9d457(self))"
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "file": "unchecked/Vuln_TokenVault.sol",
+ "seed": 0,
+ "budget": 3000,
+ "config": "G-Q",
+ "found": true,
+ "oracle": "O1+O2",
+ "profit_usd": 1e-16,
+ "victim_loss_usd": 10000.0,
+ "sequences": 26,
+ "txs": 101,
+ "seconds": 0.269,
+ "corpus": 10,
+ "coverage": 24,
+ "o1_time_hits": 0,
+ "trace": [
+  "agent: target.deposit(57896044618658097711785492504343953926634992332820282019728792003956564819967)  ⟲ khi nhận ETH gọi lại target.deposit(57896044618658097711785492504343953926634992332820282019728792003956564819967) ×3",
+  "agent: target.withdraw(100)  ⟲ khi nhận ETH gọi lại target.deposit(view:70a08231(victim)*1/2) ×2"
+ ],
+ "functions": [
+  "deposit",
+  "withdraw"
+ ],
+ "o1_time_example": []
+}

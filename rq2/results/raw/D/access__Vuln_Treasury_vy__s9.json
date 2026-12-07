@@ -1,0 +1,23 @@
+{
+ "file": "access/Vuln_Treasury.vy",
+ "seed": 9,
+ "budget": 3000,
+ "config": "D",
+ "found": true,
+ "oracle": "O2",
+ "profit_usd": 0.0,
+ "victim_loss_usd": 100000.0,
+ "sequences": 4,
+ "txs": 14,
+ "seconds": 0.05,
+ "corpus": 3,
+ "coverage": 9,
+ "o1_time_hits": 0,
+ "trace": [
+  "sybil: target.setOwner(sybil)"
+ ],
+ "functions": [
+  "setOwner"
+ ],
+ "o1_time_example": []
+}

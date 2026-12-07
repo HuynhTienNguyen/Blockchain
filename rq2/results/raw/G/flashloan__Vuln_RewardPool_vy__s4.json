@@ -1,0 +1,27 @@
+{
+ "file": "flashloan/Vuln_RewardPool.vy",
+ "seed": 4,
+ "budget": 3000,
+ "config": "G",
+ "found": true,
+ "oracle": "O1",
+ "profit_usd": 5000.0,
+ "victim_loss_usd": -5000.0,
+ "sequences": 693,
+ "txs": 3400,
+ "seconds": 10.251,
+ "corpus": 157,
+ "coverage": 227,
+ "o1_time_hits": 0,
+ "trace": [
+  "attacker: target.deposit(view:93ad7440())",
+  "attacker: target.claim()",
+  "attacker: target.withdraw(10,000e18)"
+ ],
+ "functions": [
+  "deposit",
+  "claim",
+  "withdraw"
+ ],
+ "o1_time_example": []
+}

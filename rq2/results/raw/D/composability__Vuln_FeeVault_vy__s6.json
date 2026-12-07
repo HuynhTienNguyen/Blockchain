@@ -1,0 +1,23 @@
+{
+ "file": "composability/Vuln_FeeVault.vy",
+ "seed": 6,
+ "budget": 3000,
+ "config": "D",
+ "found": true,
+ "oracle": "O2",
+ "profit_usd": 0.0,
+ "victim_loss_usd": 10000.0,
+ "sequences": 1,
+ "txs": 10,
+ "seconds": 0.068,
+ "corpus": 0,
+ "coverage": 0,
+ "o1_time_hits": 0,
+ "trace": [
+  "agent: target.withdraw(balance(FEE, self))  ⟲ khi nhận ETH gọi lại target.withdraw(balance(FEE, self)) ×3"
+ ],
+ "functions": [
+  "withdraw"
+ ],
+ "o1_time_example": []
+}

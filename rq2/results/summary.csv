@@ -1,0 +1,7 @@
+config,bugs_detected,of_vuln,vuln_find_rate,fp_fixed,median_seq_to_find,mean_seconds
+D,12,20,0.57,1,66,13.77
+G,10,20,0.525,1,15,13.79
+G-F,11,20,0.54,,23,13.44
+G-Q,10,20,0.52,,16,13.96
+G-V,10,20,0.52,,35,13.54
+G-E,12,20,0.57,,52,13.1

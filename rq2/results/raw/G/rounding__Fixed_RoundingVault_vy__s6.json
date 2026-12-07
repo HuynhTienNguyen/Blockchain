@@ -1,0 +1,19 @@
+{
+ "file": "rounding/Fixed_RoundingVault.vy",
+ "seed": 6,
+ "budget": 3000,
+ "config": "G",
+ "found": false,
+ "oracle": "",
+ "profit_usd": 0.0,
+ "victim_loss_usd": 0.0,
+ "sequences": 3000,
+ "txs": 12687,
+ "seconds": 24.676,
+ "corpus": 60,
+ "coverage": 83,
+ "o1_time_hits": 0,
+ "trace": [],
+ "functions": [],
+ "o1_time_example": []
+}

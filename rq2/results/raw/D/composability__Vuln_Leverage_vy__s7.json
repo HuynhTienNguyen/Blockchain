@@ -1,0 +1,23 @@
+{
+ "file": "composability/Vuln_Leverage.vy",
+ "seed": 7,
+ "budget": 3000,
+ "config": "D",
+ "found": true,
+ "oracle": "O1",
+ "profit_usd": 100.0,
+ "victim_loss_usd": 0.0,
+ "sequences": 7,
+ "txs": 35,
+ "seconds": 0.108,
+ "corpus": 5,
+ "coverage": 21,
+ "o1_time_hits": 0,
+ "trace": [
+  "sybil: target.onFlashLoan(lender, balance(ETH, self), 10e18, abi_encode(sybil, 100e18))"
+ ],
+ "functions": [
+  "onFlashLoan"
+ ],
+ "o1_time_example": []
+}

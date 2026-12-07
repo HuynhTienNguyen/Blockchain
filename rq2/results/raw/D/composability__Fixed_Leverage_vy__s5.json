@@ -1,0 +1,19 @@
+{
+ "file": "composability/Fixed_Leverage.vy",
+ "seed": 5,
+ "budget": 3000,
+ "config": "D",
+ "found": false,
+ "oracle": "",
+ "profit_usd": 0.0,
+ "victim_loss_usd": 0.0,
+ "sequences": 3000,
+ "txs": 13775,
+ "seconds": 33.921,
+ "corpus": 151,
+ "coverage": 177,
+ "o1_time_hits": 0,
+ "trace": [],
+ "functions": [],
+ "o1_time_example": []
+}

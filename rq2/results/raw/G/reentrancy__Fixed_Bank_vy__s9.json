@@ -1,0 +1,19 @@
+{
+ "file": "reentrancy/Fixed_Bank.vy",
+ "seed": 9,
+ "budget": 3000,
+ "config": "G",
+ "found": false,
+ "oracle": "",
+ "profit_usd": 0.0,
+ "victim_loss_usd": 0.0,
+ "sequences": 3000,
+ "txs": 14338,
+ "seconds": 12.078,
+ "corpus": 42,
+ "coverage": 62,
+ "o1_time_hits": 0,
+ "trace": [],
+ "functions": [],
+ "o1_time_example": []
+}

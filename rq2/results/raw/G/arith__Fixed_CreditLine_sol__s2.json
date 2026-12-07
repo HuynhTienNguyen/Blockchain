@@ -1,0 +1,19 @@
+{
+ "file": "arith/Fixed_CreditLine.sol",
+ "seed": 2,
+ "budget": 3000,
+ "config": "G",
+ "found": false,
+ "oracle": "",
+ "profit_usd": 0.0,
+ "victim_loss_usd": 0.0,
+ "sequences": 3000,
+ "txs": 13178,
+ "seconds": 26.633,
+ "corpus": 136,
+ "coverage": 191,
+ "o1_time_hits": 0,
+ "trace": [],
+ "functions": [],
+ "o1_time_example": []
+}

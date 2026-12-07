@@ -1,0 +1,23 @@
+{
+ "file": "unchecked/Vuln_Exchange.vy",
+ "seed": 0,
+ "budget": 3000,
+ "config": "G-E",
+ "found": true,
+ "oracle": "O1",
+ "profit_usd": 6.4e-14,
+ "victim_loss_usd": 0.0,
+ "sequences": 4,
+ "txs": 11,
+ "seconds": 0.029,
+ "corpus": 2,
+ "coverage": 7,
+ "o1_time_hits": 0,
+ "trace": [
+  "sybil: target.buy(32)"
+ ],
+ "functions": [
+  "buy"
+ ],
+ "o1_time_example": []
+}

@@ -1,0 +1,19 @@
+{
+ "file": "governance/Vuln_Governor.vy",
+ "seed": 0,
+ "budget": 3000,
+ "config": "G-E",
+ "found": false,
+ "oracle": "",
+ "profit_usd": 0.0,
+ "victim_loss_usd": 0.0,
+ "sequences": 3000,
+ "txs": 13824,
+ "seconds": 26.248,
+ "corpus": 109,
+ "coverage": 150,
+ "o1_time_hits": 0,
+ "trace": [],
+ "functions": [],
+ "o1_time_example": []
+}

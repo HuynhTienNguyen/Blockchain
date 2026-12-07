@@ -1,0 +1,19 @@
+{
+ "file": "arith/Vuln_CreditLine.sol",
+ "seed": 3,
+ "budget": 3000,
+ "config": "G",
+ "found": false,
+ "oracle": "",
+ "profit_usd": 0.0,
+ "victim_loss_usd": 0.0,
+ "sequences": 3000,
+ "txs": 13543,
+ "seconds": 28.484,
+ "corpus": 150,
+ "coverage": 198,
+ "o1_time_hits": 0,
+ "trace": [],
+ "functions": [],
+ "o1_time_example": []
+}

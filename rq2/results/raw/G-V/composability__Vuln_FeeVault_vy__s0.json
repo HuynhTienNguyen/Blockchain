@@ -1,0 +1,21 @@
+{
+ "file": "composability/Vuln_FeeVault.vy",
+ "seed": 0,
+ "budget": 3000,
+ "config": "G-V",
+ "found": true,
+ "oracle": "O2",
+ "profit_usd": 0.0,
+ "victim_loss_usd": 10000.0,
+ "sequences": 1,
+ "txs": 3,
+ "seconds": 0.027,
+ "corpus": 0,
+ "coverage": 0,
+ "o1_time_hits": 0,
+ "trace": [
+  "tua thời gian 12 giây"
+ ],
+ "functions": [],
+ "o1_time_example": []
+}

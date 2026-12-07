@@ -1,0 +1,19 @@
+{
+ "file": "state/Fixed_SelfTransferBank.sol",
+ "seed": 0,
+ "budget": 3000,
+ "config": "D",
+ "found": false,
+ "oracle": "",
+ "profit_usd": 0.0,
+ "victim_loss_usd": 0.0,
+ "sequences": 3000,
+ "txs": 14538,
+ "seconds": 30.845,
+ "corpus": 81,
+ "coverage": 124,
+ "o1_time_hits": 0,
+ "trace": [],
+ "functions": [],
+ "o1_time_example": []
+}

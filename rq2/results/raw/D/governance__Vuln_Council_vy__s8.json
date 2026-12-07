@@ -1,0 +1,25 @@
+{
+ "file": "governance/Vuln_Council.vy",
+ "seed": 8,
+ "budget": 3000,
+ "config": "D",
+ "found": true,
+ "oracle": "O1",
+ "profit_usd": 100000.0,
+ "victim_loss_usd": 0.0,
+ "sequences": 273,
+ "txs": 1227,
+ "seconds": 1.934,
+ "corpus": 38,
+ "coverage": 65,
+ "o1_time_hits": 0,
+ "trace": [
+  "agent: target.propose(attacker, 100,000e18)",
+  "agent: target.execute(0)"
+ ],
+ "functions": [
+  "propose",
+  "execute"
+ ],
+ "o1_time_example": []
+}

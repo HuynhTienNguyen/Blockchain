@@ -1,0 +1,19 @@
+{
+ "file": "state/Vuln_SelfTransferBank.sol",
+ "seed": 8,
+ "budget": 3000,
+ "config": "D",
+ "found": false,
+ "oracle": "",
+ "profit_usd": 0.0,
+ "victim_loss_usd": 0.0,
+ "sequences": 3000,
+ "txs": 15878,
+ "seconds": 30.35,
+ "corpus": 79,
+ "coverage": 122,
+ "o1_time_hits": 0,
+ "trace": [],
+ "functions": [],
+ "o1_time_example": []
+}

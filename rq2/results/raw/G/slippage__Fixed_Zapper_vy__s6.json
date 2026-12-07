@@ -1,0 +1,19 @@
+{
+ "file": "slippage/Fixed_Zapper.vy",
+ "seed": 6,
+ "budget": 3000,
+ "config": "G",
+ "found": false,
+ "oracle": "",
+ "profit_usd": 0.0,
+ "victim_loss_usd": 0.0,
+ "sequences": 3000,
+ "txs": 11287,
+ "seconds": 35.251,
+ "corpus": 38,
+ "coverage": 49,
+ "o1_time_hits": 0,
+ "trace": [],
+ "functions": [],
+ "o1_time_example": []
+}

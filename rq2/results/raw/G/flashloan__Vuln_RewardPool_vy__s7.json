@@ -1,0 +1,23 @@
+{
+ "file": "flashloan/Vuln_RewardPool.vy",
+ "seed": 7,
+ "budget": 3000,
+ "config": "G",
+ "found": false,
+ "oracle": "",
+ "profit_usd": 0.0,
+ "victim_loss_usd": 0.0,
+ "sequences": 3000,
+ "txs": 15223,
+ "seconds": 44.786,
+ "corpus": 300,
+ "coverage": 425,
+ "o1_time_hits": 2,
+ "trace": [],
+ "functions": [],
+ "o1_time_example": [
+  "tua thời gian 12 giây",
+  "agent vay chớp nhoáng view:817b1cd2(): [agent: target.deposit(100e18); agent: target.fundRewards(<số lượng vừa dùng>); agent: target.claim()]",
+  "agent: target.withdraw(18446744073709551617)"
+ ]
+}

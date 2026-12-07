@@ -1,0 +1,19 @@
+{
+ "file": "oracle/Vuln_SpotLending.vy",
+ "seed": 2,
+ "budget": 3000,
+ "config": "G",
+ "found": false,
+ "oracle": "",
+ "profit_usd": 0.0,
+ "victim_loss_usd": 0.0,
+ "sequences": 3000,
+ "txs": 13996,
+ "seconds": 29.858,
+ "corpus": 103,
+ "coverage": 138,
+ "o1_time_hits": 0,
+ "trace": [],
+ "functions": [],
+ "o1_time_example": []
+}

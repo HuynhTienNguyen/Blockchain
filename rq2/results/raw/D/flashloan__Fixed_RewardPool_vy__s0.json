@@ -1,0 +1,23 @@
+{
+ "file": "flashloan/Fixed_RewardPool.vy",
+ "seed": 0,
+ "budget": 3000,
+ "config": "D",
+ "found": false,
+ "oracle": "",
+ "profit_usd": 0.0,
+ "victim_loss_usd": 0.0,
+ "sequences": 3000,
+ "txs": 16681,
+ "seconds": 48.388,
+ "corpus": 300,
+ "coverage": 427,
+ "o1_time_hits": 2,
+ "trace": [],
+ "functions": [],
+ "o1_time_example": [
+  "agent: target.deposit(18446744073709551617)  ⟲ khi nhận ETH gọi lại target.deposit(balance(USDC, self)) ×2",
+  "tua thời gian 691200 giây",
+  "agent vay chớp nhoáng <số lượng vừa dùng>: [agent: lender.flashLoan(self, balance(ETH, target), abi_encode(agent, 18446744073709551617)); agent: target.claim(); agent: target.withdraw(<số tiền vay>)]"
+ ]
+}

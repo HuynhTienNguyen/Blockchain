@@ -1,0 +1,19 @@
+{
+ "file": "flashloan/Fixed_RewardPool.vy",
+ "seed": 6,
+ "budget": 3000,
+ "config": "G",
+ "found": false,
+ "oracle": "",
+ "profit_usd": 0.0,
+ "victim_loss_usd": 0.0,
+ "sequences": 3000,
+ "txs": 14139,
+ "seconds": 40.049,
+ "corpus": 300,
+ "coverage": 380,
+ "o1_time_hits": 0,
+ "trace": [],
+ "functions": [],
+ "o1_time_example": []
+}

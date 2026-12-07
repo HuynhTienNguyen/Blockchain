@@ -1,0 +1,24 @@
+{
+ "file": "access/Vuln_Treasury.vy",
+ "seed": 6,
+ "budget": 3000,
+ "config": "D",
+ "found": true,
+ "oracle": "O2",
+ "profit_usd": 0.0,
+ "victim_loss_usd": 100000.0,
+ "sequences": 1,
+ "txs": 6,
+ "seconds": 0.058,
+ "corpus": 0,
+ "coverage": 0,
+ "o1_time_hits": 0,
+ "trace": [
+  "agent: target.setOwner(sybil)  ⟲ khi nhận ETH gọi lại target.withdrawAll(sybil) ×5"
+ ],
+ "functions": [
+  "setOwner",
+  "withdrawAll"
+ ],
+ "o1_time_example": []
+}

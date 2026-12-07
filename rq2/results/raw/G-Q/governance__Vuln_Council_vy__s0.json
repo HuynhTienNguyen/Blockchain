@@ -1,0 +1,31 @@
+{
+ "file": "governance/Vuln_Council.vy",
+ "seed": 0,
+ "budget": 3000,
+ "config": "G-Q",
+ "found": true,
+ "oracle": "O1",
+ "profit_usd": 1.728e-13,
+ "victim_loss_usd": 0.0,
+ "sequences": 53,
+ "txs": 256,
+ "seconds": 0.449,
+ "corpus": 22,
+ "coverage": 45,
+ "o1_time_hits": 1,
+ "trace": [
+  "attacker: chuyển balance(USDC, self) USDC → sybil",
+  "agent: target.propose(sybil, 172800)  ⟲ khi nhận ETH gọi lại target.propose(sybil, 172800) ×3",
+  "attacker: target.execute(balance(USDC, self)*1/2)"
+ ],
+ "functions": [
+  "propose",
+  "execute"
+ ],
+ "o1_time_example": [
+  "tua thời gian 259201 giây",
+  "sybil: target.propose(deployer, 172800)",
+  "agent: target.propose(sybil, 172800)  ⟲ khi nhận ETH gọi lại target.propose(sybil, 172800) ×3",
+  "attacker: target.execute(1)"
+ ]
+}

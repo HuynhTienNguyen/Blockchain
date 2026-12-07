@@ -1,0 +1,26 @@
+{
+ "file": "slippage/Vuln_Zapper.vy",
+ "seed": 4,
+ "budget": 3000,
+ "config": "G-E",
+ "found": true,
+ "oracle": "O1",
+ "profit_usd": 4.1208e-14,
+ "victim_loss_usd": 0.0,
+ "sequences": 2951,
+ "txs": 11024,
+ "seconds": 34.076,
+ "corpus": 43,
+ "coverage": 49,
+ "o1_time_hits": 65,
+ "trace": [
+  "nạn nhân: victim_zap",
+  "agent: amm.swap(WETH, 100)"
+ ],
+ "functions": [],
+ "o1_time_example": [
+  "nạn nhân: victim_zap",
+  "agent: amm.swap(WETH, 100)",
+  "tua thời gian 3600 giây"
+ ]
+}

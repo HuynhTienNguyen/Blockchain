@@ -1,0 +1,25 @@
+{
+ "file": "governance/Vuln_Council.vy",
+ "seed": 6,
+ "budget": 3000,
+ "config": "D",
+ "found": true,
+ "oracle": "O1",
+ "profit_usd": 1e-18,
+ "victim_loss_usd": 0.0,
+ "sequences": 109,
+ "txs": 469,
+ "seconds": 0.675,
+ "corpus": 29,
+ "coverage": 54,
+ "o1_time_hits": 0,
+ "trace": [
+  "agent: target.propose(sybil, 1)",
+  "sybil: target.execute(<số lượng vừa dùng>)"
+ ],
+ "functions": [
+  "propose",
+  "execute"
+ ],
+ "o1_time_example": []
+}

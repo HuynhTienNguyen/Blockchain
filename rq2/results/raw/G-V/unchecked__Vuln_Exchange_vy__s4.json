@@ -1,0 +1,23 @@
+{
+ "file": "unchecked/Vuln_Exchange.vy",
+ "seed": 4,
+ "budget": 3000,
+ "config": "G-V",
+ "found": true,
+ "oracle": "O1",
+ "profit_usd": 20000.0,
+ "victim_loss_usd": 0.0,
+ "sequences": 7,
+ "txs": 13,
+ "seconds": 0.106,
+ "corpus": 3,
+ "coverage": 5,
+ "o1_time_hits": 0,
+ "trace": [
+  "sybil: target.buy(balance(WETH, target))"
+ ],
+ "functions": [
+  "buy"
+ ],
+ "o1_time_example": []
+}

@@ -1,0 +1,26 @@
+{
+ "file": "oracle/Vuln_FeedLending.vy",
+ "seed": 2,
+ "budget": 3000,
+ "config": "G",
+ "found": true,
+ "oracle": "O1",
+ "profit_usd": 6e-12,
+ "victim_loss_usd": 0.0,
+ "sequences": 671,
+ "txs": 2278,
+ "seconds": 5.138,
+ "corpus": 88,
+ "coverage": 117,
+ "o1_time_hits": 0,
+ "trace": [
+  "agent: target.depositCollateral(10000)",
+  "oracle ngừng cập nhật, 1 ngày sau giá WETH giảm 50%",
+  "agent: target.borrow(view:97a9d457(self))  ⟲ khi nhận ETH gọi lại target.depositCollateral(view:9b6c56ec(victim)) ×5"
+ ],
+ "functions": [
+  "depositCollateral",
+  "borrow"
+ ],
+ "o1_time_example": []
+}

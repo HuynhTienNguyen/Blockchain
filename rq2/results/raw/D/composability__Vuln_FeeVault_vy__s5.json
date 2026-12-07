@@ -1,0 +1,23 @@
+{
+ "file": "composability/Vuln_FeeVault.vy",
+ "seed": 5,
+ "budget": 3000,
+ "config": "D",
+ "found": true,
+ "oracle": "O2",
+ "profit_usd": 0.0,
+ "victim_loss_usd": 10000.0,
+ "sequences": 3,
+ "txs": 15,
+ "seconds": 0.053,
+ "corpus": 1,
+ "coverage": 9,
+ "o1_time_hits": 0,
+ "trace": [
+  "agent: target.withdraw(<số lượng vừa dùng>)"
+ ],
+ "functions": [
+  "withdraw"
+ ],
+ "o1_time_example": []
+}

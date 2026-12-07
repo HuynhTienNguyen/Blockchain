@@ -1,0 +1,32 @@
+{
+ "file": "flashloan/Vuln_RewardPool.vy",
+ "seed": 5,
+ "budget": 3000,
+ "config": "G",
+ "found": true,
+ "oracle": "O1",
+ "profit_usd": 3333.3333333333335,
+ "victim_loss_usd": -6666.666666666667,
+ "sequences": 1496,
+ "txs": 7415,
+ "seconds": 23.107,
+ "corpus": 259,
+ "coverage": 336,
+ "o1_time_hits": 2,
+ "trace": [
+  "agent vay chớp nhoáng <số lượng vừa dùng>: [agent: target.deposit(5,000e18); agent: chuyển <số tiền vay> ETH → sybil]",
+  "agent: target.claim()",
+  "agent: target.withdraw(view:26476204(self))"
+ ],
+ "functions": [
+  "deposit",
+  "claim",
+  "withdraw"
+ ],
+ "o1_time_example": [
+  "agent: target.deposit(view:817b1cd2())",
+  "tua thời gian 86400 giây",
+  "agent vay chớp nhoáng balance(ETH, target): [agent: target.claim(); agent: chuyển <số tiền vay> USDC → attacker; agent: target.deposit(1e18)]",
+  "agent vay chớp nhoáng view:26476204(self): [agent: target.withdraw(<số lượng vừa dùng>); agent: target.withdraw(balance(USDC, self)); agent: target.claim()]"
+ ]
+}

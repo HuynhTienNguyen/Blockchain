@@ -1,0 +1,28 @@
+{
+ "file": "state/Vuln_SelfTransferBank.sol",
+ "seed": 9,
+ "budget": 3000,
+ "config": "D",
+ "found": true,
+ "oracle": "O1+O2",
+ "profit_usd": 1e-16,
+ "victim_loss_usd": 10000.0,
+ "sequences": 1539,
+ "txs": 6541,
+ "seconds": 13.728,
+ "corpus": 84,
+ "coverage": 124,
+ "o1_time_hits": 0,
+ "trace": [
+  "agent: target.deposit(view:70a08231(victim))",
+  "agent: target.transfer(agent, view:70a08231(victim)*1/2)",
+  "agent: target.withdraw(100)",
+  "agent: target.withdraw(view:70a08231(victim))"
+ ],
+ "functions": [
+  "deposit",
+  "transfer",
+  "withdraw"
+ ],
+ "o1_time_example": []
+}

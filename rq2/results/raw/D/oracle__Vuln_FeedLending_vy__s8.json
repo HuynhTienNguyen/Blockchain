@@ -1,0 +1,19 @@
+{
+ "file": "oracle/Vuln_FeedLending.vy",
+ "seed": 8,
+ "budget": 3000,
+ "config": "D",
+ "found": false,
+ "oracle": "",
+ "profit_usd": 0.0,
+ "victim_loss_usd": 0.0,
+ "sequences": 3000,
+ "txs": 13045,
+ "seconds": 28.297,
+ "corpus": 88,
+ "coverage": 134,
+ "o1_time_hits": 0,
+ "trace": [],
+ "functions": [],
+ "o1_time_example": []
+}

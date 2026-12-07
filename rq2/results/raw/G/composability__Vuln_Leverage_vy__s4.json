@@ -1,0 +1,26 @@
+{
+ "file": "composability/Vuln_Leverage.vy",
+ "seed": 4,
+ "budget": 3000,
+ "config": "G",
+ "found": true,
+ "oracle": "O1",
+ "profit_usd": 3e-18,
+ "victim_loss_usd": 0.0,
+ "sequences": 15,
+ "txs": 57,
+ "seconds": 0.204,
+ "corpus": 9,
+ "coverage": 18,
+ "o1_time_hits": 1,
+ "trace": [
+  "attacker: target.onFlashLoan(lender, 1024, 18446744073709551616, abi_encode(attacker, 3))"
+ ],
+ "functions": [
+  "onFlashLoan"
+ ],
+ "o1_time_example": [
+  "tua thời gian 2592000 giây",
+  "agent: target.onFlashLoan(agent, balance(ETH, target), balance(ETH, self), abi_encode(attacker, balance(ETH, self)*1/2))"
+ ]
+}

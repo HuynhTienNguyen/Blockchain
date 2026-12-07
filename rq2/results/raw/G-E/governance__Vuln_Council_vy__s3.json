@@ -1,0 +1,25 @@
+{
+ "file": "governance/Vuln_Council.vy",
+ "seed": 3,
+ "budget": 3000,
+ "config": "G-E",
+ "found": true,
+ "oracle": "O1",
+ "profit_usd": 1000.0,
+ "victim_loss_usd": 0.0,
+ "sequences": 69,
+ "txs": 273,
+ "seconds": 0.531,
+ "corpus": 20,
+ "coverage": 46,
+ "o1_time_hits": 0,
+ "trace": [
+  "attacker: target.propose(sybil, balance(ETH, self))",
+  "sybil: target.execute(balance(ETH, target))"
+ ],
+ "functions": [
+  "propose",
+  "execute"
+ ],
+ "o1_time_example": []
+}
