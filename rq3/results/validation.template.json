@@ -1,0 +1,99 @@
+{
+  "_comment": "Copy to rq3/results/validation.json ONLY AFTER rq3.run_rq3 finishes and outputs all candidates and ReplayResults.",
+  "freerider/Vuln_Marketplace.sol": {
+    "D": {
+      "0": { "validated": false, "miss_reason": "", "notes": "" },
+      "1": { "validated": false, "miss_reason": "", "notes": "" },
+      "2": { "validated": false, "miss_reason": "", "notes": "" },
+      "3": { "validated": false, "miss_reason": "", "notes": "" },
+      "4": { "validated": false, "miss_reason": "", "notes": "" }
+    },
+    "G": {
+      "0": { "validated": false, "miss_reason": "", "notes": "" },
+      "1": { "validated": false, "miss_reason": "", "notes": "" },
+      "2": { "validated": false, "miss_reason": "", "notes": "" },
+      "3": { "validated": false, "miss_reason": "", "notes": "" },
+      "4": { "validated": false, "miss_reason": "", "notes": "" }
+    }
+  },
+  "puppet/Vuln_PuppetPool.vy": {
+    "D": {
+      "0": { "validated": false, "miss_reason": "", "notes": "" },
+      "1": { "validated": false, "miss_reason": "", "notes": "" },
+      "2": { "validated": false, "miss_reason": "", "notes": "" },
+      "3": { "validated": false, "miss_reason": "", "notes": "" },
+      "4": { "validated": false, "miss_reason": "", "notes": "" }
+    },
+    "G": {
+      "0": { "validated": false, "miss_reason": "", "notes": "" },
+      "1": { "validated": false, "miss_reason": "", "notes": "" },
+      "2": { "validated": false, "miss_reason": "", "notes": "" },
+      "3": { "validated": false, "miss_reason": "", "notes": "" },
+      "4": { "validated": false, "miss_reason": "", "notes": "" }
+    }
+  },
+  "selfie/Vuln_SimpleGovernance.vy": {
+    "D": {
+      "0": { "validated": false, "miss_reason": "", "notes": "" },
+      "1": { "validated": false, "miss_reason": "", "notes": "" },
+      "2": { "validated": false, "miss_reason": "", "notes": "" },
+      "3": { "validated": false, "miss_reason": "", "notes": "" },
+      "4": { "validated": false, "miss_reason": "", "notes": "" }
+    },
+    "G": {
+      "0": { "validated": false, "miss_reason": "", "notes": "" },
+      "1": { "validated": false, "miss_reason": "", "notes": "" },
+      "2": { "validated": false, "miss_reason": "", "notes": "" },
+      "3": { "validated": false, "miss_reason": "", "notes": "" },
+      "4": { "validated": false, "miss_reason": "", "notes": "" }
+    }
+  },
+  "sideentrance/Vuln_SideEntrancePool.sol": {
+    "D": {
+      "0": { "validated": false, "miss_reason": "", "notes": "" },
+      "1": { "validated": false, "miss_reason": "", "notes": "" },
+      "2": { "validated": false, "miss_reason": "", "notes": "" },
+      "3": { "validated": false, "miss_reason": "", "notes": "" },
+      "4": { "validated": false, "miss_reason": "", "notes": "" }
+    },
+    "G": {
+      "0": { "validated": false, "miss_reason": "", "notes": "" },
+      "1": { "validated": false, "miss_reason": "", "notes": "" },
+      "2": { "validated": false, "miss_reason": "", "notes": "" },
+      "3": { "validated": false, "miss_reason": "", "notes": "" },
+      "4": { "validated": false, "miss_reason": "", "notes": "" }
+    }
+  },
+  "truster/Vuln_TrusterPool.sol": {
+    "D": {
+      "0": { "validated": false, "miss_reason": "", "notes": "" },
+      "1": { "validated": false, "miss_reason": "", "notes": "" },
+      "2": { "validated": false, "miss_reason": "", "notes": "" },
+      "3": { "validated": false, "miss_reason": "", "notes": "" },
+      "4": { "validated": false, "miss_reason": "", "notes": "" }
+    },
+    "G": {
+      "0": { "validated": false, "miss_reason": "", "notes": "" },
+      "1": { "validated": false, "miss_reason": "", "notes": "" },
+      "2": { "validated": false, "miss_reason": "", "notes": "" },
+      "3": { "validated": false, "miss_reason": "", "notes": "" },
+      "4": { "validated": false, "miss_reason": "", "notes": "" }
+    }
+  },
+  "unstoppable/Vuln_UnstoppableVault.vy": {
+    "D": {
+      "0": { "validated": false, "miss_reason": "", "notes": "" },
+      "1": { "validated": false, "miss_reason": "", "notes": "" },
+      "2": { "validated": false, "miss_reason": "", "notes": "" },
+      "3": { "validated": false, "miss_reason": "", "notes": "" },
+      "4": { "validated": false, "miss_reason": "", "notes": "" }
+    },
+    "G": {
+      "0": { "validated": false, "miss_reason": "", "notes": "" },
+      "1": { "validated": false, "miss_reason": "", "notes": "" },
+      "2": { "validated": false, "miss_reason": "", "notes": "" },
+      "3": { "validated": false, "miss_reason": "", "notes": "" },
+      "4": { "validated": false, "miss_reason": "", "notes": "" }
+    }
+  }
+}
