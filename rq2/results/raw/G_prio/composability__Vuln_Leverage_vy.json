@@ -1,0 +1,170 @@
+{
+ "file": "composability/Vuln_Leverage.vy",
+ "vulnerable": true,
+ "mode": "G_prio",
+ "static_s": 0.436,
+ "runs": [
+  {
+   "file": "composability/Vuln_Leverage.vy",
+   "seed": 0,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 18.446744073709553,
+   "victim_loss_usd": 0.0,
+   "sequences": 12,
+   "txs": 49,
+   "seconds": 0.773,
+   "corpus": 5,
+   "coverage": 13,
+   "o1_time_hits": 0,
+   "trace": [
+    "agent vay chớp nhoáng 2: [agent: target.onFlashLoan(attacker, <số tiền vay>, 18446744073709551616, abi_encode(agent, 18446744073709551617))]"
+   ],
+   "functions": [
+    "onFlashLoan"
+   ],
+   "o1_time_example": [],
+   "mode": "G_prio",
+   "static_seconds": 0.4339,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     13
+    ]
+   ]
+  },
+  {
+   "file": "composability/Vuln_Leverage.vy",
+   "seed": 1,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 50.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 11,
+   "txs": 63,
+   "seconds": 1.232,
+   "corpus": 6,
+   "coverage": 17,
+   "o1_time_hits": 0,
+   "trace": [
+    "agent: target.onFlashLoan(agent, balance(ETH, target), balance(ETH, self), abi_encode(sybil, balance(ETH, self)*1/2))"
+   ],
+   "functions": [
+    "onFlashLoan"
+   ],
+   "o1_time_example": [],
+   "mode": "G_prio",
+   "static_seconds": 0.4339,
+   "cov_curve": [
+    [
+     1,
+     2
+    ],
+    [
+     10,
+     17
+    ]
+   ]
+  },
+  {
+   "file": "composability/Vuln_Leverage.vy",
+   "seed": 2,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 50000.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 5,
+   "txs": 11,
+   "seconds": 0.41,
+   "corpus": 2,
+   "coverage": 4,
+   "o1_time_hits": 0,
+   "trace": [
+    "agent: lender.flashLoan(target, <số lượng vừa dùng>, abi_encode(agent, 50,000e18))  ⟲ khi nhận ETH gọi lại target.onFlashLoan(agent, <số lượng vừa dùng>, 1e18, abi_encode(agent, balance(ETH, target))) ×5"
+   ],
+   "functions": [
+    "onFlashLoan"
+   ],
+   "o1_time_example": [],
+   "mode": "G_prio",
+   "static_seconds": 0.4339,
+   "cov_curve": [
+    [
+     1,
+     2
+    ]
+   ]
+  },
+  {
+   "file": "composability/Vuln_Leverage.vy",
+   "seed": 3,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 25000.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 8,
+   "txs": 38,
+   "seconds": 0.524,
+   "corpus": 4,
+   "coverage": 8,
+   "o1_time_hits": 0,
+   "trace": [
+    "agent: target.onFlashLoan(sybil, balance(ETH, target), balance(ETH, self), abi_encode(attacker, balance(USDC, target)*1/2))"
+   ],
+   "functions": [
+    "onFlashLoan"
+   ],
+   "o1_time_example": [],
+   "mode": "G_prio",
+   "static_seconds": 0.4339,
+   "cov_curve": [
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "file": "composability/Vuln_Leverage.vy",
+   "seed": 4,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 25000.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 12,
+   "txs": 38,
+   "seconds": 0.506,
+   "corpus": 7,
+   "coverage": 14,
+   "o1_time_hits": 0,
+   "trace": [
+    "agent: target.onFlashLoan(self, 1,000e18, 1, abi_encode(agent, 25,000e18))"
+   ],
+   "functions": [
+    "onFlashLoan"
+   ],
+   "o1_time_example": [],
+   "mode": "G_prio",
+   "static_seconds": 0.4339,
+   "cov_curve": [
+    [
+     1,
+     3
+    ],
+    [
+     10,
+     13
+    ]
+   ]
+  }
+ ]
+}

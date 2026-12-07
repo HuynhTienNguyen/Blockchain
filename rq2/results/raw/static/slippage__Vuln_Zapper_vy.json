@@ -1,0 +1,195 @@
+{
+  "contract": "Vuln_Zapper",
+  "lang": "vyper",
+  "path": "D:\\BT\\IS355_DoAn\\dataset\\dev\\slippage\\Vuln_Zapper.vy",
+  "facts": {
+    "name": "Vuln_Zapper",
+    "lang": "vyper",
+    "path": "D:\\BT\\IS355_DoAn\\dataset\\dev\\slippage\\Vuln_Zapper.vy",
+    "state_vars": {
+      "amm": "IAMM",
+      "usdc": "IERC20",
+      "weth": "IERC20"
+    },
+    "functions": [
+      {
+        "name": "__init__",
+        "visibility": "deploy",
+        "mutability": "nonpayable",
+        "params": [
+          [
+            "_amm",
+            "IAMM"
+          ],
+          [
+            "_usdc",
+            "IERC20"
+          ],
+          [
+            "_weth",
+            "IERC20"
+          ]
+        ],
+        "reads": [],
+        "writes": [
+          {
+            "var": "amm",
+            "order": 1,
+            "line": 21,
+            "op": "=",
+            "uses": [
+              "_amm"
+            ]
+          },
+          {
+            "var": "usdc",
+            "order": 3,
+            "line": 22,
+            "op": "=",
+            "uses": [
+              "_usdc"
+            ]
+          },
+          {
+            "var": "weth",
+            "order": 5,
+            "line": 23,
+            "op": "=",
+            "uses": [
+              "_weth"
+            ]
+          }
+        ],
+        "calls": [],
+        "sender_checks": [],
+        "auth_vars": [],
+        "param_derived": [
+          "_amm",
+          "_usdc",
+          "_weth"
+        ],
+        "env_reads": [],
+        "arithmetic": [],
+        "nonreentrant": false,
+        "internal_calls": [],
+        "local_copies": {},
+        "line_start": 20,
+        "line_end": 23
+      },
+      {
+        "name": "zap",
+        "visibility": "external",
+        "mutability": "nonpayable",
+        "params": [
+          [
+            "_usdcAmount",
+            "uint256"
+          ],
+          [
+            "_minOut",
+            "uint256"
+          ]
+        ],
+        "reads": [
+          "usdc",
+          "amm",
+          "weth"
+        ],
+        "writes": [],
+        "calls": [
+          {
+            "target": "self.usdc",
+            "function": "transferFrom",
+            "kind": "call",
+            "sends_value": false,
+            "checked": true,
+            "order": 0,
+            "line": 29,
+            "args": [
+              "msg.sender",
+              "self",
+              "_usdcAmount"
+            ],
+            "low_level": false
+          },
+          {
+            "target": "self.usdc",
+            "function": "approve",
+            "kind": "call",
+            "sends_value": false,
+            "checked": true,
+            "order": 2,
+            "line": 30,
+            "args": [
+              "self.amm.address",
+              "_usdcAmount"
+            ],
+            "low_level": false
+          },
+          {
+            "target": "self.amm",
+            "function": "swap",
+            "kind": "call",
+            "sends_value": false,
+            "checked": true,
+            "order": 4,
+            "line": 31,
+            "args": [
+              "self.usdc.address",
+              "_usdcAmount",
+              "0"
+            ],
+            "low_level": false
+          },
+          {
+            "target": "self.weth",
+            "function": "transfer",
+            "kind": "call",
+            "sends_value": false,
+            "checked": true,
+            "order": 6,
+            "line": 32,
+            "args": [
+              "msg.sender",
+              "out"
+            ],
+            "low_level": false
+          }
+        ],
+        "sender_checks": [],
+        "auth_vars": [],
+        "param_derived": [
+          "_usdcAmount",
+          "_minOut",
+          "out"
+        ],
+        "env_reads": [],
+        "arithmetic": [],
+        "nonreentrant": false,
+        "internal_calls": [],
+        "local_copies": {},
+        "line_start": 27,
+        "line_end": 33
+      }
+    ],
+    "compiler": "vyper-0.4.3",
+    "struct_with_mapping": []
+  },
+  "findings": [
+    {
+      "detector": "missing_slippage",
+      "rq1_class": "kinh_te",
+      "function": "zap",
+      "line": 31,
+      "message": "self.amm.swap(...) với mức nhận tối thiểu = 0 (không chống trượt giá / kẹp lệnh)",
+      "confidence": "high",
+      "hints": {
+        "entrypoint": "zap",
+        "seed_actions": [
+          "amm_swap"
+        ]
+      }
+    }
+  ],
+  "elapsed_s": 0.22645419999025762
+}

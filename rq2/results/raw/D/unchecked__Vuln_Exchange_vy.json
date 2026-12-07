@@ -1,0 +1,189 @@
+{
+ "file": "unchecked/Vuln_Exchange.vy",
+ "vulnerable": true,
+ "mode": "D",
+ "static_s": 0.0,
+ "runs": [
+  {
+   "file": "unchecked/Vuln_Exchange.vy",
+   "seed": 0,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 20000.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3,
+   "txs": 9,
+   "seconds": 0.123,
+   "corpus": 1,
+   "coverage": 6,
+   "o1_time_hits": 0,
+   "trace": [
+    "sybil: target.buy(10e18)"
+   ],
+   "functions": [
+    "buy"
+   ],
+   "o1_time_example": [],
+   "mode": "D",
+   "static_seconds": 0.0,
+   "cov_curve": [
+    [
+     1,
+     6
+    ]
+   ]
+  },
+  {
+   "file": "unchecked/Vuln_Exchange.vy",
+   "seed": 1,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 2000.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 25,
+   "txs": 70,
+   "seconds": 0.556,
+   "corpus": 8,
+   "coverage": 18,
+   "o1_time_hits": 2,
+   "trace": [
+    "sybil: target.buy(1e18)"
+   ],
+   "functions": [
+    "buy"
+   ],
+   "o1_time_example": [
+    "tua thời gian 259201 giây",
+    "sybil: target.buy(10e18)"
+   ],
+   "mode": "D",
+   "static_seconds": 0.0,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     12
+    ],
+    [
+     25,
+     18
+    ]
+   ]
+  },
+  {
+   "file": "unchecked/Vuln_Exchange.vy",
+   "seed": 2,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 2e-15,
+   "victim_loss_usd": 0.0,
+   "sequences": 9,
+   "txs": 31,
+   "seconds": 0.369,
+   "corpus": 6,
+   "coverage": 12,
+   "o1_time_hits": 0,
+   "trace": [
+    "sybil: target.buy(1)"
+   ],
+   "functions": [
+    "buy"
+   ],
+   "o1_time_example": [],
+   "mode": "D",
+   "static_seconds": 0.0,
+   "cov_curve": [
+    [
+     1,
+     2
+    ]
+   ]
+  },
+  {
+   "file": "unchecked/Vuln_Exchange.vy",
+   "seed": 3,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 20000.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 77,
+   "txs": 274,
+   "seconds": 1.813,
+   "corpus": 18,
+   "coverage": 32,
+   "o1_time_hits": 0,
+   "trace": [
+    "sybil: target.buy(10e18)"
+   ],
+   "functions": [
+    "buy"
+   ],
+   "o1_time_example": [],
+   "mode": "D",
+   "static_seconds": 0.0,
+   "cov_curve": [
+    [
+     1,
+     3
+    ],
+    [
+     10,
+     7
+    ],
+    [
+     25,
+     17
+    ],
+    [
+     50,
+     26
+    ]
+   ]
+  },
+  {
+   "file": "unchecked/Vuln_Exchange.vy",
+   "seed": 4,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 2000.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 36,
+   "txs": 72,
+   "seconds": 0.769,
+   "corpus": 12,
+   "coverage": 23,
+   "o1_time_hits": 0,
+   "trace": [
+    "sybil: target.buy(1e18)"
+   ],
+   "functions": [
+    "buy"
+   ],
+   "o1_time_example": [],
+   "mode": "D",
+   "static_seconds": 0.0,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     9
+    ],
+    [
+     25,
+     12
+    ]
+   ]
+  }
+ ]
+}

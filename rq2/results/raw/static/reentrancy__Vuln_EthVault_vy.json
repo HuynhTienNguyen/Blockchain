@@ -1,0 +1,236 @@
+{
+  "contract": "Vuln_EthVault",
+  "lang": "vyper",
+  "path": "D:\\BT\\IS355_DoAn\\dataset\\dev\\reentrancy\\Vuln_EthVault.vy",
+  "facts": {
+    "name": "Vuln_EthVault",
+    "lang": "vyper",
+    "path": "D:\\BT\\IS355_DoAn\\dataset\\dev\\reentrancy\\Vuln_EthVault.vy",
+    "state_vars": {
+      "owner": "address",
+      "lender": "address",
+      "balanceOf": "HashMap[(address, uint256)]",
+      "locked": "HashMap[(address, bool)]"
+    },
+    "functions": [
+      {
+        "name": "__init__",
+        "visibility": "deploy",
+        "mutability": "nonpayable",
+        "params": [],
+        "reads": [],
+        "writes": [
+          {
+            "var": "owner",
+            "order": 1,
+            "line": 19,
+            "op": "=",
+            "uses": []
+          }
+        ],
+        "calls": [],
+        "sender_checks": [],
+        "auth_vars": [],
+        "param_derived": [],
+        "env_reads": [],
+        "arithmetic": [],
+        "nonreentrant": false,
+        "internal_calls": [],
+        "local_copies": {},
+        "line_start": 18,
+        "line_end": 19
+      },
+      {
+        "name": "setLender",
+        "visibility": "external",
+        "mutability": "nonpayable",
+        "params": [
+          [
+            "_lender",
+            "address"
+          ]
+        ],
+        "reads": [
+          "owner"
+        ],
+        "writes": [
+          {
+            "var": "lender",
+            "order": 3,
+            "line": 26,
+            "op": "=",
+            "uses": [
+              "_lender"
+            ]
+          }
+        ],
+        "calls": [],
+        "sender_checks": [
+          "owner"
+        ],
+        "auth_vars": [
+          "owner"
+        ],
+        "param_derived": [
+          "_lender"
+        ],
+        "env_reads": [],
+        "arithmetic": [],
+        "nonreentrant": false,
+        "internal_calls": [],
+        "local_copies": {},
+        "line_start": 23,
+        "line_end": 26
+      },
+      {
+        "name": "setLock",
+        "visibility": "external",
+        "mutability": "nonpayable",
+        "params": [
+          [
+            "_user",
+            "address"
+          ],
+          [
+            "_value",
+            "bool"
+          ]
+        ],
+        "reads": [
+          "lender"
+        ],
+        "writes": [
+          {
+            "var": "locked",
+            "order": 3,
+            "line": 37,
+            "op": "=",
+            "uses": [
+              "_value"
+            ]
+          }
+        ],
+        "calls": [],
+        "sender_checks": [
+          "lender"
+        ],
+        "auth_vars": [
+          "lender"
+        ],
+        "param_derived": [
+          "_user",
+          "_value"
+        ],
+        "env_reads": [],
+        "arithmetic": [],
+        "nonreentrant": false,
+        "internal_calls": [],
+        "local_copies": {},
+        "line_start": 30,
+        "line_end": 37
+      },
+      {
+        "name": "deposit",
+        "visibility": "external",
+        "mutability": "payable",
+        "params": [],
+        "reads": [
+          "balanceOf"
+        ],
+        "writes": [
+          {
+            "var": "balanceOf",
+            "order": 1,
+            "line": 43,
+            "op": "+=",
+            "uses": []
+          }
+        ],
+        "calls": [],
+        "sender_checks": [],
+        "auth_vars": [],
+        "param_derived": [],
+        "env_reads": [
+          "msg.value"
+        ],
+        "arithmetic": [],
+        "nonreentrant": false,
+        "internal_calls": [],
+        "local_copies": {},
+        "line_start": 42,
+        "line_end": 43
+      },
+      {
+        "name": "withdraw",
+        "visibility": "external",
+        "mutability": "nonpayable",
+        "params": [
+          [
+            "_amount",
+            "uint256"
+          ]
+        ],
+        "reads": [
+          "locked",
+          "balanceOf"
+        ],
+        "writes": [
+          {
+            "var": "balanceOf",
+            "order": 7,
+            "line": 52,
+            "op": "-=",
+            "uses": [
+              "_amount"
+            ]
+          }
+        ],
+        "calls": [
+          {
+            "target": "msg.sender",
+            "function": "",
+            "kind": "call",
+            "sends_value": true,
+            "checked": true,
+            "order": 4,
+            "line": 51,
+            "args": [],
+            "low_level": true
+          }
+        ],
+        "sender_checks": [
+          "locked",
+          "balanceOf"
+        ],
+        "auth_vars": [],
+        "param_derived": [
+          "_amount"
+        ],
+        "env_reads": [],
+        "arithmetic": [],
+        "nonreentrant": true,
+        "internal_calls": [],
+        "local_copies": {},
+        "line_start": 48,
+        "line_end": 52
+      }
+    ],
+    "compiler": "vyper-0.4.3",
+    "struct_with_mapping": []
+  },
+  "findings": [
+    {
+      "detector": "reentrancy_cei",
+      "rq1_class": "lien_contract",
+      "function": "withdraw",
+      "line": 52,
+      "message": "ghi 'balanceOf' SAU khi gửi ETH/gọi ra ngoài; hàm có khoá chống gọi lại nhưng contract khác vẫn đọc được trạng thái cũ (read-only reentrancy)",
+      "confidence": "low",
+      "hints": {
+        "entrypoint": "withdraw",
+        "target_var": "balanceOf"
+      }
+    }
+  ],
+  "elapsed_s": 0.319406099995831
+}

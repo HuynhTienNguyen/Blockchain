@@ -1,0 +1,30 @@
+# Phiên bản môi trường thực tế đo được trên máy của Khôi (RQ2)
+schema_version: "1.0"
+
+host:
+  os: "Windows-11-10.0.26300-SP0"
+  wsl: "Ubuntu 24.04.2 LTS"
+
+python:
+  version: "3.12.13"
+  venv_path: ".venv"
+  packages:
+    vyper: "0.4.3"
+    titanoboa: "0.2.8"
+    py-solc-x: "2.1.0"
+    pytest: "9.2.0"
+    hypothesis: "6.170.28"
+    web3: "8.0.0"
+    pyyaml: "6.0.4"
+    matplotlib: "3.11.2"
+    pydantic: "2.14.4"
+
+compilers:
+  solc: "0.8.28"
+  slither: "not_installed"
+
+foundry:
+  location: "WSL (~/.foundry/bin)"
+  forge: "1.10.1"
+  anvil: "1.10.1"
+  cast: "1.10.1"

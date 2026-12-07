@@ -1,0 +1,358 @@
+{
+ "file": "unchecked/Fixed_TokenVault.sol",
+ "vulnerable": false,
+ "mode": "D",
+ "static_s": 0.0,
+ "runs": [
+  {
+   "file": "unchecked/Fixed_TokenVault.sol",
+   "seed": 0,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 13656,
+   "seconds": 89.099,
+   "corpus": 44,
+   "coverage": 72,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "D",
+   "static_seconds": 0.0,
+   "cov_curve": [
+    [
+     1,
+     6
+    ],
+    [
+     10,
+     27
+    ],
+    [
+     25,
+     33
+    ],
+    [
+     50,
+     44
+    ],
+    [
+     100,
+     53
+    ],
+    [
+     250,
+     66
+    ],
+    [
+     500,
+     68
+    ],
+    [
+     1000,
+     70
+    ],
+    [
+     1500,
+     72
+    ],
+    [
+     2000,
+     72
+    ],
+    [
+     2500,
+     72
+    ],
+    [
+     3000,
+     72
+    ]
+   ]
+  },
+  {
+   "file": "unchecked/Fixed_TokenVault.sol",
+   "seed": 1,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 13142,
+   "seconds": 89.685,
+   "corpus": 51,
+   "coverage": 72,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "D",
+   "static_seconds": 0.0,
+   "cov_curve": [
+    [
+     1,
+     3
+    ],
+    [
+     10,
+     7
+    ],
+    [
+     25,
+     19
+    ],
+    [
+     50,
+     30
+    ],
+    [
+     100,
+     49
+    ],
+    [
+     250,
+     62
+    ],
+    [
+     500,
+     71
+    ],
+    [
+     1000,
+     71
+    ],
+    [
+     1500,
+     72
+    ],
+    [
+     2000,
+     72
+    ],
+    [
+     2500,
+     72
+    ],
+    [
+     3000,
+     72
+    ]
+   ]
+  },
+  {
+   "file": "unchecked/Fixed_TokenVault.sol",
+   "seed": 2,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 12095,
+   "seconds": 65.999,
+   "corpus": 47,
+   "coverage": 72,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "D",
+   "static_seconds": 0.0,
+   "cov_curve": [
+    [
+     1,
+     2
+    ],
+    [
+     10,
+     15
+    ],
+    [
+     25,
+     30
+    ],
+    [
+     50,
+     34
+    ],
+    [
+     100,
+     49
+    ],
+    [
+     250,
+     66
+    ],
+    [
+     500,
+     70
+    ],
+    [
+     1000,
+     72
+    ],
+    [
+     1500,
+     72
+    ],
+    [
+     2000,
+     72
+    ],
+    [
+     2500,
+     72
+    ],
+    [
+     3000,
+     72
+    ]
+   ]
+  },
+  {
+   "file": "unchecked/Fixed_TokenVault.sol",
+   "seed": 3,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 12128,
+   "seconds": 61.209,
+   "corpus": 50,
+   "coverage": 72,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "D",
+   "static_seconds": 0.0,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     10
+    ],
+    [
+     25,
+     25
+    ],
+    [
+     50,
+     39
+    ],
+    [
+     100,
+     53
+    ],
+    [
+     250,
+     60
+    ],
+    [
+     500,
+     66
+    ],
+    [
+     1000,
+     71
+    ],
+    [
+     1500,
+     72
+    ],
+    [
+     2000,
+     72
+    ],
+    [
+     2500,
+     72
+    ],
+    [
+     3000,
+     72
+    ]
+   ]
+  },
+  {
+   "file": "unchecked/Fixed_TokenVault.sol",
+   "seed": 4,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 13734,
+   "seconds": 62.494,
+   "corpus": 48,
+   "coverage": 72,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "D",
+   "static_seconds": 0.0,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     17
+    ],
+    [
+     25,
+     29
+    ],
+    [
+     50,
+     40
+    ],
+    [
+     100,
+     51
+    ],
+    [
+     250,
+     65
+    ],
+    [
+     500,
+     70
+    ],
+    [
+     1000,
+     72
+    ],
+    [
+     1500,
+     72
+    ],
+    [
+     2000,
+     72
+    ],
+    [
+     2500,
+     72
+    ],
+    [
+     3000,
+     72
+    ]
+   ]
+  }
+ ]
+}

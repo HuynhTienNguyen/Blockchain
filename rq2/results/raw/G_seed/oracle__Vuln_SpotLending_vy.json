@@ -1,0 +1,335 @@
+{
+ "file": "oracle/Vuln_SpotLending.vy",
+ "vulnerable": true,
+ "mode": "G_seed",
+ "static_s": 0.7652,
+ "runs": [
+  {
+   "file": "oracle/Vuln_SpotLending.vy",
+   "seed": 0,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 119040.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 354,
+   "txs": 1764,
+   "seconds": 11.019,
+   "corpus": 75,
+   "coverage": 119,
+   "o1_time_hits": 0,
+   "trace": [
+    "attacker: amm.swap(USDC, 200,000e18)",
+    "attacker: target.depositCollateral(balance(WETH, self))",
+    "attacker: target.borrow(view:97a9d457(self))"
+   ],
+   "functions": [
+    "depositCollateral",
+    "borrow"
+   ],
+   "o1_time_example": [],
+   "mode": "G_seed",
+   "static_seconds": 0.7625,
+   "cov_curve": [
+    [
+     1,
+     5
+    ],
+    [
+     10,
+     19
+    ],
+    [
+     25,
+     32
+    ],
+    [
+     50,
+     61
+    ],
+    [
+     100,
+     88
+    ],
+    [
+     250,
+     113
+    ]
+   ]
+  },
+  {
+   "file": "oracle/Vuln_SpotLending.vy",
+   "seed": 1,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 119040.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 1372,
+   "txs": 6279,
+   "seconds": 40.053,
+   "corpus": 88,
+   "coverage": 137,
+   "o1_time_hits": 0,
+   "trace": [
+    "attacker: amm.swap(USDC, 200,000e18)",
+    "attacker: target.depositCollateral(balance(WETH, self))",
+    "attacker: target.borrow(view:97a9d457(self))"
+   ],
+   "functions": [
+    "depositCollateral",
+    "borrow"
+   ],
+   "o1_time_example": [],
+   "mode": "G_seed",
+   "static_seconds": 0.7625,
+   "cov_curve": [
+    [
+     1,
+     2
+    ],
+    [
+     10,
+     22
+    ],
+    [
+     25,
+     33
+    ],
+    [
+     50,
+     54
+    ],
+    [
+     100,
+     81
+    ],
+    [
+     250,
+     111
+    ],
+    [
+     500,
+     127
+    ],
+    [
+     1000,
+     133
+    ]
+   ]
+  },
+  {
+   "file": "oracle/Vuln_SpotLending.vy",
+   "seed": 2,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 119040.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 2889,
+   "txs": 13669,
+   "seconds": 85.634,
+   "corpus": 92,
+   "coverage": 139,
+   "o1_time_hits": 0,
+   "trace": [
+    "attacker: amm.swap(USDC, 200,000e18)",
+    "attacker: target.depositCollateral(balance(WETH, self))",
+    "attacker: target.borrow(view:97a9d457(self))"
+   ],
+   "functions": [
+    "depositCollateral",
+    "borrow"
+   ],
+   "o1_time_example": [],
+   "mode": "G_seed",
+   "static_seconds": 0.7625,
+   "cov_curve": [
+    [
+     1,
+     2
+    ],
+    [
+     10,
+     19
+    ],
+    [
+     25,
+     28
+    ],
+    [
+     50,
+     47
+    ],
+    [
+     100,
+     72
+    ],
+    [
+     250,
+     106
+    ],
+    [
+     500,
+     125
+    ],
+    [
+     1000,
+     135
+    ],
+    [
+     1500,
+     136
+    ],
+    [
+     2000,
+     136
+    ],
+    [
+     2500,
+     139
+    ]
+   ]
+  },
+  {
+   "file": "oracle/Vuln_SpotLending.vy",
+   "seed": 3,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 13214,
+   "seconds": 86.922,
+   "corpus": 96,
+   "coverage": 139,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "G_seed",
+   "static_seconds": 0.7625,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     24
+    ],
+    [
+     25,
+     46
+    ],
+    [
+     50,
+     59
+    ],
+    [
+     100,
+     81
+    ],
+    [
+     250,
+     105
+    ],
+    [
+     500,
+     124
+    ],
+    [
+     1000,
+     134
+    ],
+    [
+     1500,
+     136
+    ],
+    [
+     2000,
+     138
+    ],
+    [
+     2500,
+     139
+    ],
+    [
+     3000,
+     139
+    ]
+   ]
+  },
+  {
+   "file": "oracle/Vuln_SpotLending.vy",
+   "seed": 4,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 12757,
+   "seconds": 86.253,
+   "corpus": 96,
+   "coverage": 139,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "G_seed",
+   "static_seconds": 0.7625,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     17
+    ],
+    [
+     25,
+     30
+    ],
+    [
+     50,
+     50
+    ],
+    [
+     100,
+     84
+    ],
+    [
+     250,
+     111
+    ],
+    [
+     500,
+     129
+    ],
+    [
+     1000,
+     134
+    ],
+    [
+     1500,
+     137
+    ],
+    [
+     2000,
+     137
+    ],
+    [
+     2500,
+     139
+    ],
+    [
+     3000,
+     139
+    ]
+   ]
+  }
+ ]
+}

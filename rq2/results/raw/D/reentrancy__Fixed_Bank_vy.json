@@ -1,0 +1,358 @@
+{
+ "file": "reentrancy/Fixed_Bank.vy",
+ "vulnerable": false,
+ "mode": "D",
+ "static_s": 0.0,
+ "runs": [
+  {
+   "file": "reentrancy/Fixed_Bank.vy",
+   "seed": 0,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 14141,
+   "seconds": 33.569,
+   "corpus": 41,
+   "coverage": 62,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "D",
+   "static_seconds": 0.0,
+   "cov_curve": [
+    [
+     1,
+     6
+    ],
+    [
+     10,
+     18
+    ],
+    [
+     25,
+     21
+    ],
+    [
+     50,
+     31
+    ],
+    [
+     100,
+     38
+    ],
+    [
+     250,
+     47
+    ],
+    [
+     500,
+     51
+    ],
+    [
+     1000,
+     59
+    ],
+    [
+     1500,
+     62
+    ],
+    [
+     2000,
+     62
+    ],
+    [
+     2500,
+     62
+    ],
+    [
+     3000,
+     62
+    ]
+   ]
+  },
+  {
+   "file": "reentrancy/Fixed_Bank.vy",
+   "seed": 1,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 14372,
+   "seconds": 35.406,
+   "corpus": 39,
+   "coverage": 61,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "D",
+   "static_seconds": 0.0,
+   "cov_curve": [
+    [
+     1,
+     2
+    ],
+    [
+     10,
+     12
+    ],
+    [
+     25,
+     23
+    ],
+    [
+     50,
+     38
+    ],
+    [
+     100,
+     44
+    ],
+    [
+     250,
+     50
+    ],
+    [
+     500,
+     55
+    ],
+    [
+     1000,
+     58
+    ],
+    [
+     1500,
+     58
+    ],
+    [
+     2000,
+     59
+    ],
+    [
+     2500,
+     60
+    ],
+    [
+     3000,
+     61
+    ]
+   ]
+  },
+  {
+   "file": "reentrancy/Fixed_Bank.vy",
+   "seed": 2,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 15431,
+   "seconds": 38.177,
+   "corpus": 35,
+   "coverage": 58,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "D",
+   "static_seconds": 0.0,
+   "cov_curve": [
+    [
+     1,
+     2
+    ],
+    [
+     10,
+     10
+    ],
+    [
+     25,
+     25
+    ],
+    [
+     50,
+     41
+    ],
+    [
+     100,
+     44
+    ],
+    [
+     250,
+     49
+    ],
+    [
+     500,
+     50
+    ],
+    [
+     1000,
+     52
+    ],
+    [
+     1500,
+     54
+    ],
+    [
+     2000,
+     54
+    ],
+    [
+     2500,
+     56
+    ],
+    [
+     3000,
+     58
+    ]
+   ]
+  },
+  {
+   "file": "reentrancy/Fixed_Bank.vy",
+   "seed": 3,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 12166,
+   "seconds": 30.775,
+   "corpus": 40,
+   "coverage": 61,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "D",
+   "static_seconds": 0.0,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     14
+    ],
+    [
+     25,
+     27
+    ],
+    [
+     50,
+     34
+    ],
+    [
+     100,
+     40
+    ],
+    [
+     250,
+     46
+    ],
+    [
+     500,
+     49
+    ],
+    [
+     1000,
+     50
+    ],
+    [
+     1500,
+     57
+    ],
+    [
+     2000,
+     59
+    ],
+    [
+     2500,
+     61
+    ],
+    [
+     3000,
+     61
+    ]
+   ]
+  },
+  {
+   "file": "reentrancy/Fixed_Bank.vy",
+   "seed": 4,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 12872,
+   "seconds": 33.443,
+   "corpus": 43,
+   "coverage": 61,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "D",
+   "static_seconds": 0.0,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     25,
+     23
+    ],
+    [
+     50,
+     30
+    ],
+    [
+     100,
+     38
+    ],
+    [
+     250,
+     44
+    ],
+    [
+     500,
+     48
+    ],
+    [
+     1000,
+     57
+    ],
+    [
+     1500,
+     59
+    ],
+    [
+     2000,
+     61
+    ],
+    [
+     2500,
+     61
+    ],
+    [
+     3000,
+     61
+    ]
+   ]
+  }
+ ]
+}

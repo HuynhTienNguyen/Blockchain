@@ -1,0 +1,301 @@
+{
+  "contract": "Vuln_Council",
+  "lang": "vyper",
+  "path": "D:\\BT\\IS355_DoAn\\dataset\\dev\\governance\\Vuln_Council.vy",
+  "facts": {
+    "name": "Vuln_Council",
+    "lang": "vyper",
+    "path": "D:\\BT\\IS355_DoAn\\dataset\\dev\\governance\\Vuln_Council.vy",
+    "state_vars": {
+      "treasuryToken": "IERC20",
+      "isMember": "HashMap[(address, bool)]",
+      "threshold": "uint256",
+      "proposals": "HashMap[(uint256, Proposal)]",
+      "proposalCount": "uint256",
+      "approved": "HashMap[(uint256, HashMap[(address, bool)])]"
+    },
+    "functions": [
+      {
+        "name": "__init__",
+        "visibility": "deploy",
+        "mutability": "nonpayable",
+        "params": [
+          [
+            "_treasuryToken",
+            "IERC20"
+          ],
+          [
+            "_members",
+            "DynArray[(address, MAX_MEMBERS)]"
+          ],
+          [
+            "_threshold",
+            "uint256"
+          ]
+        ],
+        "reads": [],
+        "writes": [
+          {
+            "var": "treasuryToken",
+            "order": 3,
+            "line": 34,
+            "op": "=",
+            "uses": [
+              "_treasuryToken"
+            ]
+          },
+          {
+            "var": "isMember",
+            "order": 7,
+            "line": 36,
+            "op": "=",
+            "uses": []
+          },
+          {
+            "var": "threshold",
+            "order": 9,
+            "line": 37,
+            "op": "=",
+            "uses": [
+              "_threshold"
+            ]
+          }
+        ],
+        "calls": [],
+        "sender_checks": [],
+        "auth_vars": [],
+        "param_derived": [
+          "_treasuryToken",
+          "_members",
+          "_threshold"
+        ],
+        "env_reads": [],
+        "arithmetic": [],
+        "nonreentrant": false,
+        "internal_calls": [],
+        "local_copies": {},
+        "line_start": 32,
+        "line_end": 37
+      },
+      {
+        "name": "propose",
+        "visibility": "external",
+        "mutability": "nonpayable",
+        "params": [
+          [
+            "_recipient",
+            "address"
+          ],
+          [
+            "_amount",
+            "uint256"
+          ]
+        ],
+        "reads": [
+          "proposalCount"
+        ],
+        "writes": [
+          {
+            "var": "proposals",
+            "order": 3,
+            "line": 43,
+            "op": "=",
+            "uses": [
+              "Proposal",
+              "_amount",
+              "_recipient"
+            ]
+          },
+          {
+            "var": "proposalCount",
+            "order": 5,
+            "line": 44,
+            "op": "=",
+            "uses": [
+              "pid"
+            ]
+          }
+        ],
+        "calls": [],
+        "sender_checks": [],
+        "auth_vars": [],
+        "param_derived": [
+          "_recipient",
+          "_amount"
+        ],
+        "env_reads": [],
+        "arithmetic": [
+          {
+            "op": "add",
+            "rounds_up": false,
+            "line": 44,
+            "assigned_to": "proposalCount",
+            "narrowing": false
+          }
+        ],
+        "nonreentrant": false,
+        "internal_calls": [],
+        "local_copies": {},
+        "line_start": 41,
+        "line_end": 45
+      },
+      {
+        "name": "approve",
+        "visibility": "external",
+        "mutability": "nonpayable",
+        "params": [
+          [
+            "_pid",
+            "uint256"
+          ]
+        ],
+        "reads": [
+          "isMember",
+          "proposalCount",
+          "approved",
+          "proposals"
+        ],
+        "writes": [
+          {
+            "var": "approved",
+            "order": 7,
+            "line": 53,
+            "op": "=",
+            "uses": []
+          },
+          {
+            "var": "proposals",
+            "order": 9,
+            "line": 54,
+            "op": "+=",
+            "uses": []
+          }
+        ],
+        "calls": [],
+        "sender_checks": [
+          "isMember",
+          "approved"
+        ],
+        "auth_vars": [],
+        "param_derived": [
+          "_pid"
+        ],
+        "env_reads": [],
+        "arithmetic": [],
+        "nonreentrant": false,
+        "internal_calls": [],
+        "local_copies": {},
+        "line_start": 49,
+        "line_end": 54
+      },
+      {
+        "name": "queue",
+        "visibility": "external",
+        "mutability": "nonpayable",
+        "params": [
+          [
+            "_pid",
+            "uint256"
+          ]
+        ],
+        "reads": [
+          "proposals",
+          "threshold"
+        ],
+        "writes": [
+          {
+            "var": "proposals",
+            "order": 7,
+            "line": 62,
+            "op": "=",
+            "uses": [
+              "DELAY"
+            ]
+          }
+        ],
+        "calls": [],
+        "sender_checks": [],
+        "auth_vars": [],
+        "param_derived": [
+          "_pid"
+        ],
+        "env_reads": [
+          "block.timestamp"
+        ],
+        "arithmetic": [
+          {
+            "op": "add",
+            "rounds_up": false,
+            "line": 62,
+            "assigned_to": "proposals",
+            "narrowing": false
+          }
+        ],
+        "nonreentrant": false,
+        "internal_calls": [],
+        "local_copies": {},
+        "line_start": 58,
+        "line_end": 62
+      },
+      {
+        "name": "execute",
+        "visibility": "external",
+        "mutability": "nonpayable",
+        "params": [
+          [
+            "_pid",
+            "uint256"
+          ]
+        ],
+        "reads": [
+          "proposals",
+          "proposalCount",
+          "treasuryToken"
+        ],
+        "writes": [
+          {
+            "var": "proposals",
+            "order": 9,
+            "line": 71,
+            "op": "=",
+            "uses": []
+          }
+        ],
+        "calls": [
+          {
+            "target": "self.treasuryToken",
+            "function": "transfer",
+            "kind": "call",
+            "sends_value": false,
+            "checked": true,
+            "order": 10,
+            "line": 72,
+            "args": [
+              "p.recipient",
+              "p.amount"
+            ],
+            "low_level": false
+          }
+        ],
+        "sender_checks": [],
+        "auth_vars": [],
+        "param_derived": [
+          "_pid"
+        ],
+        "env_reads": [
+          "block.timestamp"
+        ],
+        "arithmetic": [],
+        "nonreentrant": false,
+        "internal_calls": [],
+        "local_copies": {},
+        "line_start": 66,
+        "line_end": 72
+      }
+    ],
+    "compiler": "vyper-0.4.3",
+    "struct_with_mapping": []
+  },
+  "findings": [],
+  "elapsed_s": 0.9528447999909986
+}

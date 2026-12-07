@@ -1,0 +1,358 @@
+{
+ "file": "access/Fixed_Treasury.sol",
+ "vulnerable": false,
+ "mode": "G",
+ "static_s": 0.2928,
+ "runs": [
+  {
+   "file": "access/Fixed_Treasury.sol",
+   "seed": 0,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 14096,
+   "seconds": 104.955,
+   "corpus": 21,
+   "coverage": 32,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.2905,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     15
+    ],
+    [
+     25,
+     22
+    ],
+    [
+     50,
+     26
+    ],
+    [
+     100,
+     28
+    ],
+    [
+     250,
+     29
+    ],
+    [
+     500,
+     30
+    ],
+    [
+     1000,
+     32
+    ],
+    [
+     1500,
+     32
+    ],
+    [
+     2000,
+     32
+    ],
+    [
+     2500,
+     32
+    ],
+    [
+     3000,
+     32
+    ]
+   ]
+  },
+  {
+   "file": "access/Fixed_Treasury.sol",
+   "seed": 1,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 13784,
+   "seconds": 96.954,
+   "corpus": 21,
+   "coverage": 32,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.2905,
+   "cov_curve": [
+    [
+     1,
+     3
+    ],
+    [
+     10,
+     10
+    ],
+    [
+     25,
+     19
+    ],
+    [
+     50,
+     21
+    ],
+    [
+     100,
+     24
+    ],
+    [
+     250,
+     31
+    ],
+    [
+     500,
+     31
+    ],
+    [
+     1000,
+     32
+    ],
+    [
+     1500,
+     32
+    ],
+    [
+     2000,
+     32
+    ],
+    [
+     2500,
+     32
+    ],
+    [
+     3000,
+     32
+    ]
+   ]
+  },
+  {
+   "file": "access/Fixed_Treasury.sol",
+   "seed": 2,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 14685,
+   "seconds": 113.291,
+   "corpus": 19,
+   "coverage": 32,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.2905,
+   "cov_curve": [
+    [
+     1,
+     2
+    ],
+    [
+     10,
+     13
+    ],
+    [
+     25,
+     21
+    ],
+    [
+     50,
+     22
+    ],
+    [
+     100,
+     28
+    ],
+    [
+     250,
+     30
+    ],
+    [
+     500,
+     31
+    ],
+    [
+     1000,
+     32
+    ],
+    [
+     1500,
+     32
+    ],
+    [
+     2000,
+     32
+    ],
+    [
+     2500,
+     32
+    ],
+    [
+     3000,
+     32
+    ]
+   ]
+  },
+  {
+   "file": "access/Fixed_Treasury.sol",
+   "seed": 3,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 15996,
+   "seconds": 134.846,
+   "corpus": 20,
+   "coverage": 32,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.2905,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     18
+    ],
+    [
+     25,
+     21
+    ],
+    [
+     50,
+     22
+    ],
+    [
+     100,
+     26
+    ],
+    [
+     250,
+     28
+    ],
+    [
+     500,
+     29
+    ],
+    [
+     1000,
+     31
+    ],
+    [
+     1500,
+     32
+    ],
+    [
+     2000,
+     32
+    ],
+    [
+     2500,
+     32
+    ],
+    [
+     3000,
+     32
+    ]
+   ]
+  },
+  {
+   "file": "access/Fixed_Treasury.sol",
+   "seed": 4,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 11656,
+   "seconds": 122.321,
+   "corpus": 23,
+   "coverage": 32,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.2905,
+   "cov_curve": [
+    [
+     1,
+     2
+    ],
+    [
+     10,
+     7
+    ],
+    [
+     25,
+     14
+    ],
+    [
+     50,
+     21
+    ],
+    [
+     100,
+     25
+    ],
+    [
+     250,
+     29
+    ],
+    [
+     500,
+     31
+    ],
+    [
+     1000,
+     32
+    ],
+    [
+     1500,
+     32
+    ],
+    [
+     2000,
+     32
+    ],
+    [
+     2500,
+     32
+    ],
+    [
+     3000,
+     32
+    ]
+   ]
+  }
+ ]
+}

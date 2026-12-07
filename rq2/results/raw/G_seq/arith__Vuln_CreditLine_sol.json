@@ -1,0 +1,344 @@
+{
+ "file": "arith/Vuln_CreditLine.sol",
+ "vulnerable": true,
+ "mode": "G_seq",
+ "static_s": 0.3727,
+ "runs": [
+  {
+   "file": "arith/Vuln_CreditLine.sol",
+   "seed": 0,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 18.446744073709553,
+   "victim_loss_usd": 0.0,
+   "sequences": 312,
+   "txs": 946,
+   "seconds": 12.305,
+   "corpus": 86,
+   "coverage": 133,
+   "o1_time_hits": 0,
+   "trace": [
+    "agent: target.depositCollateral(18446744073709551617)",
+    "agent: target.borrow(balance(WETH, target))",
+    "agent: target.repay(view:9b6c56ec(self))",
+    "agent: target.withdrawCollateral(<số lượng vừa dùng>)"
+   ],
+   "functions": [
+    "depositCollateral",
+    "borrow",
+    "repay",
+    "withdrawCollateral"
+   ],
+   "o1_time_example": [],
+   "mode": "G_seq",
+   "static_seconds": 0.37,
+   "cov_curve": [
+    [
+     1,
+     8
+    ],
+    [
+     10,
+     37
+    ],
+    [
+     25,
+     61
+    ],
+    [
+     50,
+     74
+    ],
+    [
+     100,
+     89
+    ],
+    [
+     250,
+     125
+    ]
+   ]
+  },
+  {
+   "file": "arith/Vuln_CreditLine.sol",
+   "seed": 1,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 11098,
+   "seconds": 170.234,
+   "corpus": 144,
+   "coverage": 199,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "G_seq",
+   "static_seconds": 0.37,
+   "cov_curve": [
+    [
+     1,
+     8
+    ],
+    [
+     10,
+     38
+    ],
+    [
+     25,
+     63
+    ],
+    [
+     50,
+     76
+    ],
+    [
+     100,
+     93
+    ],
+    [
+     250,
+     120
+    ],
+    [
+     500,
+     150
+    ],
+    [
+     1000,
+     185
+    ],
+    [
+     1500,
+     195
+    ],
+    [
+     2000,
+     197
+    ],
+    [
+     2500,
+     197
+    ],
+    [
+     3000,
+     199
+    ]
+   ]
+  },
+  {
+   "file": "arith/Vuln_CreditLine.sol",
+   "seed": 2,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 11665,
+   "seconds": 150.073,
+   "corpus": 138,
+   "coverage": 198,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "G_seq",
+   "static_seconds": 0.37,
+   "cov_curve": [
+    [
+     1,
+     8
+    ],
+    [
+     10,
+     31
+    ],
+    [
+     25,
+     57
+    ],
+    [
+     50,
+     71
+    ],
+    [
+     100,
+     95
+    ],
+    [
+     250,
+     134
+    ],
+    [
+     500,
+     161
+    ],
+    [
+     1000,
+     181
+    ],
+    [
+     1500,
+     192
+    ],
+    [
+     2000,
+     196
+    ],
+    [
+     2500,
+     198
+    ],
+    [
+     3000,
+     198
+    ]
+   ]
+  },
+  {
+   "file": "arith/Vuln_CreditLine.sol",
+   "seed": 3,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 11512,
+   "seconds": 133.363,
+   "corpus": 142,
+   "coverage": 199,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "G_seq",
+   "static_seconds": 0.37,
+   "cov_curve": [
+    [
+     1,
+     8
+    ],
+    [
+     10,
+     33
+    ],
+    [
+     25,
+     58
+    ],
+    [
+     50,
+     76
+    ],
+    [
+     100,
+     96
+    ],
+    [
+     250,
+     130
+    ],
+    [
+     500,
+     160
+    ],
+    [
+     1000,
+     183
+    ],
+    [
+     1500,
+     191
+    ],
+    [
+     2000,
+     195
+    ],
+    [
+     2500,
+     197
+    ],
+    [
+     3000,
+     199
+    ]
+   ]
+  },
+  {
+   "file": "arith/Vuln_CreditLine.sol",
+   "seed": 4,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 11650,
+   "seconds": 88.869,
+   "corpus": 146,
+   "coverage": 197,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "G_seq",
+   "static_seconds": 0.37,
+   "cov_curve": [
+    [
+     1,
+     8
+    ],
+    [
+     10,
+     31
+    ],
+    [
+     25,
+     49
+    ],
+    [
+     50,
+     73
+    ],
+    [
+     100,
+     97
+    ],
+    [
+     250,
+     134
+    ],
+    [
+     500,
+     157
+    ],
+    [
+     1000,
+     178
+    ],
+    [
+     1500,
+     184
+    ],
+    [
+     2000,
+     193
+    ],
+    [
+     2500,
+     197
+    ],
+    [
+     3000,
+     197
+    ]
+   ]
+  }
+ ]
+}

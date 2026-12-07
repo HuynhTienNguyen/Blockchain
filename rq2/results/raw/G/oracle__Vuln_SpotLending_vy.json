@@ -1,0 +1,205 @@
+{
+ "file": "oracle/Vuln_SpotLending.vy",
+ "vulnerable": true,
+ "mode": "G",
+ "static_s": 0.7652,
+ "runs": [
+  {
+   "file": "oracle/Vuln_SpotLending.vy",
+   "seed": 0,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 165287.71563717307,
+   "victim_loss_usd": 0.0,
+   "sequences": 36,
+   "txs": 90,
+   "seconds": 1.098,
+   "corpus": 17,
+   "coverage": 34,
+   "o1_time_hits": 0,
+   "trace": [
+    "attacker: amm.swap(USDC, balance(USDC, self)*1/4)",
+    "agent: target.depositCollateral(balance(WETH, self))",
+    "agent: target.borrow(view:97a9d457(self))"
+   ],
+   "functions": [
+    "depositCollateral",
+    "borrow"
+   ],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.7625,
+   "cov_curve": [
+    [
+     1,
+     2
+    ],
+    [
+     10,
+     19
+    ],
+    [
+     25,
+     29
+    ]
+   ]
+  },
+  {
+   "file": "oracle/Vuln_SpotLending.vy",
+   "seed": 1,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 119040.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 18,
+   "txs": 41,
+   "seconds": 0.463,
+   "corpus": 9,
+   "coverage": 23,
+   "o1_time_hits": 0,
+   "trace": [
+    "attacker: amm.swap(USDC, 200,000e18)",
+    "attacker: target.depositCollateral(balance(WETH, self))",
+    "attacker: target.borrow(view:97a9d457(self))"
+   ],
+   "functions": [
+    "depositCollateral",
+    "borrow"
+   ],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.7625,
+   "cov_curve": [
+    [
+     1,
+     2
+    ],
+    [
+     10,
+     20
+    ]
+   ]
+  },
+  {
+   "file": "oracle/Vuln_SpotLending.vy",
+   "seed": 2,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 119040.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 31,
+   "txs": 75,
+   "seconds": 0.79,
+   "corpus": 15,
+   "coverage": 36,
+   "o1_time_hits": 0,
+   "trace": [
+    "attacker: amm.swap(USDC, 200,000e18)",
+    "attacker: target.depositCollateral(balance(WETH, self))",
+    "attacker: target.borrow(view:97a9d457(self))"
+   ],
+   "functions": [
+    "depositCollateral",
+    "borrow"
+   ],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.7625,
+   "cov_curve": [
+    [
+     1,
+     2
+    ],
+    [
+     10,
+     21
+    ],
+    [
+     25,
+     32
+    ]
+   ]
+  },
+  {
+   "file": "oracle/Vuln_SpotLending.vy",
+   "seed": 3,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 119040.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 22,
+   "txs": 50,
+   "seconds": 0.557,
+   "corpus": 11,
+   "coverage": 28,
+   "o1_time_hits": 0,
+   "trace": [
+    "attacker: amm.swap(USDC, 200,000e18)",
+    "attacker: target.depositCollateral(balance(WETH, self))",
+    "attacker: target.borrow(view:97a9d457(self))"
+   ],
+   "functions": [
+    "depositCollateral",
+    "borrow"
+   ],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.7625,
+   "cov_curve": [
+    [
+     1,
+     2
+    ],
+    [
+     10,
+     21
+    ]
+   ]
+  },
+  {
+   "file": "oracle/Vuln_SpotLending.vy",
+   "seed": 4,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 19640.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 32,
+   "txs": 73,
+   "seconds": 0.761,
+   "corpus": 10,
+   "coverage": 26,
+   "o1_time_hits": 0,
+   "trace": [
+    "attacker: amm.swap(USDC, 100,000e18)",
+    "attacker: target.depositCollateral(balance(WETH, self))",
+    "attacker: target.borrow(view:97a9d457(self))"
+   ],
+   "functions": [
+    "depositCollateral",
+    "borrow"
+   ],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.7625,
+   "cov_curve": [
+    [
+     1,
+     2
+    ],
+    [
+     10,
+     15
+    ],
+    [
+     25,
+     24
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,166 @@
+{
+  "contract": "Fixed_Treasury",
+  "lang": "vyper",
+  "path": "D:\\BT\\IS355_DoAn\\dataset\\dev\\access\\Fixed_Treasury.vy",
+  "facts": {
+    "name": "Fixed_Treasury",
+    "lang": "vyper",
+    "path": "D:\\BT\\IS355_DoAn\\dataset\\dev\\access\\Fixed_Treasury.vy",
+    "state_vars": {
+      "token": "IERC20",
+      "owner": "address"
+    },
+    "functions": [
+      {
+        "name": "__init__",
+        "visibility": "deploy",
+        "mutability": "nonpayable",
+        "params": [
+          [
+            "_token",
+            "IERC20"
+          ]
+        ],
+        "reads": [],
+        "writes": [
+          {
+            "var": "token",
+            "order": 1,
+            "line": 24,
+            "op": "=",
+            "uses": [
+              "_token"
+            ]
+          },
+          {
+            "var": "owner",
+            "order": 3,
+            "line": 25,
+            "op": "=",
+            "uses": []
+          }
+        ],
+        "calls": [],
+        "sender_checks": [],
+        "auth_vars": [],
+        "param_derived": [
+          "_token"
+        ],
+        "env_reads": [],
+        "arithmetic": [],
+        "nonreentrant": false,
+        "internal_calls": [],
+        "local_copies": {},
+        "line_start": 23,
+        "line_end": 25
+      },
+      {
+        "name": "setOwner",
+        "visibility": "external",
+        "mutability": "nonpayable",
+        "params": [
+          [
+            "_newOwner",
+            "address"
+          ]
+        ],
+        "reads": [
+          "owner"
+        ],
+        "writes": [
+          {
+            "var": "owner",
+            "order": 5,
+            "line": 33,
+            "op": "=",
+            "uses": [
+              "_newOwner"
+            ]
+          }
+        ],
+        "calls": [],
+        "sender_checks": [
+          "owner"
+        ],
+        "auth_vars": [
+          "owner"
+        ],
+        "param_derived": [
+          "_newOwner"
+        ],
+        "env_reads": [],
+        "arithmetic": [],
+        "nonreentrant": false,
+        "internal_calls": [],
+        "local_copies": {},
+        "line_start": 29,
+        "line_end": 33
+      },
+      {
+        "name": "withdrawAll",
+        "visibility": "external",
+        "mutability": "nonpayable",
+        "params": [
+          [
+            "_to",
+            "address"
+          ]
+        ],
+        "reads": [
+          "owner",
+          "token"
+        ],
+        "writes": [],
+        "calls": [
+          {
+            "target": "self.token",
+            "function": "balanceOf",
+            "kind": "staticcall",
+            "sends_value": false,
+            "checked": true,
+            "order": 2,
+            "line": 40,
+            "args": [
+              "self"
+            ],
+            "low_level": false
+          },
+          {
+            "target": "self.token",
+            "function": "transfer",
+            "kind": "call",
+            "sends_value": false,
+            "checked": true,
+            "order": 4,
+            "line": 41,
+            "args": [
+              "_to",
+              "amount"
+            ],
+            "low_level": false
+          }
+        ],
+        "sender_checks": [
+          "owner"
+        ],
+        "auth_vars": [
+          "owner"
+        ],
+        "param_derived": [
+          "_to"
+        ],
+        "env_reads": [],
+        "arithmetic": [],
+        "nonreentrant": false,
+        "internal_calls": [],
+        "local_copies": {},
+        "line_start": 37,
+        "line_end": 42
+      }
+    ],
+    "compiler": "vyper-0.4.3",
+    "struct_with_mapping": []
+  },
+  "findings": [],
+  "elapsed_s": 0.2923381000000518
+}

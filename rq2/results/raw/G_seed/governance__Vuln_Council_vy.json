@@ -1,0 +1,221 @@
+{
+ "file": "governance/Vuln_Council.vy",
+ "vulnerable": true,
+ "mode": "G_seed",
+ "static_s": 0.9623,
+ "runs": [
+  {
+   "file": "governance/Vuln_Council.vy",
+   "seed": 0,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 100000.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 69,
+   "txs": 322,
+   "seconds": 1.846,
+   "corpus": 16,
+   "coverage": 43,
+   "o1_time_hits": 0,
+   "trace": [
+    "agent: target.propose(self, balance(USDC, target))",
+    "attacker: target.execute(0)"
+   ],
+   "functions": [
+    "propose",
+    "execute"
+   ],
+   "o1_time_example": [],
+   "mode": "G_seed",
+   "static_seconds": 0.9528,
+   "cov_curve": [
+    [
+     1,
+     8
+    ],
+    [
+     10,
+     25
+    ],
+    [
+     25,
+     28
+    ],
+    [
+     50,
+     36
+    ]
+   ]
+  },
+  {
+   "file": "governance/Vuln_Council.vy",
+   "seed": 1,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 100000.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 105,
+   "txs": 437,
+   "seconds": 2.853,
+   "corpus": 25,
+   "coverage": 50,
+   "o1_time_hits": 0,
+   "trace": [
+    "agent: target.propose(attacker, balance(USDC, target))",
+    "agent: target.execute(0)"
+   ],
+   "functions": [
+    "propose",
+    "execute"
+   ],
+   "o1_time_example": [],
+   "mode": "G_seed",
+   "static_seconds": 0.9528,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     21
+    ],
+    [
+     25,
+     25
+    ],
+    [
+     50,
+     39
+    ],
+    [
+     100,
+     49
+    ]
+   ]
+  },
+  {
+   "file": "governance/Vuln_Council.vy",
+   "seed": 2,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 2e-18,
+   "victim_loss_usd": 0.0,
+   "sequences": 18,
+   "txs": 48,
+   "seconds": 0.324,
+   "corpus": 6,
+   "coverage": 21,
+   "o1_time_hits": 0,
+   "trace": [
+    "attacker: target.propose(self, view:42cde4e8())",
+    "agent: target.execute(0)  ⟲ khi nhận ETH gọi lại target.queue(1) ×3"
+   ],
+   "functions": [
+    "propose",
+    "execute",
+    "queue"
+   ],
+   "o1_time_example": [],
+   "mode": "G_seed",
+   "static_seconds": 0.9528,
+   "cov_curve": [
+    [
+     1,
+     2
+    ],
+    [
+     10,
+     20
+    ]
+   ]
+  },
+  {
+   "file": "governance/Vuln_Council.vy",
+   "seed": 3,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 50000.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 39,
+   "txs": 185,
+   "seconds": 1.025,
+   "corpus": 15,
+   "coverage": 34,
+   "o1_time_hits": 0,
+   "trace": [
+    "attacker: target.propose(agent, 50,000e18)",
+    "attacker: target.execute(0)"
+   ],
+   "functions": [
+    "propose",
+    "execute"
+   ],
+   "o1_time_example": [],
+   "mode": "G_seed",
+   "static_seconds": 0.9528,
+   "cov_curve": [
+    [
+     1,
+     2
+    ],
+    [
+     10,
+     20
+    ],
+    [
+     25,
+     30
+    ]
+   ]
+  },
+  {
+   "file": "governance/Vuln_Council.vy",
+   "seed": 4,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 100.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 50,
+   "txs": 182,
+   "seconds": 1.573,
+   "corpus": 20,
+   "coverage": 40,
+   "o1_time_hits": 0,
+   "trace": [
+    "agent: target.propose(self, balance(ETH, self))  ⟲ khi nhận ETH gọi lại target.propose(self, balance(ETH, self)) ×3",
+    "sybil: target.execute(0)"
+   ],
+   "functions": [
+    "propose",
+    "execute"
+   ],
+   "o1_time_example": [],
+   "mode": "G_seed",
+   "static_seconds": 0.9528,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     20
+    ],
+    [
+     25,
+     29
+    ],
+    [
+     50,
+     43
+    ]
+   ]
+  }
+ ]
+}

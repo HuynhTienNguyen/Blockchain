@@ -1,0 +1,162 @@
+{
+ "file": "access/Vuln_Treasury.sol",
+ "vulnerable": true,
+ "mode": "G_seed",
+ "static_s": 0.2831,
+ "runs": [
+  {
+   "file": "access/Vuln_Treasury.sol",
+   "seed": 0,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O2",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 100000.0,
+   "sequences": 1,
+   "txs": 2,
+   "seconds": 0.062,
+   "corpus": 0,
+   "coverage": 0,
+   "o1_time_hits": 0,
+   "trace": [
+    "agent: target.setOwner(self)"
+   ],
+   "functions": [
+    "setOwner"
+   ],
+   "o1_time_example": [],
+   "mode": "G_seed",
+   "static_seconds": 0.2811,
+   "cov_curve": [
+    [
+     1,
+     4
+    ]
+   ]
+  },
+  {
+   "file": "access/Vuln_Treasury.sol",
+   "seed": 1,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O2",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 100000.0,
+   "sequences": 10,
+   "txs": 29,
+   "seconds": 0.184,
+   "corpus": 3,
+   "coverage": 8,
+   "o1_time_hits": 0,
+   "trace": [
+    "agent: target.setOwner(attacker)"
+   ],
+   "functions": [
+    "setOwner"
+   ],
+   "o1_time_example": [],
+   "mode": "G_seed",
+   "static_seconds": 0.2811,
+   "cov_curve": [
+    [
+     1,
+     3
+    ],
+    [
+     10,
+     11
+    ]
+   ]
+  },
+  {
+   "file": "access/Vuln_Treasury.sol",
+   "seed": 2,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O2",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 100000.0,
+   "sequences": 1,
+   "txs": 1,
+   "seconds": 0.023,
+   "corpus": 0,
+   "coverage": 0,
+   "o1_time_hits": 0,
+   "trace": [
+    "sybil: target.setOwner(agent)"
+   ],
+   "functions": [
+    "setOwner"
+   ],
+   "o1_time_example": [],
+   "mode": "G_seed",
+   "static_seconds": 0.2811,
+   "cov_curve": [
+    [
+     1,
+     2
+    ]
+   ]
+  },
+  {
+   "file": "access/Vuln_Treasury.sol",
+   "seed": 3,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O2",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 100000.0,
+   "sequences": 1,
+   "txs": 2,
+   "seconds": 0.038,
+   "corpus": 0,
+   "coverage": 0,
+   "o1_time_hits": 0,
+   "trace": [
+    "agent: target.setOwner(zero)"
+   ],
+   "functions": [
+    "setOwner"
+   ],
+   "o1_time_example": [],
+   "mode": "G_seed",
+   "static_seconds": 0.2811,
+   "cov_curve": [
+    [
+     1,
+     4
+    ]
+   ]
+  },
+  {
+   "file": "access/Vuln_Treasury.sol",
+   "seed": 4,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O2",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 100000.0,
+   "sequences": 2,
+   "txs": 5,
+   "seconds": 0.065,
+   "corpus": 1,
+   "coverage": 2,
+   "o1_time_hits": 0,
+   "trace": [
+    "attacker: target.setOwner(agent)"
+   ],
+   "functions": [
+    "setOwner"
+   ],
+   "o1_time_example": [],
+   "mode": "G_seed",
+   "static_seconds": 0.2811,
+   "cov_curve": [
+    [
+     1,
+     2
+    ]
+   ]
+  }
+ ]
+}

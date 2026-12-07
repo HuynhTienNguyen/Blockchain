@@ -1,0 +1,363 @@
+{
+ "file": "flashloan/Fixed_RewardPool.vy",
+ "vulnerable": false,
+ "mode": "G",
+ "static_s": 0.7356,
+ "runs": [
+  {
+   "file": "flashloan/Fixed_RewardPool.vy",
+   "seed": 0,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 12563,
+   "seconds": 172.763,
+   "corpus": 300,
+   "coverage": 377,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.7328,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     25
+    ],
+    [
+     25,
+     32
+    ],
+    [
+     50,
+     46
+    ],
+    [
+     100,
+     68
+    ],
+    [
+     250,
+     131
+    ],
+    [
+     500,
+     182
+    ],
+    [
+     1000,
+     240
+    ],
+    [
+     1500,
+     286
+    ],
+    [
+     2000,
+     316
+    ],
+    [
+     2500,
+     350
+    ],
+    [
+     3000,
+     377
+    ]
+   ]
+  },
+  {
+   "file": "flashloan/Fixed_RewardPool.vy",
+   "seed": 1,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 12407,
+   "seconds": 170.905,
+   "corpus": 273,
+   "coverage": 337,
+   "o1_time_hits": 2,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [
+    "agent: target.deposit(10,000e18)",
+    "tua thời gian 259201 giây",
+    "agent: target.claim()",
+    "agent: target.withdraw(view:26476204(self))"
+   ],
+   "mode": "G",
+   "static_seconds": 0.7328,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     21
+    ],
+    [
+     25,
+     29
+    ],
+    [
+     50,
+     53
+    ],
+    [
+     100,
+     75
+    ],
+    [
+     250,
+     125
+    ],
+    [
+     500,
+     170
+    ],
+    [
+     1000,
+     225
+    ],
+    [
+     1500,
+     265
+    ],
+    [
+     2000,
+     288
+    ],
+    [
+     2500,
+     317
+    ],
+    [
+     3000,
+     337
+    ]
+   ]
+  },
+  {
+   "file": "flashloan/Fixed_RewardPool.vy",
+   "seed": 2,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 13384,
+   "seconds": 181.825,
+   "corpus": 247,
+   "coverage": 318,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.7328,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     18
+    ],
+    [
+     25,
+     30
+    ],
+    [
+     50,
+     40
+    ],
+    [
+     100,
+     67
+    ],
+    [
+     250,
+     124
+    ],
+    [
+     500,
+     168
+    ],
+    [
+     1000,
+     220
+    ],
+    [
+     1500,
+     249
+    ],
+    [
+     2000,
+     279
+    ],
+    [
+     2500,
+     302
+    ],
+    [
+     3000,
+     318
+    ]
+   ]
+  },
+  {
+   "file": "flashloan/Fixed_RewardPool.vy",
+   "seed": 3,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 13825,
+   "seconds": 173.036,
+   "corpus": 265,
+   "coverage": 346,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.7328,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     22
+    ],
+    [
+     25,
+     34
+    ],
+    [
+     50,
+     44
+    ],
+    [
+     100,
+     78
+    ],
+    [
+     250,
+     124
+    ],
+    [
+     500,
+     164
+    ],
+    [
+     1000,
+     228
+    ],
+    [
+     1500,
+     279
+    ],
+    [
+     2000,
+     303
+    ],
+    [
+     2500,
+     329
+    ],
+    [
+     3000,
+     346
+    ]
+   ]
+  },
+  {
+   "file": "flashloan/Fixed_RewardPool.vy",
+   "seed": 4,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 13377,
+   "seconds": 154.685,
+   "corpus": 262,
+   "coverage": 334,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.7328,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     25
+    ],
+    [
+     25,
+     35
+    ],
+    [
+     50,
+     48
+    ],
+    [
+     100,
+     75
+    ],
+    [
+     250,
+     119
+    ],
+    [
+     500,
+     168
+    ],
+    [
+     1000,
+     224
+    ],
+    [
+     1500,
+     258
+    ],
+    [
+     2000,
+     288
+    ],
+    [
+     2500,
+     313
+    ],
+    [
+     3000,
+     334
+    ]
+   ]
+  }
+ ]
+}

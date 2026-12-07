@@ -1,0 +1,347 @@
+{
+ "file": "oracle/Fixed_FeedLending.vy",
+ "vulnerable": false,
+ "mode": "G",
+ "static_s": 0.559,
+ "runs": [
+  {
+   "file": "oracle/Fixed_FeedLending.vy",
+   "seed": 0,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 30000.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 1647,
+   "txs": 5938,
+   "seconds": 52.077,
+   "corpus": 90,
+   "coverage": 122,
+   "o1_time_hits": 0,
+   "trace": [
+    "agent: target.depositCollateral(balance(WETH, self))",
+    "agent: target.borrow(view:97a9d457(self))",
+    "oracle ngừng cập nhật, 1 ngày sau giá WETH giảm 50%"
+   ],
+   "functions": [
+    "depositCollateral",
+    "borrow"
+   ],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.5537,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     21
+    ],
+    [
+     25,
+     29
+    ],
+    [
+     50,
+     42
+    ],
+    [
+     100,
+     53
+    ],
+    [
+     250,
+     74
+    ],
+    [
+     500,
+     92
+    ],
+    [
+     1000,
+     108
+    ],
+    [
+     1500,
+     119
+    ]
+   ]
+  },
+  {
+   "file": "oracle/Fixed_FeedLending.vy",
+   "seed": 1,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 10636,
+   "seconds": 98.987,
+   "corpus": 97,
+   "coverage": 129,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.5537,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     18
+    ],
+    [
+     25,
+     28
+    ],
+    [
+     50,
+     37
+    ],
+    [
+     100,
+     59
+    ],
+    [
+     250,
+     77
+    ],
+    [
+     500,
+     100
+    ],
+    [
+     1000,
+     107
+    ],
+    [
+     1500,
+     114
+    ],
+    [
+     2000,
+     121
+    ],
+    [
+     2500,
+     125
+    ],
+    [
+     3000,
+     129
+    ]
+   ]
+  },
+  {
+   "file": "oracle/Fixed_FeedLending.vy",
+   "seed": 2,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 30000.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 1274,
+   "txs": 4566,
+   "seconds": 41.433,
+   "corpus": 85,
+   "coverage": 120,
+   "o1_time_hits": 0,
+   "trace": [
+    "agent: target.depositCollateral(balance(WETH, self))",
+    "agent: target.borrow(view:97a9d457(self))  ⟲ khi nhận ETH gọi lại target.depositCollateral(500,000e18) ×3",
+    "oracle ngừng cập nhật, 1 ngày sau giá WETH giảm 50%"
+   ],
+   "functions": [
+    "depositCollateral",
+    "borrow"
+   ],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.5537,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     18
+    ],
+    [
+     25,
+     26
+    ],
+    [
+     50,
+     35
+    ],
+    [
+     100,
+     44
+    ],
+    [
+     250,
+     77
+    ],
+    [
+     500,
+     88
+    ],
+    [
+     1000,
+     109
+    ]
+   ]
+  },
+  {
+   "file": "oracle/Fixed_FeedLending.vy",
+   "seed": 3,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 30000.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 2988,
+   "txs": 10440,
+   "seconds": 84.283,
+   "corpus": 95,
+   "coverage": 129,
+   "o1_time_hits": 0,
+   "trace": [
+    "agent: target.depositCollateral(balance(WETH, self))",
+    "agent: target.borrow(view:97a9d457(self))",
+    "oracle ngừng cập nhật, 1 ngày sau giá WETH giảm 50%"
+   ],
+   "functions": [
+    "depositCollateral",
+    "borrow"
+   ],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.5537,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     15
+    ],
+    [
+     25,
+     21
+    ],
+    [
+     50,
+     35
+    ],
+    [
+     100,
+     47
+    ],
+    [
+     250,
+     79
+    ],
+    [
+     500,
+     96
+    ],
+    [
+     1000,
+     108
+    ],
+    [
+     1500,
+     118
+    ],
+    [
+     2000,
+     121
+    ],
+    [
+     2500,
+     128
+    ]
+   ]
+  },
+  {
+   "file": "oracle/Fixed_FeedLending.vy",
+   "seed": 4,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 10415,
+   "seconds": 81.363,
+   "corpus": 95,
+   "coverage": 131,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.5537,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     19
+    ],
+    [
+     25,
+     26
+    ],
+    [
+     50,
+     35
+    ],
+    [
+     100,
+     54
+    ],
+    [
+     250,
+     72
+    ],
+    [
+     500,
+     92
+    ],
+    [
+     1000,
+     114
+    ],
+    [
+     1500,
+     123
+    ],
+    [
+     2000,
+     129
+    ],
+    [
+     2500,
+     129
+    ],
+    [
+     3000,
+     131
+    ]
+   ]
+  }
+ ]
+}

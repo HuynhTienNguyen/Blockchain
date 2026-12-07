@@ -1,0 +1,327 @@
+{
+ "file": "flashloan/Vuln_RewardPool.vy",
+ "vulnerable": true,
+ "mode": "G_seq",
+ "static_s": 0.405,
+ "runs": [
+  {
+   "file": "flashloan/Vuln_RewardPool.vy",
+   "seed": 0,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 909.0909090909091,
+   "victim_loss_usd": -9090.90909090909,
+   "sequences": 2633,
+   "txs": 10321,
+   "seconds": 133.14,
+   "corpus": 284,
+   "coverage": 356,
+   "o1_time_hits": 0,
+   "trace": [
+    "attacker: target.deposit(balance(ETH, self))",
+    "attacker: target.claim()",
+    "attacker: target.withdraw(1,000e18)"
+   ],
+   "functions": [
+    "deposit",
+    "claim",
+    "withdraw"
+   ],
+   "o1_time_example": [],
+   "mode": "G_seq",
+   "static_seconds": 0.4013,
+   "cov_curve": [
+    [
+     1,
+     1
+    ],
+    [
+     10,
+     26
+    ],
+    [
+     25,
+     47
+    ],
+    [
+     50,
+     70
+    ],
+    [
+     100,
+     95
+    ],
+    [
+     250,
+     147
+    ],
+    [
+     500,
+     192
+    ],
+    [
+     1000,
+     252
+    ],
+    [
+     1500,
+     289
+    ],
+    [
+     2000,
+     322
+    ],
+    [
+     2500,
+     350
+    ]
+   ]
+  },
+  {
+   "file": "flashloan/Vuln_RewardPool.vy",
+   "seed": 1,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 9090.90909090909,
+   "victim_loss_usd": -909.0909090909091,
+   "sequences": 418,
+   "txs": 1477,
+   "seconds": 15.33,
+   "corpus": 110,
+   "coverage": 173,
+   "o1_time_hits": 0,
+   "trace": [
+    "agent: target.deposit(balance(USDC, self))",
+    "agent: target.claim()",
+    "agent: target.withdraw(view:26476204(self))"
+   ],
+   "functions": [
+    "deposit",
+    "claim",
+    "withdraw"
+   ],
+   "o1_time_example": [],
+   "mode": "G_seq",
+   "static_seconds": 0.4013,
+   "cov_curve": [
+    [
+     1,
+     1
+    ],
+    [
+     10,
+     31
+    ],
+    [
+     25,
+     44
+    ],
+    [
+     50,
+     56
+    ],
+    [
+     100,
+     89
+    ],
+    [
+     250,
+     139
+    ]
+   ]
+  },
+  {
+   "file": "flashloan/Vuln_RewardPool.vy",
+   "seed": 2,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 9090.819090909092,
+   "victim_loss_usd": -909.0909090909091,
+   "sequences": 906,
+   "txs": 3378,
+   "seconds": 37.429,
+   "corpus": 175,
+   "coverage": 244,
+   "o1_time_hits": 0,
+   "trace": [
+    "agent: target.deposit(balance(USDC, self))",
+    "agent: target.claim()",
+    "agent vay chớp nhoáng balance(ETH, self): [agent: target.withdraw(100,000e18); agent: target.fundRewards(MAX)]"
+   ],
+   "functions": [
+    "deposit",
+    "claim",
+    "withdraw",
+    "fundRewards"
+   ],
+   "o1_time_example": [],
+   "mode": "G_seq",
+   "static_seconds": 0.4013,
+   "cov_curve": [
+    [
+     1,
+     1
+    ],
+    [
+     10,
+     23
+    ],
+    [
+     25,
+     47
+    ],
+    [
+     50,
+     63
+    ],
+    [
+     100,
+     82
+    ],
+    [
+     250,
+     130
+    ],
+    [
+     500,
+     191
+    ]
+   ]
+  },
+  {
+   "file": "flashloan/Vuln_RewardPool.vy",
+   "seed": 3,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 4991.0,
+   "victim_loss_usd": -5000.0,
+   "sequences": 1363,
+   "txs": 5014,
+   "seconds": 59.994,
+   "corpus": 193,
+   "coverage": 266,
+   "o1_time_hits": 0,
+   "trace": [
+    "agent: target.deposit(10,000e18)",
+    "agent vay chớp nhoáng <số lượng vừa dùng>: [agent: target.claim(); agent: target.claim()]",
+    "agent: target.withdraw(<số lượng vừa dùng>)"
+   ],
+   "functions": [
+    "deposit",
+    "claim",
+    "withdraw"
+   ],
+   "o1_time_example": [],
+   "mode": "G_seq",
+   "static_seconds": 0.4013,
+   "cov_curve": [
+    [
+     1,
+     1
+    ],
+    [
+     10,
+     26
+    ],
+    [
+     25,
+     45
+    ],
+    [
+     50,
+     63
+    ],
+    [
+     100,
+     80
+    ],
+    [
+     250,
+     135
+    ],
+    [
+     500,
+     193
+    ],
+    [
+     1000,
+     239
+    ]
+   ]
+  },
+  {
+   "file": "flashloan/Vuln_RewardPool.vy",
+   "seed": 4,
+   "budget": 3000,
+   "found": false,
+   "oracle": "",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 3000,
+   "txs": 12021,
+   "seconds": 131.683,
+   "corpus": 296,
+   "coverage": 362,
+   "o1_time_hits": 0,
+   "trace": [],
+   "functions": [],
+   "o1_time_example": [],
+   "mode": "G_seq",
+   "static_seconds": 0.4013,
+   "cov_curve": [
+    [
+     1,
+     1
+    ],
+    [
+     10,
+     26
+    ],
+    [
+     25,
+     39
+    ],
+    [
+     50,
+     56
+    ],
+    [
+     100,
+     83
+    ],
+    [
+     250,
+     135
+    ],
+    [
+     500,
+     177
+    ],
+    [
+     1000,
+     246
+    ],
+    [
+     1500,
+     289
+    ],
+    [
+     2000,
+     313
+    ],
+    [
+     2500,
+     331
+    ],
+    [
+     3000,
+     362
+    ]
+   ]
+  }
+ ]
+}

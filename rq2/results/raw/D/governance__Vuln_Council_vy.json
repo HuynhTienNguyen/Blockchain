@@ -1,0 +1,260 @@
+{
+ "file": "governance/Vuln_Council.vy",
+ "vulnerable": true,
+ "mode": "D",
+ "static_s": 0.0,
+ "runs": [
+  {
+   "file": "governance/Vuln_Council.vy",
+   "seed": 0,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 1000.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 380,
+   "txs": 1799,
+   "seconds": 12.4,
+   "corpus": 46,
+   "coverage": 73,
+   "o1_time_hits": 1,
+   "trace": [
+    "agent: target.propose(sybil, 1,000e18)",
+    "sybil: target.execute(balance(ETH, self))"
+   ],
+   "functions": [
+    "propose",
+    "execute"
+   ],
+   "o1_time_example": [
+    "agent: target.propose(sybil, 1,000e18)",
+    "agent: target.execute(0)",
+    "tua thời gian 86400 giây"
+   ],
+   "mode": "D",
+   "static_seconds": 0.0,
+   "cov_curve": [
+    [
+     1,
+     6
+    ],
+    [
+     10,
+     17
+    ],
+    [
+     25,
+     28
+    ],
+    [
+     50,
+     35
+    ],
+    [
+     100,
+     50
+    ],
+    [
+     250,
+     65
+    ]
+   ]
+  },
+  {
+   "file": "governance/Vuln_Council.vy",
+   "seed": 1,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 50000.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 321,
+   "txs": 1332,
+   "seconds": 8.058,
+   "corpus": 45,
+   "coverage": 79,
+   "o1_time_hits": 0,
+   "trace": [
+    "attacker: target.propose(agent, balance(USDC, target)*1/2)",
+    "attacker: target.execute(balance(ETH, target))"
+   ],
+   "functions": [
+    "propose",
+    "execute"
+   ],
+   "o1_time_example": [],
+   "mode": "D",
+   "static_seconds": 0.0,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     8
+    ],
+    [
+     25,
+     18
+    ],
+    [
+     50,
+     37
+    ],
+    [
+     100,
+     50
+    ],
+    [
+     250,
+     77
+    ]
+   ]
+  },
+  {
+   "file": "governance/Vuln_Council.vy",
+   "seed": 2,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 1000.0,
+   "victim_loss_usd": 0.0,
+   "sequences": 226,
+   "txs": 954,
+   "seconds": 5.845,
+   "corpus": 39,
+   "coverage": 65,
+   "o1_time_hits": 0,
+   "trace": [
+    "sybil: target.propose(self, 1,000e18)",
+    "agent: target.execute(<số lượng vừa dùng>)  ⟲ khi nhận ETH gọi lại target.execute(<số lượng vừa dùng>) ×3"
+   ],
+   "functions": [
+    "propose",
+    "execute"
+   ],
+   "o1_time_example": [],
+   "mode": "D",
+   "static_seconds": 0.0,
+   "cov_curve": [
+    [
+     1,
+     2
+    ],
+    [
+     10,
+     23
+    ],
+    [
+     25,
+     31
+    ],
+    [
+     50,
+     39
+    ],
+    [
+     100,
+     55
+    ]
+   ]
+  },
+  {
+   "file": "governance/Vuln_Council.vy",
+   "seed": 3,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 1e-18,
+   "victim_loss_usd": 0.0,
+   "sequences": 202,
+   "txs": 948,
+   "seconds": 5.587,
+   "corpus": 34,
+   "coverage": 60,
+   "o1_time_hits": 0,
+   "trace": [
+    "agent: target.propose(sybil, 1)",
+    "sybil: target.execute(balance(ETH, self))"
+   ],
+   "functions": [
+    "propose",
+    "execute"
+   ],
+   "o1_time_example": [],
+   "mode": "D",
+   "static_seconds": 0.0,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     15
+    ],
+    [
+     25,
+     25
+    ],
+    [
+     50,
+     35
+    ],
+    [
+     100,
+     53
+    ]
+   ]
+  },
+  {
+   "file": "governance/Vuln_Council.vy",
+   "seed": 4,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 3e-18,
+   "victim_loss_usd": 0.0,
+   "sequences": 107,
+   "txs": 458,
+   "seconds": 2.912,
+   "corpus": 25,
+   "coverage": 50,
+   "o1_time_hits": 0,
+   "trace": [
+    "sybil: target.propose(agent, 3)",
+    "sybil: target.execute(<số lượng vừa dùng>)"
+   ],
+   "functions": [
+    "propose",
+    "execute"
+   ],
+   "o1_time_example": [],
+   "mode": "D",
+   "static_seconds": 0.0,
+   "cov_curve": [
+    [
+     1,
+     4
+    ],
+    [
+     10,
+     25
+    ],
+    [
+     25,
+     31
+    ],
+    [
+     50,
+     40
+    ],
+    [
+     100,
+     49
+    ]
+   ]
+  }
+ ]
+}

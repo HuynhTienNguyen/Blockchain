@@ -1,0 +1,159 @@
+{
+ "file": "composability/Vuln_FeeVault.vy",
+ "vulnerable": true,
+ "mode": "D",
+ "static_s": 0.0,
+ "runs": [
+  {
+   "file": "composability/Vuln_FeeVault.vy",
+   "seed": 0,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O2",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 10000.0,
+   "sequences": 1,
+   "txs": 3,
+   "seconds": 0.118,
+   "corpus": 0,
+   "coverage": 0,
+   "o1_time_hits": 0,
+   "trace": [
+    "agent: target.deposit(view:70a08231(victim)*1/2)"
+   ],
+   "functions": [
+    "deposit"
+   ],
+   "o1_time_example": [],
+   "mode": "D",
+   "static_seconds": 0.0,
+   "cov_curve": [
+    [
+     1,
+     5
+    ]
+   ]
+  },
+  {
+   "file": "composability/Vuln_FeeVault.vy",
+   "seed": 1,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O2",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 10000.0,
+   "sequences": 1,
+   "txs": 4,
+   "seconds": 0.098,
+   "corpus": 0,
+   "coverage": 0,
+   "o1_time_hits": 0,
+   "trace": [
+    "agent: target.withdraw(view:7d882097())  ⟲ khi nhận ETH gọi lại target.deposit(1,000e18) ×2"
+   ],
+   "functions": [
+    "withdraw",
+    "deposit"
+   ],
+   "o1_time_example": [],
+   "mode": "D",
+   "static_seconds": 0.0,
+   "cov_curve": [
+    [
+     1,
+     3
+    ]
+   ]
+  },
+  {
+   "file": "composability/Vuln_FeeVault.vy",
+   "seed": 2,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O2",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 10000.0,
+   "sequences": 1,
+   "txs": 1,
+   "seconds": 0.031,
+   "corpus": 0,
+   "coverage": 0,
+   "o1_time_hits": 0,
+   "trace": [
+    "sybil: target.deposit(10,000e18)"
+   ],
+   "functions": [
+    "deposit"
+   ],
+   "o1_time_example": [],
+   "mode": "D",
+   "static_seconds": 0.0,
+   "cov_curve": [
+    [
+     1,
+     2
+    ]
+   ]
+  },
+  {
+   "file": "composability/Vuln_FeeVault.vy",
+   "seed": 3,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O2",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 10000.0,
+   "sequences": 1,
+   "txs": 2,
+   "seconds": 0.082,
+   "corpus": 0,
+   "coverage": 0,
+   "o1_time_hits": 0,
+   "trace": [
+    "attacker: target.deposit(<số lượng vừa dùng>)"
+   ],
+   "functions": [
+    "deposit"
+   ],
+   "o1_time_example": [],
+   "mode": "D",
+   "static_seconds": 0.0,
+   "cov_curve": [
+    [
+     1,
+     4
+    ]
+   ]
+  },
+  {
+   "file": "composability/Vuln_FeeVault.vy",
+   "seed": 4,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O2",
+   "profit_usd": 0.0,
+   "victim_loss_usd": 10000.0,
+   "sequences": 3,
+   "txs": 7,
+   "seconds": 0.118,
+   "corpus": 1,
+   "coverage": 4,
+   "o1_time_hits": 0,
+   "trace": [
+    "agent: target.withdraw(balance(ETH, self))"
+   ],
+   "functions": [
+    "withdraw"
+   ],
+   "o1_time_example": [],
+   "mode": "D",
+   "static_seconds": 0.0,
+   "cov_curve": [
+    [
+     1,
+     4
+    ]
+   ]
+  }
+ ]
+}

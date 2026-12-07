@@ -1,0 +1,293 @@
+{
+ "file": "flashloan/Vuln_RewardPool.vy",
+ "vulnerable": true,
+ "mode": "G",
+ "static_s": 0.405,
+ "runs": [
+  {
+   "file": "flashloan/Vuln_RewardPool.vy",
+   "seed": 0,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 9090.819090909092,
+   "victim_loss_usd": -909.0909090909091,
+   "sequences": 652,
+   "txs": 2679,
+   "seconds": 27.572,
+   "corpus": 164,
+   "coverage": 247,
+   "o1_time_hits": 0,
+   "trace": [
+    "agent vay chớp nhoáng 100e18: [agent: target.deposit(balance(USDC, self)); agent: target.claim(); agent: chuyển <số lượng vừa dùng> USDC → target]",
+    "agent: target.withdraw(view:26476204(self))"
+   ],
+   "functions": [
+    "deposit",
+    "claim",
+    "withdraw"
+   ],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.4013,
+   "cov_curve": [
+    [
+     1,
+     1
+    ],
+    [
+     10,
+     22
+    ],
+    [
+     25,
+     31
+    ],
+    [
+     50,
+     54
+    ],
+    [
+     100,
+     91
+    ],
+    [
+     250,
+     155
+    ],
+    [
+     500,
+     217
+    ]
+   ]
+  },
+  {
+   "file": "flashloan/Vuln_RewardPool.vy",
+   "seed": 1,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 9090.90909090909,
+   "victim_loss_usd": -909.0909090909091,
+   "sequences": 546,
+   "txs": 2048,
+   "seconds": 33.56,
+   "corpus": 140,
+   "coverage": 201,
+   "o1_time_hits": 0,
+   "trace": [
+    "agent: target.deposit(balance(USDC, self))",
+    "agent: target.claim()",
+    "agent: target.withdraw(view:26476204(self))"
+   ],
+   "functions": [
+    "deposit",
+    "claim",
+    "withdraw"
+   ],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.4013,
+   "cov_curve": [
+    [
+     1,
+     1
+    ],
+    [
+     10,
+     22
+    ],
+    [
+     25,
+     29
+    ],
+    [
+     50,
+     42
+    ],
+    [
+     100,
+     80
+    ],
+    [
+     250,
+     144
+    ],
+    [
+     500,
+     195
+    ]
+   ]
+  },
+  {
+   "file": "flashloan/Vuln_RewardPool.vy",
+   "seed": 2,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 5000.0,
+   "victim_loss_usd": -5000.0,
+   "sequences": 498,
+   "txs": 1909,
+   "seconds": 40.401,
+   "corpus": 132,
+   "coverage": 202,
+   "o1_time_hits": 0,
+   "trace": [
+    "agent: target.deposit(10,000e18)",
+    "agent: target.claim()",
+    "agent: target.withdraw(view:26476204(self))"
+   ],
+   "functions": [
+    "deposit",
+    "claim",
+    "withdraw"
+   ],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.4013,
+   "cov_curve": [
+    [
+     1,
+     1
+    ],
+    [
+     10,
+     17
+    ],
+    [
+     25,
+     34
+    ],
+    [
+     50,
+     39
+    ],
+    [
+     100,
+     72
+    ],
+    [
+     250,
+     147
+    ]
+   ]
+  },
+  {
+   "file": "flashloan/Vuln_RewardPool.vy",
+   "seed": 3,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 9090.90909090909,
+   "victim_loss_usd": -909.0909090909091,
+   "sequences": 1982,
+   "txs": 8473,
+   "seconds": 144.102,
+   "corpus": 290,
+   "coverage": 368,
+   "o1_time_hits": 0,
+   "trace": [
+    "agent: target.deposit(balance(USDC, self))  ⟲ khi nhận ETH gọi lại target.deposit(balance(USDC, self)) ×1",
+    "agent: target.claim()  ⟲ khi nhận ETH gọi lại target.claim() ×5",
+    "agent: target.withdraw(view:26476204(self))"
+   ],
+   "functions": [
+    "deposit",
+    "claim",
+    "withdraw"
+   ],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.4013,
+   "cov_curve": [
+    [
+     1,
+     1
+    ],
+    [
+     10,
+     21
+    ],
+    [
+     25,
+     31
+    ],
+    [
+     50,
+     35
+    ],
+    [
+     100,
+     77
+    ],
+    [
+     250,
+     132
+    ],
+    [
+     500,
+     194
+    ],
+    [
+     1000,
+     268
+    ],
+    [
+     1500,
+     326
+    ]
+   ]
+  },
+  {
+   "file": "flashloan/Vuln_RewardPool.vy",
+   "seed": 4,
+   "budget": 3000,
+   "found": true,
+   "oracle": "O1",
+   "profit_usd": 9090.90009090909,
+   "victim_loss_usd": -909.0909090909091,
+   "sequences": 131,
+   "txs": 362,
+   "seconds": 6.172,
+   "corpus": 45,
+   "coverage": 93,
+   "o1_time_hits": 0,
+   "trace": [
+    "agent: target.deposit(balance(USDC, self))  ⟲ khi nhận ETH gọi lại target.deposit(balance(USDC, self)) ×1",
+    "agent vay chớp nhoáng 10e18: [agent: target.fundRewards(10,000e18); agent: target.claim(); agent: target.withdraw(view:26476204(self))]"
+   ],
+   "functions": [
+    "deposit",
+    "fundRewards",
+    "claim",
+    "withdraw"
+   ],
+   "o1_time_example": [],
+   "mode": "G",
+   "static_seconds": 0.4013,
+   "cov_curve": [
+    [
+     1,
+     1
+    ],
+    [
+     10,
+     23
+    ],
+    [
+     25,
+     30
+    ],
+    [
+     50,
+     37
+    ],
+    [
+     100,
+     71
+    ]
+   ]
+  }
+ ]
+}
