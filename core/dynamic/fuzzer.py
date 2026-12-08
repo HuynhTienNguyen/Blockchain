@@ -243,7 +243,7 @@ class Generator:
                 menu.append(("crash", 3))
             if w.victim_actions:
                 menu.append(("victim", 6))
-        if w.amm is not None:
+        if w.amm is not None and w.tokens:
             menu.append(("swap", 8))
         menu.append(("transfer", 8))
         kind = rng.choices([m[0] for m in menu], [m[1] for m in menu])[0]
@@ -259,7 +259,7 @@ class Generator:
             return {"k": "flash", "amount": self.uint_spec(),
                     "queue": [self.action(in_flash=True) for _ in range(rng.randint(1, 3))]}
         if kind == "swap":
-            return {"k": "swap", "by": caller, "token": rng.choice(["WETH", "USDC"]), "amount": self.uint_spec(in_flash)}
+            return {"k": "swap", "by": caller, "token": rng.choice(list(w.tokens)), "amount": self.uint_spec(in_flash)}
         if kind == "transfer":
             sym = rng.choice(list(w.tokens) + ["ETH"])
             to = rng.choice(["target", "target", "attacker", "sybil", "agent"])

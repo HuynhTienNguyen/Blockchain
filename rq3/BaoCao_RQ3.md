@@ -1,0 +1,99 @@
+# Báo cáo RQ3 — Đánh giá phát hiện lỗi chưa thấy trước và sinh PoC chạy lại được
+
+## 1. Câu hỏi nghiên cứu & Giao thức đánh giá (`rq3-heldout-v1`)
+
+**Câu hỏi 03:** Khi giữ nguyên công cụ của RQ1/RQ2 (không chỉnh sửa theo đáp án) trên tập `dataset/heldout/`, công cụ phát hiện được những lỗi nào, có tự sinh được chuỗi PoC chạy lại được trên môi trường sạch không, và bỏ sót vì sao?
+
+### Thiết lập thực nghiệm đã khóa (`rq3-heldout-v1`)
+- **Tài liệu giao thức:** [evaluation_protocol.json](evaluation_protocol.json) (`protocol_sha256 = 9079799df9f1178ea3d89654068bc2bb1a595ce63a6b47507691e9be5fa5407c`).
+- **Dữ liệu:** `dataset_version = 961130b4b17c`, gồm **6 mẫu** `split=heldout, role=sample` (3 Vyper, 3 Solidity) và 2 contract support (`FreeRiderNFT.sol`, `SelfiePool.vy`), không có mẫu `Fixed_` hay `lien_contract` trong tập này.
+- **Khóa phiên bản công cụ ([run_meta.json](results/run_meta.json)):**
+  - `git_commit`: `be4e8d3958f20994b5c86faf09b192d475799cf2` (`git_dirty = false`)
+  - Môi trường: Python `3.12.13`, Vyper `0.4.3`, backend `titanoboa`.
+- **Tham số cố định:** 3 chế độ `S` (`core.static.analyze`), `D` (`fuzz_with_guide(..., mode="D")`), `G` (`build_plan` + `fuzz_with_guide(..., mode="G")`); seeds `[0, 1, 2, 3, 4]` cho `D`/`G`; ngân sách `3.000` chuỗi/seed; tối đa `10` action cấp cao (`MAX_LEN = 10`); timeout `600s`/run; replay `3` lần trên `World` sạch. Tổng cộng **66 lượt chạy** (`6 S + 30 D + 30 G`).
+
+### Lệnh tái lập chính thức
+```powershell
+$env:PYTHONUTF8=1
+.\.venv\Scripts\python.exe rq3\check_protocol.py --require-clean
+.\.venv\Scripts\python.exe -m rq3.run_rq3
+.\.venv\Scripts\python.exe -m rq3.analyze_rq3
+```
+
+---
+
+## 2. Kết quả thực nghiệm trên tập Heldout (`rq3-heldout-v1`)
+
+Nguồn số liệu: [summary.md](results/summary.md), [summary_modes.csv](results/summary_modes.csv), [summary_samples.csv](results/summary_samples.csv) và [validation.json](results/validation.json).
+
+### 2.1. Tổng hợp theo chế độ (đơn vị chuẩn: `/6` mẫu)
+
+| Chế độ | Flagged (Static) | Candidate (O1/O2) | Replayed (3/3) | Validated | Trạng thái lượt chạy (Found / Exhausted / Timeout / Error) |
+|---|---:|---:|---:|---:|---|
+| `S` (Static) | **4/6** | — | — | — | `4 / 2 / 0 / 0` |
+| `D` (Dynamic) | 4/6 | **0/6** | **0/6** | **0/6** | `0 / 25 / 0 / 5` |
+| `G` (Guided) | 4/6 | **0/6** | **0/6** | **0/6** | `0 / 25 / 0 / 5` |
+
+### 2.2. Chi tiết theo từng mẫu
+
+| Mẫu heldout | S (Flagged) | D (Cand/Rep/Val) | G (Cand/Rep/Val) | Trạng thái D & G (F/Ex/To/Err) | Ghi nhận chính |
+|---|---:|---:|---:|---|---|
+| `freerider/Vuln_Marketplace.sol` | 0 | 0/0/0 | 0/0/0 | `0/5/0/0` | Hết ngân sách `3.000` chuỗi |
+| `puppet/Vuln_PuppetPool.vy` | 1 | 0/0/0 | 0/0/0 | `0/0/0/5` | Lỗi `KeyError: 'USDC'` ở cả 5 seed |
+| `selfie/Vuln_SimpleGovernance.vy` | 0 | 0/0/0 | 0/0/0 | `0/5/0/0` | Hết ngân sách `3.000` chuỗi |
+| `sideentrance/Vuln_SideEntrancePool.sol` | 1 | 0/0/0 | 0/0/0 | `0/5/0/0` | Hết ngân sách `3.000` chuỗi |
+| `truster/Vuln_TrusterPool.sol` | 1 | 0/0/0 | 0/0/0 | `0/5/0/0` | Hết ngân sách `3.000` chuỗi |
+| `unstoppable/Vuln_UnstoppableVault.vy` | 1 | 0/0/0 | 0/0/0 | `0/5/0/0` | `oracle_gap` (DoS không kích hoạt O1/O2) |
+
+---
+
+## 3. Phân tích nguyên nhân bỏ sót (Miss Analysis)
+
+1. **Lỗi tương thích token ở `puppet/Vuln_PuppetPool.vy` (`5/5` seed `error`):**
+   - Trong [fuzzer.py](../core/dynamic/fuzzer.py), hành động `swap` trước đó gán cứng `rng.choice(["WETH", "USDC"])`. Khi gặp `puppet` (sử dụng cặp `DVT / WETH` trên `MiniAMM`, không có `USDC`), lời gọi `ctx.names["USDC"]` ném `KeyError: 'USDC'` ngay khi sinh hành động `swap`.
+2. **Khoảng trống oracle (`oracle_gap`) ở `unstoppable/Vuln_UnstoppableVault.vy`:**
+   - Lỗi của `unstoppable` là **từ chối dịch vụ (DoS)** vĩnh viễn đối với khoản vay hợp lệ sau khi chuyển thẳng 1 token vào vault. Kẻ tấn công không có lãi trực tiếp (`O1 = False`) và ví nạn nhân không mất tiền gửi (`O2 = False`), nên bộ oracle hiện tại không quan sát được.
+3. **Giới hạn biểu diễn callback & chuỗi đa bước (`freerider`, `selfie`, `sideentrance`, `truster`):**
+   - `truster`: cần gọi `flashLoan(0, attacker, token, abi.encodeCall(approve, (attacker, pool_bal)))` rồi gọi `transferFrom`. Không gian đối số `bytes` ngẫu nhiên của fuzzer khó ghép đúng selector `approve(address,uint256)` với đúng địa chỉ `DVT`.
+   - `sideentrance`: cần gọi `flashLoan` rồi trong callback gọi `deposit()` để giữ nguyên số dư ETH của pool trước khi `withdraw()`.
+   - `selfie`: cần chuỗi 4 bước có trật tự `flashLoan` → `queueAction(emergencyExit)` → tua thời gian `2 ngày` → `executeAction`.
+   - `freerider`: cần trả `msg.value` đúng giá 1 NFT để mua lô 6 NFT và có callback `onERC721Received`.
+
+---
+
+## 4. Giới hạn của tập `rq3-heldout-v1`
+
+- **Không đo được FPR / Precision:** Tập 6 mẫu đều là bản lỗi (`Fixed = 0`), không có contract an toàn đối chứng.
+- **Chưa có mẫu `lien_contract`:** Không thể kết luận độ phủ cho lỗi liên contract thực tế từ 6 mẫu `v1`.
+- **Bản port tối giản:** Các mẫu từ Damn Vulnerable DeFi v4 đã được rút gọn hợp đồng phụ trợ; `puppet` là biến thể của lớp oracle spot đã xuất hiện ở `dev`.
+
+---
+
+## 5. Mở rộng Ưu tiên 6 (`rq3-extended-v2`) & Demo
+
+Để giữ nguyên vẹn báo cáo `rq3-heldout-v1` và khắc phục các giới hạn trên trên một tập đánh giá riêng:
+1. **Khắc phục lỗi `KeyError: 'USDC'`:** Cập nhật [fuzzer.py](../core/dynamic/fuzzer.py#L246-L263) lấy danh sách token động từ `world.tokens` khi sinh hành động `swap`.
+2. **Tập mở rộng `rq3/extended/` ([evaluation_protocol_v2.json](extended/evaluation_protocol_v2.json)):**
+   - `cross_reentrancy/Vuln_ShareVault.vy` + `Fixed_ShareVault.vy` + `CollateralBank.vy` (lỗi **cross-contract read-only reentrancy** thuộc nhóm `lien_contract` kèm bản sửa an toàn đo FPR).
+   - `liquidation/Vuln_LendingPool.vy` + `Fixed_LendingPool.vy` (lỗi **liquidation** kèm bản sửa an toàn đo FPR).
+   - `puppet/Vuln_PuppetPool.vy` (kiểm tra hồi quy sau khi sửa `swap`).
+3. **Kịch bản demo (`rq3/demo.py`):** Minh họa luồng đầy đủ `Static -> Guided Fuzzing -> Structured PoC -> 3x Fresh World Replay` trên `liquidation/Vuln_LendingPool.vy` (kết quả chạy thực tế: `found=True`, `oracle=O1`, `profit_usd=2000.00`, `sequences=121`, `txs=301`, `replayed=True (3/3)`).
+
+### 5.1. Kết quả thực nghiệm vòng mở rộng `rq3-extended-v2` ([summary_v2.md](results_v2/summary_v2.md))
+
+| Chế độ | Vuln Flagged | Vuln Replayed (Recall) | Safe Flagged (Static FP) | Safe Replayed (Dyn FPR) | Errors |
+|---|---:|---:|---:|---:|---:|
+| `S` | 2/3 | 0/3 | 1/2 | 0/2 | 0 |
+| `D` | **2/3** | **3/3** | 1/2 | **0/2** | **0** |
+| `G` | 2/3 | 2/3 | 1/2 | 1/2 | 5 |
+
+- Sau khi sửa lỗi `KeyError: 'USDC'` trong `core/dynamic/fuzzer.py`, chế độ `D` đạt **3/3** mẫu lỗi (`Vuln_ShareVault`, `Vuln_LendingPool` và `puppet/Vuln_PuppetPool.vy`) với **0/2** báo nhầm trên các bản `Fixed_`.
+- Chế độ `G` phát hiện `Vuln_ShareVault` ở `5/5` seed (so với `1/5` ở `D`) và `Vuln_LendingPool` ở `5/5` seed; trường hợp `Safe Replayed = 1/2` trên `Fixed_ShareVault` xuất phát từ việc `CollateralBank.borrow()` không khóa cổ phần thế chấp trước khi `withdraw()` (lỗi thiết kế ở contract phụ trợ `CollateralBank`).
+
+### Lệnh chạy Ưu tiên 6 & Demo trên PowerShell
+```powershell
+$env:PYTHONUTF8=1
+.\.venv\Scripts\python.exe -m pytest -q rq3\extended\test_extended.py
+.\.venv\Scripts\python.exe -m rq3.extended.run_v2
+.\.venv\Scripts\python.exe -m rq3.demo
+```

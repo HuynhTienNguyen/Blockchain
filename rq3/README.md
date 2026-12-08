@@ -50,7 +50,16 @@ Trước khi chạy thật, commit toàn bộ thay đổi và xác nhận Git s�
 .\.venv\Scripts\python.exe -m rq3.analyze_rq3
 ```
 
-**Sẽ có (Ưu tiên 5):**
-- `poc/`: PoC sinh tự động dưới dạng file pytest chạy lại được.
-- `demo.py`: kịch bản demo từ PoC đã xác nhận.
-- `results/`: bảng kết quả chính thức + phân tích bỏ sót.
+**Đã hoàn thành:**
+- `BaoCao_RQ3.md`: báo cáo tổng hợp kết quả `rq3-heldout-v1` (`S`: `4/6`, `D/G`: `0/6`), phân tích bỏ sót và mở rộng Ưu tiên 6.
+- `demo.py`: kịch bản demo luồng `static → guided fuzzing → PoC → replay 3x`.
+- `results/`: kết quả chính thức `rq3-heldout-v1` (`run_meta.json`, `raw/`, `validation.json`, `summary.md`).
+- `extended/`: tập mở rộng Ưu tiên 6 (`rq3-extended-v2`) gồm mẫu `lien_contract`, `liquidation` và bản `Fixed_` đo FPR.
+
+Chạy demo và bộ mở rộng Ưu tiên 6 trên PowerShell:
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q rq3\extended\test_extended.py
+.\.venv\Scripts\python.exe -m rq3.extended.run_v2
+.\.venv\Scripts\python.exe -m rq3.demo
+```

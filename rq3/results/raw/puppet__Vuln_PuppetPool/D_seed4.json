@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "protocol_id": "rq3-heldout-v1",
+  "sample_id": "puppet/Vuln_PuppetPool.vy",
+  "dataset_version": "961130b4b17c",
+  "engine_version": "be4e8d3958f20994b5c86faf09b192d475799cf2",
+  "mode": "D",
+  "seed": 4,
+  "budget_sequences": 3000,
+  "is_mock": false,
+  "status": "error",
+  "findings": [],
+  "evidence": null,
+  "cost": {
+    "setup_seconds": 0.0,
+    "static_seconds": 0.0,
+    "dynamic_seconds": 0.0,
+    "total_seconds": 2.1716,
+    "sequences_executed": 0,
+    "transactions_executed": 0
+  },
+  "error": "KeyError: 'USDC'"
+}

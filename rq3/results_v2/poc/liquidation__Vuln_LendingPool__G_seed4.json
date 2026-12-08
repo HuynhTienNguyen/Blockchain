@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "action_schema_version": 1,
+  "sample_id": "liquidation/Vuln_LendingPool.vy",
+  "dataset_version": "rq3-extended-v2",
+  "engine_version": "v2-extended",
+  "mode": "G",
+  "seed": 4,
+  "setup_id": "liquidation/Vuln_LendingPool.vy",
+  "actions": [
+    {
+      "k": "call",
+      "by": "agent",
+      "fn": {
+        "$fn": {
+          "contract": "target",
+          "signature": "depositCollateral()"
+        }
+      },
+      "args": [],
+      "value": {
+        "$tuple": [
+          "c",
+          {
+            "$int": "100000000000000000000"
+          }
+        ]
+      }
+    },
+    {
+      "k": "call",
+      "by": "agent",
+      "fn": {
+        "$fn": {
+          "contract": "target",
+          "signature": "borrow(uint256)"
+        }
+      },
+      "args": [
+        {
+          "$tuple": [
+            "c",
+            {
+              "$int": "2000000000000000000000"
+            }
+          ]
+        }
+      ],
+      "value": {
+        "$tuple": [
+          "c",
+          {
+            "$int": "0"
+          }
+        ]
+      }
+    },
+    {
+      "k": "call",
+      "by": "agent",
+      "fn": {
+        "$fn": {
+          "contract": "target",
+          "signature": "liquidate(address,uint256)"
+        }
+      },
+      "args": [
+        {
+          "$tuple": [
+            "a",
+            "self"
+          ]
+        },
+        {
+          "$tuple": [
+            "c",
+            {
+              "$int": "10000000000000000000"
+            }
+          ]
+        }
+      ],
+      "value": {
+        "$tuple": [
+          "c",
+          {
+            "$int": "0"
+          }
+        ]
+      }
+    }
+  ],
+  "oracle_claim": {
+    "oracle": "O1",
+    "profit_usd": 1990.0,
+    "victim_loss_usd": 0.0,
+    "functions": [
+      "depositCollateral",
+      "borrow",
+      "liquidate"
+    ]
+  },
+  "expected_effect": {
+    "o1": true,
+    "o2": false
+  },
+  "trace": [
+    "agent: target.depositCollateral() value=100e18",
+    "agent: target.borrow(2,000e18)",
+    "agent: target.liquidate(self, 10e18)"
+  ],
+  "artifact_hash": "da19be2ebcd10b170f090900537139084b9cf20c9eacc9ed02b34830c8c47f47"
+}

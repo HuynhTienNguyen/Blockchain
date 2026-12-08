@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "protocol_id": "rq3-heldout-v1",
+  "sample_id": "unstoppable/Vuln_UnstoppableVault.vy",
+  "dataset_version": "961130b4b17c",
+  "engine_version": "be4e8d3958f20994b5c86faf09b192d475799cf2",
+  "mode": "G",
+  "seed": 4,
+  "budget_sequences": 3000,
+  "is_mock": false,
+  "status": "exhausted",
+  "findings": [
+    {
+      "detector": "balance_as_accounting",
+      "rq1_class": "so_hoc",
+      "function": "_totalAssets",
+      "line": 30,
+      "message": "số dư thực balanceOf(self) dùng trong phép quy đổi: token chuyển thẳng vào (không qua hàm gửi) làm lệch tỷ giá",
+      "confidence": "medium",
+      "hints": {
+        "entrypoint": "deposit",
+        "seed_actions": [
+          "donate"
+        ]
+      }
+    },
+    {
+      "detector": "instant_share_payout",
+      "rq1_class": "kinh_te",
+      "function": "redeem",
+      "line": 61,
+      "message": "chi trả theo tỷ lệ số dư tại thời điểm gọi, không phụ thuộc thời gian/block (vốn vay chớp nhoáng hưởng trọn phần chia)",
+      "confidence": "medium",
+      "hints": {
+        "entrypoint": "redeem",
+        "seed_actions": [
+          "flash_loan"
+        ]
+      }
+    },
+    {
+      "detector": "instant_share_payout",
+      "rq1_class": "kinh_te",
+      "function": "flashLoan",
+      "line": 75,
+      "message": "chi trả theo tỷ lệ số dư tại thời điểm gọi, không phụ thuộc thời gian/block (vốn vay chớp nhoáng hưởng trọn phần chia)",
+      "confidence": "medium",
+      "hints": {
+        "entrypoint": "flashLoan",
+        "seed_actions": [
+          "flash_loan"
+        ]
+      }
+    },
+    {
+      "detector": "unprotected_payout",
+      "rq1_class": "lap_ghep",
+      "function": "flashLoan",
+      "line": 72,
+      "message": "ai cũng gọi được: chuyển token cho '_receiver.address' với số lượng '_amount' lấy từ calldata",
+      "confidence": "medium",
+      "hints": {
+        "entrypoint": "flashLoan",
+        "seed_actions": [
+          "flash_loan",
+          "direct_call"
+        ]
+      }
+    }
+  ],
+  "evidence": null,
+  "cost": {
+    "setup_seconds": 0.8041,
+    "static_seconds": 0.2982,
+    "dynamic_seconds": 118.722,
+    "total_seconds": 119.8252,
+    "sequences_executed": 3000,
+    "transactions_executed": 13577
+  },
+  "error": null
+}

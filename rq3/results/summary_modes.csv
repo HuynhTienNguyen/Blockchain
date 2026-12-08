@@ -1,0 +1,4 @@
+mode,total_samples,flagged_samples,candidate_samples,replayed_samples,validated_samples,runs_total,runs_found,runs_exhausted,runs_timeout,runs_error,replays_passed,replays_total
+S,6,4,0,0,0,6,4,2,0,0,0,0
+D,6,4,0,0,0,30,0,25,0,5,0,0
+G,6,4,0,0,0,30,0,25,0,5,0,0
