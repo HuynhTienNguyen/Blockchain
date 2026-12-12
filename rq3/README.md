@@ -14,6 +14,8 @@ Cohort kế tiếp được chọn và khóa digest là `rq3-dvdf-preregistered-
 
 Snapshot nguồn và công cụ của giai đoạn 2 nằm trong [STAGE2_LOCK.md](cohort/STAGE2_LOCK.md). Bundle cục bộ, dependency, compiler và draft protocol đã có hash; `dataset/manifest.json` và protocol chạy chính vẫn phải chờ kiểm định harness/negative controls của giai đoạn 3. Có thể kiểm tra phần đã khóa bằng `python rq3/cohort/check_stage2_lock.py`.
 
+Ba setup local và kết quả normal/negative controls của giai đoạn 3 được ghi tại [STAGE3_SETUP_STATUS.md](cohort/STAGE3_SETUP_STATUS.md). `curvy-puppet` và `puppet-v3` còn chờ snapshot fork offline đúng block; chưa có World v2 cho runner.
+
 **Lượt v1 đã thực hiện:** chạy công cụ trên sáu mẫu DVDF hiện có. Báo cáo giữ giá trị lịch sử; không dùng cohort này để tuyên bố tổng quát hóa sang mẫu chưa dùng.
 
 **Dùng lại:** toàn bộ `core/`. Đáp án để chấm: `labels.csv` (split heldout) và test tấn công trong `tests/heldout/`.
