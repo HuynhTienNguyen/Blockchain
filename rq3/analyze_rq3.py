@@ -74,10 +74,68 @@ def _is_validated(validation: dict[str, Any], sample_id: str, mode: str, seed: i
     return False
 
 
+def _exact_decision(validation: dict[str, Any], sample_id: str, mode: str, seed: int | None) -> Any:
+    """Return only a decision tied to one candidate; never a mode-wide flag."""
+    key = f"{sample_id}::{mode}::seed{seed}"
+    if key in validation:
+        return validation[key]
+    sample = validation.get(sample_id)
+    if isinstance(sample, dict):
+        mode_entry = sample.get(mode)
+        if isinstance(mode_entry, dict):
+            return mode_entry.get(str(seed))
+    return None
+
+
 def analyze_results(results_dir: Path, *, include_mock: bool = False) -> dict[str, Any]:
-    samples = _load_protocol_samples()
+    protocol = _load_json(PROTOCOL_PATH)
+    samples = list(protocol["sample_ids"])
     runs, replays = load_artifacts(results_dir, include_mock=include_mock)
     validation = load_validation(results_dir)
+    strict_v2 = protocol.get("protocol_id") == "rq3-dvdf-preregistered-v2"
+    if strict_v2:
+        from rq3.cohort.adjudication_v2 import criteria_for_protocol, validate_decision
+
+        criteria = criteria_for_protocol(protocol)
+        if set(criteria) != set(samples):
+            raise ValueError("v2 protocol sample IDs do not match locked ground truth")
+
+    def adjudicated(run: dict[str, Any]) -> bool:
+        sample_id, mode, seed = run["sample_id"], run["mode"], run.get("seed")
+        if not strict_v2:
+            return _is_validated(validation, sample_id, mode, seed)
+        decision = _exact_decision(validation, sample_id, mode, seed)
+        if not isinstance(decision, dict) or decision.get("validated") is not True:
+            return False
+        errors = validate_decision(
+            decision, run, replays.get((sample_id, mode, seed)), criteria[sample_id]
+        )
+        if errors:
+            raise ValueError(f"invalid v2 adjudication for {sample_id}::{mode}::seed{seed}: "
+                             + "; ".join(errors))
+        return True
+
+    def oracle_replay_ok(replay: dict[str, Any]) -> bool:
+        if not strict_v2:
+            return bool(replay.get("oracle_reproduced"))
+        attempts = replay.get("attempts")
+        return (
+            replay.get("attempts_total") == 3
+            and replay.get("oracle_attempts_passed") == 3
+            and isinstance(attempts, list) and len(attempts) == 3
+            and all(isinstance(item, dict) and item.get("attempt") == index
+                    and all(item.get(field) is True for field in
+                            ("setup_ok", "actions_ok", "oracle_reproduced"))
+                    and item.get("error") is None
+                    for index, item in enumerate(attempts, 1))
+        )
+
+    if strict_v2:
+        for run in runs:
+            if run.get("status") == "found" and _exact_decision(
+                validation, run["sample_id"], run["mode"], run.get("seed")
+            ) is not None:
+                adjudicated(run)
 
     by_sample_mode: dict[tuple[str, str], list[dict[str, Any]]] = {}
     for run in runs:
@@ -133,14 +191,15 @@ def analyze_results(results_dir: Path, *, include_mock: bool = False) -> dict[st
                 oracle_reproduced_seeds = sum(
                     1
                     for r in found_runs
-                    if replays.get((sample_id, mode, r.get("seed")), {}).get("oracle_reproduced", False)
+                    if oracle_replay_ok(replays.get((sample_id, mode, r.get("seed")), {}))
                 )
                 oracle_reproduced = oracle_reproduced_seeds > 0
                 replayed_seeds = sum(
                     1
                     for r in found_runs
                     if (
-                        replays.get((sample_id, mode, r.get("seed")), {}).get("replayed", False)
+                        oracle_replay_ok(replays.get((sample_id, mode, r.get("seed")), {}))
+                        and replays.get((sample_id, mode, r.get("seed")), {}).get("replayed", False)
                         and replays.get((sample_id, mode, r.get("seed")), {}).get(
                             "ground_truth_validated", False
                         )
@@ -151,10 +210,8 @@ def analyze_results(results_dir: Path, *, include_mock: bool = False) -> dict[st
                     1
                     for r in found_runs
                     if (
-                        replays.get((sample_id, mode, r.get("seed")), {}).get(
-                            "oracle_reproduced", False
-                        )
-                        and _is_validated(validation, sample_id, mode, r.get("seed"))
+                        oracle_replay_ok(replays.get((sample_id, mode, r.get("seed")), {}))
+                        and adjudicated(r)
                     )
                 )
                 validated = validated_seeds > 0

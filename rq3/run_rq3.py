@@ -364,7 +364,11 @@ def run_single_worker(
                 attempts=cfg["replay_fresh_world_attempts"],
                 invariant_check=invariant_check,
             )
-            _write_json(replay_path(results_dir, sample_id, mode, seed), rep_res.to_dict())
+            _write_json(
+                replay_path(results_dir, sample_id, mode, seed),
+                {**rep_res.to_dict(), "mode": mode, "seed": seed,
+                 "artifact_hash": poc["artifact_hash"]},
+            )
             if rep_res.replayed:
                 render_pytest_poc(
                     poc_json_path,

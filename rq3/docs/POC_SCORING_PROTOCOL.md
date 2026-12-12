@@ -70,16 +70,24 @@ Mỗi quyết định thủ công phải tham chiếu artifact hash, `sample_id`
     "validated": true,
     "method": "manual_ground_truth",
     "criteria_id": "team-assigned-criteria-id",
+    "reviewer": "reviewer-id",
     "artifact_hash": "sha256-from-poc-artifact",
+    "replay_sha256": "sha256-of-canonical-replay-json",
     "evidence": {
       "oracle_attempts_passed": 3,
-      "postconditions": ["evidence references from the locked rubric"]
+      "postconditions": [
+        {"attempt": 1, "effect": "observed accounting consequence", "evidence_ref": "review/attempt-1.json"},
+        {"attempt": 2, "effect": "observed accounting consequence", "evidence_ref": "review/attempt-2.json"},
+        {"attempt": 3, "effect": "observed accounting consequence", "evidence_ref": "review/attempt-3.json"}
+      ]
     }
   }
 }
 ```
 
 Nhóm phải thay `criteria_id` mẫu bằng ID thật gắn với rubric và hash đã khóa trước khi chạy. Bản ghi `validated=true` không hợp lệ nếu chỉ dựa vào trace, oracle hoặc tuyên bố của engine mà không có bằng chứng hậu quả.
+
+Trong cohort v2, bộ tổng hợp kiểm tra bản ghi positive theo đúng sample/mode/seed; xác thực hash PoC và hash replay, đối chiếu `criteria_id` với rubric đã khóa, rồi yêu cầu ba replay sạch và ba tham chiếu hậu quả. Quyết định thiếu trường hoặc sai hash làm tổng hợp báo lỗi. Chuỗi tham chiếu bằng chứng vẫn cần reviewer kiểm tra nội dung; việc có đủ trường không tự chứng minh lỗi.
 
 ## 7. Điều kiện còn lại trước khi khóa
 
