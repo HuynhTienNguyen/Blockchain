@@ -3,6 +3,8 @@
 > **Phạm vi đã hòa giải:** RQ1/RQ2 dùng split dev từ DeFiVulnLabs; DVDF được chọn làm nguồn heldout cho RQ3. Tài liệu này chỉ ghi protocol lịch sử `rq3-heldout-v1` trên sáu mẫu DVDF đã chạy và xem kết quả. Cohort đó không còn blind cho lượt kế tiếp; curator độc lập cần cung cấp danh sách DVDF mới trước khi tạo protocol RQ3 tiếp theo.
 >
 > Quy tắc chấm PoC dự kiến cho protocol tiếp theo được tách riêng tại [POC_SCORING_PROTOCOL.md](POC_SCORING_PROTOCOL.md); tài liệu đó chưa gắn sample IDs hay được đóng băng thành protocol mới.
+>
+> Runner chính thức từ chối protocol lịch sử này qua cổng `--require-new-blind`. Không dùng lại sáu mẫu v1 cho lượt blind mới.
 
 **Ngày chốt tham số:** 2026-12-07. **Mã giao thức:** `rq3-heldout-v1`. Tệp cấu hình máy đọc là [`../evaluation_protocol.json`](../evaluation_protocol.json). Tài liệu này chốt **cách chạy và cách chấm**, không công bố kết quả phát hiện. Không chạy fuzzer RQ3 trên heldout khi chuẩn bị giao thức này.
 

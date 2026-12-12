@@ -81,3 +81,12 @@ Regression đã chạy trên `tests/test_dynamic.py` và `rq3/test_harnesses.py`
 - [Kế hoạch triển khai RQ3](IMPLEMENTATION_PLAN.md)
 - [Kết quả heldout v1](../results/summary.md)
 - [Kết quả mở rộng v2 — exploratory, không phải blind heldout](../results_v2/summary_v2.md)
+
+## 7. Trạng thái khóa protocol/môi trường
+
+Kiểm tra ngày 2026-12-12:
+
+- Python 3.12.13 và toàn bộ 96 gói trong `configs/requirements-lock.txt` khớp pin; lock SHA-256 là `7d4c1c108f05dc41de5af8d068c5464162fba5658fd53f61ab689f161a84d03e`.
+- Solidity compiler cục bộ: 0.8.28 (`76a71001309810aafd0462d9b2f2612bf19b89550c866140edca26e533de06bc`) và 0.7.6 (`9214e06741c5cb51a61d745697c905f37480c0c8da1d5ac69e`), các giá trị là SHA-256 của binary Windows hiện tại.
+- Preflight được cập nhật để đối chiếu sample list theo manifest thay vì giả định đúng sáu mẫu. Runner yêu cầu `--require-new-blind`, từ chối protocol lịch sử và yêu cầu curator ref, hash cohort/ground truth/manifest cùng environment lock khớp máy chạy.
+- Cohort DVDF mới và ground truth curator vẫn chưa có. `rq3/evaluation_protocol.json` giữ nguyên v1; cổng new-blind hiện phải từ chối và không được chạy heldout.

@@ -10,19 +10,22 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
-$Python = ".\.venv\Scripts\python.exe"
+$RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
+$Python = Join-Path $RepoRoot ".venv\Scripts\python.exe"
 
 if (-not (Test-Path $Python)) {
     throw "Virtual environment Python not found at $Python"
 }
 
+Set-Location $RepoRoot
 $env:PYTHONUTF8 = "1"
-if (Test-Path "D:\Blockchain\.solc") {
-    $env:SOLCX_BINARY_PATH = "D:\Blockchain\.solc"
+$SolcDir = Join-Path $RepoRoot ".solc"
+if (Test-Path $SolcDir) {
+    $env:SOLCX_BINARY_PATH = $SolcDir
 }
 
-Write-Host "[1/5] Checking frozen protocol and clean Git state..." -ForegroundColor Cyan
-& $Python rq3\check_protocol.py --require-clean
+Write-Host "[1/5] Checking frozen new-blind protocol and clean Git state..." -ForegroundColor Cyan
+& $Python rq3\check_protocol.py --require-clean --require-new-blind
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
 Write-Host "[2/5] Checking dataset manifest..." -ForegroundColor Cyan
@@ -30,10 +33,12 @@ Write-Host "[2/5] Checking dataset manifest..." -ForegroundColor Cyan
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
 Write-Host "[3/5] Running pre-heldout gate tests..." -ForegroundColor Cyan
-& $Python -m pytest -q rq3\test_harnesses.py rq3\test_replay_dev.py rq3\test_runner_and_analyzer.py
+& $Python -m pytest -q rq3\test_check_protocol.py rq3\test_harnesses.py rq3\test_replay_dev.py rq3\test_runner_and_analyzer.py
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-Write-Host "[4/5] Running official RQ3 evaluation (S, D, G on 6 heldout samples)..." -ForegroundColor Cyan
+$Protocol = Get-Content -Raw rq3\evaluation_protocol.json | ConvertFrom-Json
+$SampleCount = $Protocol.sample_ids.Count
+Write-Host "[4/5] Running official RQ3 evaluation (S, D, G on $SampleCount heldout samples)..." -ForegroundColor Cyan
 $runArgs = @("-m", "rq3.run_rq3")
 if ($Resume) {
     $runArgs += "--resume"
