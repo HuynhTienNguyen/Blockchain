@@ -46,13 +46,13 @@
     "dvdf/curvy-puppet": "curvy_puppet/Vuln_CurvyPuppetLending.sol",
     "dvdf/puppet-v3": "puppet_v3/Vuln_PuppetV3Pool.sol"
   },
-  "cohort_selection_ref": null,
-  "cohort_selection_sha256": "55f081066e862a7df833dfe10bdb7ef329a0e95ec23ffa22f4ab9d9649583f1e",
-  "cohort_manifest_sha256": "07cbec7bec0f1fb578518b5b7cb5ff43106d83757257bcba3f3e6b490332a116",
-  "ground_truth_sha256": "d706c4c85a0b60bcdf031c05044e082c221aed843198087ccdfd9d24b5d39843",
+  "cohort_selection_ref": "f5da68838dfddffe2106938363d69262c6ebd86f",
+  "cohort_selection_sha256": "863535f6bd149baedec91fab2595552a190590143d92343f9b2c9c70fcd0cb2c",
+  "cohort_manifest_sha256": "41cc3166a85b78faf1c19bb58051321c5bc098f65c474730d8a9eceaa271787e",
+  "ground_truth_sha256": "58684984d776769ee979007c24a11b76b9bfeeefb267d6b90ae2c8a97e27bfb7",
   "dataset_manifest_sha256": null,
   "engine_source_tree_sha256": "feea8e780b4124c2ec25a749425e032b30738a3db87ef89586567346bd3b3a71",
-  "engine_commit_ref": null,
+  "engine_commit_ref": "f5da68838dfddffe2106938363d69262c6ebd86f",
   "environment_lock": {
     "python_version": "3.12.13",
     "requirements_lock_sha256": "7d4c1c108f05dc41de5af8d068c5464162fba5658fd53f61ab689f161a84d03e",
@@ -72,5 +72,5 @@
     "reproduce clean setup and negative controls including both offline fork states",
     "freeze the post-integration engine commit and connect the frozen-cohort preflight to the runner"
   ],
-  "cohort_lock_sha256": "84cc046ae95cf8ba31d1252e666f47fc07a3420cc1594bac7762f0007a0715e3"
+  "cohort_lock_sha256": "1f870fd4d63afc09a33937a75add320edd03dfa39a512dfb77b9960d98076a68"
 }

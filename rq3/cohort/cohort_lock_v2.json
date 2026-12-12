@@ -4,8 +4,8 @@
   "registration_status": "selection_and_ground_truth_committed_with_stage2_snapshot_not_runnable",
   "upstream_revision": "64fddf9f96de2782f8868898d68673acb295119c",
   "sha256": {
-    "cohort_selection_v2.json": "55f081066e862a7df833dfe10bdb7ef329a0e95ec23ffa22f4ab9d9649583f1e",
-    "ground_truth_v2.json": "d706c4c85a0b60bcdf031c05044e082c221aed843198087ccdfd9d24b5d39843",
+    "cohort_selection_v2.json": "863535f6bd149baedec91fab2595552a190590143d92343f9b2c9c70fcd0cb2c",
+    "ground_truth_v2.json": "58684984d776769ee979007c24a11b76b9bfeeefb267d6b90ae2c8a97e27bfb7",
     "upstream_files": {
       "src/DamnValuableNFT.sol": "1363adf0af0d09cb5b43585767beae579308c7e949d5a525d404b8dad76d85c4",
       "src/DamnValuableStaking.sol": "642d9d7bc5b33b1f4bc01b230b7c95aa2f054750d88922c848fdc9eb8afd1131",
@@ -45,8 +45,10 @@
   ],
   "stage2": {
     "status": "source_and_tool_baseline_locked_main_dataset_pending",
-    "source_manifest_sha256": "07cbec7bec0f1fb578518b5b7cb5ff43106d83757257bcba3f3e6b490332a116",
-    "environment_lock_sha256": "f088d8be2c59b8b1ffaa66e6a865440bff93796dbb1a6d9ecba97890129fdec1",
-    "engine_source_lock_sha256": "c44122307a7d79a3460a7b6e32ee28da8e7a2c8388e2fe591501bdb06925b52e"
-  }
+    "source_manifest_sha256": "41cc3166a85b78faf1c19bb58051321c5bc098f65c474730d8a9eceaa271787e",
+    "environment_lock_sha256": "453d859f3833c35b042c4a44c314ff3715cb8529851ae8c7f790a74ec7e2cbf7",
+    "engine_source_lock_sha256": "d5da7d0bb1af5c284fac45b169a66f688e2e7837814acd8fa3a962112cc0b668",
+    "selection_snapshot_commit": "f5da68838dfddffe2106938363d69262c6ebd86f"
+  },
+  "local_artifact_hash_mode": "SHA-256 after CRLF to LF normalization; upstream_files retain raw upstream SHA-256"
 }

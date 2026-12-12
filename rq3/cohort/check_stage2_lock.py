@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -31,14 +32,14 @@ def main() -> int:
     draft = read("evaluation_protocol_v2.draft.json")
 
     for name in ("cohort_selection_v2.json", "ground_truth_v2.json"):
-        assert sha256(COHORT / name) == lock["sha256"][name], name
+        assert sha256_lf(COHORT / name) == lock["sha256"][name], name
     assert source == expected_manifest(), "source bundle differs from manifest"
     for name, key in (
         ("source_manifest_v2.json", "source_manifest_sha256"),
         ("environment_lock_v2.json", "environment_lock_sha256"),
         ("engine_source_lock_v2.json", "engine_source_lock_sha256"),
     ):
-        assert sha256(COHORT / name) == lock["stage2"][key], name
+        assert sha256_lf(COHORT / name) == lock["stage2"][key], name
 
     paths = sorted(set(
         p for pattern in ("core/**/*.py", "rq3/*.py", "shared/**/*.py")
@@ -60,13 +61,20 @@ def main() -> int:
     assert ids == {c["sample_id"] for c in ground_truth["criteria"]}
     assert ids == set(draft["logical_sample_ids"])
     assert draft["protocol_id"] == selection["cohort_id"]
-    assert draft["cohort_selection_sha256"] == sha256(COHORT / "cohort_selection_v2.json")
-    assert draft["cohort_manifest_sha256"] == sha256(COHORT / "source_manifest_v2.json")
-    assert draft["ground_truth_sha256"] == sha256(COHORT / "ground_truth_v2.json")
-    assert draft["cohort_lock_sha256"] == sha256(COHORT / "cohort_lock_v2.json")
+    assert draft["cohort_selection_sha256"] == sha256_lf(COHORT / "cohort_selection_v2.json")
+    assert draft["cohort_manifest_sha256"] == sha256_lf(COHORT / "source_manifest_v2.json")
+    assert draft["ground_truth_sha256"] == sha256_lf(COHORT / "ground_truth_v2.json")
+    assert draft["cohort_lock_sha256"] == sha256_lf(COHORT / "cohort_lock_v2.json")
     assert draft["engine_source_tree_sha256"] == digest
     assert draft["environment_lock"] == environment
     assert draft["dataset_version"] is None and draft["dataset_manifest_sha256"] is None
+    reference = lock["stage2"]["selection_snapshot_commit"]
+    assert len(reference) == 40 and all(c in "0123456789abcdef" for c in reference)
+    assert draft["cohort_selection_ref"] == draft["engine_commit_ref"] == reference
+    committed_selection = subprocess.check_output(
+        ["git", "show", f"{reference}:rq3/cohort/cohort_selection_v2.json"], cwd=ROOT
+    )
+    assert hashlib.sha256(committed_selection).hexdigest() == lock["sha256"]["cohort_selection_v2.json"]
     print(f"OK: {len(ids)} samples, {len(source['local_files_sha256_lf'])} source files, "
           f"{len(files)} engine files; protocol remains draft")
     return 0
