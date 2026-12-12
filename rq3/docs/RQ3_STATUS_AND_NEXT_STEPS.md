@@ -2,6 +2,8 @@
 
 **Cập nhật:** 2026-12-07. **Căn cứ:** mã, dữ liệu và báo cáo trong workspace sau khi pull `main`; đây là kiểm kê tiến độ, chưa phải kết quả thực nghiệm RQ3. Giao thức đánh giá đã được chốt trong [EVALUATION_PROTOCOL.md](EVALUATION_PROTOCOL.md) và `rq3/evaluation_protocol.json`.
 
+> **Lưu ý:** Đây là ảnh chụp lịch sử ngày 2026-12-07, trước các thay đổi và kết quả được ghi trong [quyết định phạm vi mới](RQ3_SCOPE_DECISION.md). Không dùng các nhận định “chưa chạy” trong tài liệu này làm trạng thái hiện tại.
+
 ## Kết luận ngắn
 
 RQ1 đã so sánh phân tích tĩnh và động độc lập; RQ2 đã hiện thực và đo pipeline định hướng tĩnh trên tập `dev`. RQ3 **đã hoàn thành chuẩn bị, kiểm định tập heldout và chốt giao thức đánh giá**, nhưng **chưa chạy pipeline RQ2 trên heldout, chưa tạo PoC tự sinh có thể replay, và chưa có số liệu để trả lời Câu hỏi 03**. `rq3/check_protocol.py` đã có và chạy được; `rq3/run_rq3.py`, harness, bộ replay, `rq3/demo.py` và báo cáo kết quả chưa có. `rq3/poc/` và `rq3/results/` hiện chỉ chứa `.gitkeep`.

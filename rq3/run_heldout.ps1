@@ -24,8 +24,8 @@ if (Test-Path $SolcDir) {
     $env:SOLCX_BINARY_PATH = $SolcDir
 }
 
-Write-Host "[1/5] Checking frozen new-blind protocol and clean Git state..." -ForegroundColor Cyan
-& $Python rq3\check_protocol.py --require-clean --require-new-blind
+Write-Host "[1/5] Checking frozen cohort protocol and clean Git state..." -ForegroundColor Cyan
+& $Python rq3\check_protocol.py --require-clean --require-frozen-cohort
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
 Write-Host "[2/5] Checking dataset manifest..." -ForegroundColor Cyan

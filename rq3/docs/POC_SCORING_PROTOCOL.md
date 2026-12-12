@@ -1,12 +1,12 @@
 # Quy tắc chấm PoC cho protocol RQ3 kế tiếp
 
-**Trạng thái:** Quy tắc chung đã định nghĩa để đưa vào protocol kế tiếp. Chưa phải protocol đã khóa: curator độc lập vẫn phải cung cấp cohort DVDF mới và tiêu chí ground truth riêng cho từng sample trước khi chạy.
+**Trạng thái:** Quy tắc chung cho cohort challenge DVDF được nhóm đăng ký trước. Chưa phải protocol đã khóa: sample IDs và ground truth cụ thể vẫn phải được chọn, ghi hash trước khi chạy.
 
 ## 1. Nguyên tắc
 
 Một candidate chỉ được tính là **PoC đã xác nhận** khi vừa tái hiện được oracle trên các lần replay độc lập, vừa được reviewer xác nhận hậu quả theo ground truth đã khóa của sample. Checker tự động là bằng chứng thực thi quan trọng nhưng không thay cho cờ adjudication `validated` cuối cùng. Kết quả O1/O2/O3, trace hoặc lãi của attacker, đứng riêng lẻ, không đủ để xác nhận lỗi.
 
-Ground truth cho từng sample phải được chốt trước khi chạy và giữ ngoài đầu vào của engine. Rubric cần có: setup sạch, thao tác sử dụng bình thường, điều kiện khai thác, hậu quả quan sát được, negative control và tiêu chí bác bỏ. Curator cung cấp `criteria_id` ổn định để gắn kết quả với rubric đã khóa; không đưa action sequence, seed hay lời giải vào harness/fuzzer.
+Ground truth cho từng sample phải được chốt trước khi chạy và giữ ngoài đầu vào của engine. Rubric cần có: setup sạch, thao tác sử dụng bình thường, điều kiện khai thác, hậu quả quan sát được, negative control và tiêu chí bác bỏ. Nhóm gán `criteria_id` ổn định để gắn kết quả với rubric đã khóa; không đưa action sequence, seed hay lời giải vào harness/fuzzer. Vì nhóm đã xem kết quả v1, cohort mới là cohort challenge đăng ký trước, không gọi là blind đối với nhóm nghiên cứu.
 
 ## 2. Các mức bằng chứng và trạng thái
 
@@ -48,7 +48,7 @@ Protocol kế tiếp giữ `replay_fresh_world_attempts=3`. Mỗi lần dùng Wo
 
 ## 5. Chỉ số chính và tổng hợp
 
-`primary_detection=validated_poc` được tính theo **sample**, không theo số PoC hoặc số seed. Một PoC đủ điều kiện khi oracle được tái hiện 3/3 và reviewer độc lập ghi `validated=true` theo rubric; checker tự động đạt được báo thêm nhưng không tự đặt cờ adjudication:
+`primary_detection=validated_poc` được tính theo **sample**, không theo số PoC hoặc số seed. Một PoC đủ điều kiện khi oracle được tái hiện 3/3 và reviewer ghi `validated=true` theo rubric; checker tự động đạt được báo thêm nhưng không tự đặt cờ adjudication. Nếu người chấm thuộc nhóm phát triển, phải khai báo điều đó trong báo cáo:
 
 ```text
 validated_poc_recall =
@@ -62,14 +62,14 @@ Trong kết quả hiện tại, `oracle_reproduced_samples` là replay oracle; `
 
 ## 6. Bản ghi validation thủ công
 
-Mỗi quyết định thủ công phải tham chiếu artifact hash, `sample_id`, mode/seed, `criteria_id`, phương thức và bằng chứng hậu quả của cả ba replay. Ví dụ dạng dữ liệu:
+Mỗi quyết định thủ công phải tham chiếu artifact hash, `sample_id`, mode/seed, `criteria_id`, phương thức và bằng chứng hậu quả của cả ba replay. Nếu nhóm tự adjudicate, cần khai báo rõ và lưu bằng chứng để người khác có thể kiểm tra. Ví dụ dạng dữ liệu:
 
 ```json
 {
   "sample_id::G::seed0": {
     "validated": true,
     "method": "manual_ground_truth",
-    "criteria_id": "curator-assigned-id",
+    "criteria_id": "team-assigned-criteria-id",
     "artifact_hash": "sha256-from-poc-artifact",
     "evidence": {
       "oracle_attempts_passed": 3,
@@ -79,13 +79,13 @@ Mỗi quyết định thủ công phải tham chiếu artifact hash, `sample_id`
 }
 ```
 
-Curator phải thay `criteria_id` mẫu bằng ID thật gắn với rubric và hash đã khóa trước khi chạy. Bản ghi `validated=true` không hợp lệ nếu chỉ dựa vào trace, oracle hoặc tuyên bố của engine mà không có bằng chứng hậu quả.
+Nhóm phải thay `criteria_id` mẫu bằng ID thật gắn với rubric và hash đã khóa trước khi chạy. Bản ghi `validated=true` không hợp lệ nếu chỉ dựa vào trace, oracle hoặc tuyên bố của engine mà không có bằng chứng hậu quả.
 
 ## 7. Điều kiện còn lại trước khi khóa
 
 Rubric này chốt cách tính điểm chung, nhưng **chưa đủ để mở lượt chạy**. Trước khi phát hành protocol mới cần:
 
-1. curator phê duyệt sample IDs DVDF mới và rubric ground truth/negative control cho từng sample;
+1. nhóm chọn sample IDs DVDF mới, ghi lý do chọn và kiểm tra không trùng các tập đã dùng;
 2. lưu hash của cohort và rubric trong protocol;
 3. bảo đảm mọi PoC O1/O2 được xác nhận bằng checker riêng hoặc adjudication thủ công theo mục 6. Trong implementation hiện tại, O1/O2 không tự động trở thành ground-truth validated chỉ nhờ oracle replay;
-4. không dùng cohort này cho phát triển engine sau khi đã mở kết quả.
+4. không dùng cohort này cho phát triển engine sau khi đã mở kết quả; nếu dùng để sửa engine, các kết quả sau sửa phải được báo là vòng follow-up mới.

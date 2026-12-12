@@ -1,22 +1,22 @@
-# RQ3. Công cụ có phát hiện được lỗi kinh tế / liên contract chưa thấy trước và sinh PoC chạy lại được không?
+# RQ3. Công cụ hybrid có phát hiện và tái hiện được lỗi kinh tế/liên contract trong các challenge DVDF chưa dùng cho phát triển không?
 
 ## Phạm vi dataset đã chốt
 
 **Phạm vi dataset được tách theo câu hỏi nghiên cứu:** RQ1/RQ2 dùng split dev từ DeFiVulnLabs cùng các fixture `designed` được báo riêng; RQ3 chọn Damn Vulnerable DeFi v4 (DVDF) làm nguồn đánh giá heldout. Không đặt hai bản port cùng một ví dụ upstream ở hai split.
 
-`rq3-heldout-v1` là cohort lịch sử gồm sáu mẫu DVDF; kết quả đã được xem nên không phải cohort blind mới. Giữ nguyên artifact v1, không gộp kết quả với protocol sau. `rq3-extended-v2` là thí nghiệm khám phá sau khi đã xem v1, không được gọi là blind heldout. Cohort DVDF blind tiếp theo đang chờ curator độc lập cung cấp và thẩm định danh sách; chưa có sample IDs được chấp nhận để khóa protocol mới.
+Phạm vi kết luận RQ3 được giới hạn ở khả năng của **engine đã đóng băng** trên một cohort challenge DVDF được nhóm chọn và đăng ký trước. “Chưa dùng” nghĩa là các contract trong cohort không được dùng làm đầu vào hay mục tiêu điều chỉnh engine trước lượt đánh giá; cohort này không được mô tả là blind đối với nhóm nghiên cứu.
 
-Catalog có 15 ví dụ DeFiVulnLabs được chọn vào split dev (16 cặp do `Visibility.sol` có hai bản port), 42 ví dụ bị loại và 4 cặp `designed`; đây là phạm vi phát triển/đánh giá RQ1–RQ2, không phải nguồn heldout RQ3. Các mẫu DVDF của v1 cũng đã được dùng để phát triển và xem kết quả; không chuyển chúng thành “chưa thấy trước” bằng cách đổi protocol ID. Nếu curator không tìm được cohort DVDF đủ độc lập, phải thu hẹp phạm vi kết luận hoặc báo các nhóm lỗi chưa được đo. Engine follow-up sau v1 (token, action composition, O3 và xác nhận PoC) đã được regression-tested; chỉ khóa protocol mới sau khi danh sách cohort và ground truth được phê duyệt.
+`rq3-heldout-v1` là cohort lịch sử gồm sáu mẫu DVDF; kết quả đã được xem và một số miss reason đã dùng để phát triển engine. `rq3-extended-v2` cũng là thí nghiệm khám phá đã biết. Giữ nguyên artifact của cả hai; không đổi tên hoặc gộp chúng vào cohort mới.
 
-DVDF là bộ thử thách học tập; cohort RQ3 kiểm tra tổng quát hóa sang **thử thách chưa dùng trong phát triển**, không chứng minh phát hiện lỗ hổng mới trên giao thức mainnet.
+DVDF là bộ thử thách học tập, không phải tập giao thức production. Kết quả trên DVDF **không chứng minh** phát hiện lỗ hổng mới trên mainnet hay tính đại diện cho toàn bộ DeFi. Nếu không đủ mẫu mới hỗ trợ một lớp lỗi, phải báo lớp đó là chưa được đánh giá. Cohort do nhóm chọn sau khi đã thấy v1 là một **cohort challenge đăng ký trước**, không phải holdout mù hay mẫu thống kê đại diện.
 
-**Lượt v1 đã thực hiện:** chạy công cụ trên sáu mẫu DVDF hiện có. Báo cáo giữ giá trị lịch sử; không dùng cohort này làm heldout blind cho lượt tiếp theo.
+**Lượt v1 đã thực hiện:** chạy công cụ trên sáu mẫu DVDF hiện có. Báo cáo giữ giá trị lịch sử; không dùng cohort này để tuyên bố tổng quát hóa sang mẫu chưa dùng.
 
 **Dùng lại:** toàn bộ `core/`. Đáp án để chấm: `labels.csv` (split heldout) và test tấn công trong `tests/heldout/`.
 
 ## Engine follow-up sau v1
 
-Các thay đổi sau đây là cải tiến công cụ và regression test cục bộ; không sửa hay tái phân loại kết quả `rq3-heldout-v1`, và không tự tạo ra một heldout blind mới:
+Các thay đổi sau đây là cải tiến công cụ và regression test cục bộ; không sửa hay tái phân loại kết quả `rq3-heldout-v1`, và không tự tạo ra bằng chứng tổng quát hóa trên cohort mới:
 
 - Guided swap chọn token từ `World.tokens`, có regression trên cặp DVT/WETH.
 - Các World RQ3 bật action composition ABI-derived: dynamic array, nested calldata tới ABI contract/token trong World, callback transaction qua các hàm flash-loan, nhiều actor, tua thời gian; `AttackerAgent` có ERC721 receiver tổng quát. Không có seed hay action đặc thù theo sample.
@@ -26,11 +26,11 @@ Các thay đổi sau đây là cải tiến công cụ và regression test cục
 
 `oracle_reproduced` chỉ cho biết chuỗi đã lặp lại O1/O2/O3 trên World mới; riêng điều đó không xác nhận hậu quả đặc thù của mẫu. `replayed` và `ground_truth_validated` chỉ là true khi một `invariant_check` tường minh chạy thành công trên mọi lần replay. Nếu không truyền checker, kết quả có `validation_status="oracle_only"`, `invariant_checked=false` và không được tính là PoC đã xác nhận tự động. O3 dùng checker kiểm tra thao tác hợp lệ thành công trước chuỗi và thất bại sau chuỗi; O1/O2 cần checker hậu quả riêng để đạt `ground_truth_validated`.
 
-Chỉ số chính `validated_poc` còn yêu cầu reviewer độc lập ghi `validated=true` sau khi đối chiếu bằng chứng với rubric ground truth đã khóa; xác nhận tự động không thay cho bước adjudication này. Do đó `oracle_reproduced`, `ground_truth_validated` tự động và `validated` thủ công là ba trạng thái riêng.
+Chỉ số chính `validated_poc` còn yêu cầu reviewer ghi `validated=true` sau khi đối chiếu bằng chứng với rubric ground truth đã khóa; xác nhận tự động không thay cho adjudication. Nếu người chấm thuộc nhóm phát triển, báo cáo phải khai báo rõ và lưu đủ bằng chứng để có thể kiểm tra lại. Do đó `oracle_reproduced`, `ground_truth_validated` tự động và `validated` thủ công là ba trạng thái riêng.
 
 Các artifact replay cũ chỉ có `replayed`/`invariant_confirmed` theo logic trước khi siết này không được coi là ground-truth validated. Bộ tổng hợp chỉ tính replay được xác nhận nếu artifact ghi rõ `ground_truth_validated=true`; đồng thời báo riêng số lượt `oracle_reproduced`.
 
-Rubric chấm candidate, oracle replay, ground-truth validation và chỉ số `validated_poc` cho protocol tiếp theo nằm trong [POC_SCORING_PROTOCOL.md](docs/POC_SCORING_PROTOCOL.md). Rubric chung đã định nghĩa; tiêu chí cụ thể từng sample vẫn phải được curator khóa cùng cohort mới.
+Rubric chấm candidate, oracle replay, ground-truth validation và chỉ số `validated_poc` cho protocol tiếp theo nằm trong [POC_SCORING_PROTOCOL.md](docs/POC_SCORING_PROTOCOL.md). Rubric chung đã định nghĩa; nhóm phải khóa tiêu chí ground truth cho từng sample cùng cohort mới.
 
 Do action space và oracle đã đổi so với giao thức lịch sử, không dùng `rq3-heldout-v1` làm giao thức cho lượt đánh giá kế tiếp. Cần khóa protocol ID/configuration mới trước khi chạy cohort mới. Các test regression tập trung:
 

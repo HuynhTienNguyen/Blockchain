@@ -1,10 +1,12 @@
-# Báo cáo RQ3 — Đánh giá phát hiện lỗi chưa thấy trước và sinh PoC chạy lại được
+# Báo cáo RQ3 — Kết quả lịch sử trên DVDF và khả năng sinh PoC
 
-> **Phạm vi dataset:** RQ1/RQ2 dùng split dev từ DeFiVulnLabs; RQ3 chọn Damn Vulnerable DeFi v4 (DVDF) làm nguồn heldout. Báo cáo này ghi lại cohort DVDF lịch sử `rq3-heldout-v1`, gồm sáu mẫu đã được chạy và xem kết quả; cohort này không còn blind cho lượt kế tiếp. `rq3-extended-v2` là vòng khám phá sau v1. Giữ nguyên số liệu lịch sử, không gộp hai vòng hoặc dùng chúng thay cho cohort blind mới đang chờ curator độc lập. Xem [README.md](README.md#phạm-vi-dataset-đã-chốt) để biết trạng thái cohort tiếp theo.
+> **Phạm vi dataset:** RQ1/RQ2 dùng split dev từ DeFiVulnLabs; RQ3 chọn Damn Vulnerable DeFi v4 (DVDF) làm nguồn challenge. Báo cáo này ghi cohort lịch sử `rq3-heldout-v1`, gồm sáu mẫu đã được chạy và xem kết quả; không dùng cohort này làm bằng chứng trên mẫu chưa dùng. `rq3-extended-v2` là vòng khám phá sau v1. Giữ nguyên số liệu lịch sử, không gộp hai vòng với cohort mới. DVDF là bộ thử thách học tập, không đại diện cho protocol DeFi production. Xem [README.md](README.md#phạm-vi-dataset-đã-chốt) để biết phạm vi kết luận RQ3.
 
-## 1. Câu hỏi nghiên cứu & Giao thức đánh giá (`rq3-heldout-v1`)
+## 1. Phạm vi câu hỏi và giao thức lịch sử
 
-**Câu hỏi 03:** Khi giữ nguyên công cụ của RQ1/RQ2 (không chỉnh sửa theo đáp án) trên tập `dataset/heldout/`, công cụ phát hiện được những lỗi nào, có tự sinh được chuỗi PoC chạy lại được trên môi trường sạch không, và bỏ sót vì sao?
+**Câu hỏi đánh giá cho cohort kế tiếp (chưa có kết quả):** Với engine đã đóng băng, công cụ có phát hiện và xác nhận được lỗi logic kinh tế/liên contract trong cohort challenge DVDF mới do nhóm đăng ký trước, đồng thời sinh PoC replay được không? Câu hỏi này không kiểm chứng lỗ hổng mới trên protocol production; cohort mới cũng không được gọi là blind đối với nhóm nghiên cứu.
+
+Báo cáo bên dưới chỉ trình bày kết quả lịch sử của `rq3-heldout-v1`; các kết quả đó chưa trả lời câu hỏi đánh giá cho cohort kế tiếp.
 
 ### Thiết lập thực nghiệm đã khóa (`rq3-heldout-v1`)
 - **Tài liệu giao thức:** [evaluation_protocol.json](evaluation_protocol.json) (`protocol_sha256 = 9079799df9f1178ea3d89654068bc2bb1a595ce63a6b47507691e9be5fa5407c`).
@@ -14,7 +16,10 @@
   - Môi trường: Python `3.12.13`, Vyper `0.4.3`, backend `titanoboa`.
 - **Tham số cố định:** 3 chế độ `S` (`core.static.analyze`), `D` (`fuzz_with_guide(..., mode="D")`), `G` (`build_plan` + `fuzz_with_guide(..., mode="G")`); seeds `[0, 1, 2, 3, 4]` cho `D`/`G`; ngân sách `3.000` chuỗi/seed; tối đa `10` action cấp cao (`MAX_LEN = 10`); timeout `600s`/run; replay `3` lần trên `World` sạch. Tổng cộng **66 lượt chạy** (`6 S + 30 D + 30 G`).
 
-### Lệnh tái lập chính thức
+### Lệnh của lượt lịch sử v1
+
+Các lệnh sau mô tả cách chạy ban đầu của v1, không phải lệnh chạy cohort mới. Không chạy lại chúng để tạo kết quả prospective; runner hiện tại từ chối protocol v1.
+
 ```powershell
 $env:PYTHONUTF8=1
 .\.venv\Scripts\python.exe rq3\check_protocol.py --require-clean
@@ -66,7 +71,7 @@ Nguồn số liệu: [summary.md](results/summary.md), [summary_modes.csv](resul
 ## 4. Giới hạn của tập `rq3-heldout-v1`
 
 - **Không đo được FPR / Precision:** Tập 6 mẫu đều là bản lỗi (`Fixed = 0`), không có contract an toàn đối chứng.
-- **Chưa có mẫu `lien_contract`:** Không thể kết luận độ phủ cho lỗi liên contract thực tế từ 6 mẫu `v1`.
+- **Chưa có mẫu `lien_contract`:** Không thể kết luận độ phủ cho nhóm lỗi đó từ 6 mẫu `v1`.
 - **Bản port tối giản:** Các mẫu từ Damn Vulnerable DeFi v4 đã được rút gọn hợp đồng phụ trợ; `puppet` là biến thể của lớp oracle spot đã xuất hiện ở `dev`.
 
 ---

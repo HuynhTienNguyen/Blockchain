@@ -24,7 +24,7 @@ def _new_protocol() -> tuple[dict, dict, str]:
         "primary_unit": "sample",
         "primary_detection": "validated_poc",
         "backend": "titanoboa",
-        "curator_approval_ref": "independent-curator-record",
+        "cohort_selection_ref": "pre-registered-cohort-record",
         "cohort_manifest_sha256": "3" * 64,
         "ground_truth_sha256": "4" * 64,
         "dataset_manifest_sha256": "5" * 64,
@@ -41,7 +41,7 @@ def test_accepts_configured_cohort_size_and_frozen_environment():
         "new-dataset-version",
         cfg["sample_ids"],
         10,
-        require_new_blind=True,
+        require_frozen_cohort=True,
         local_environment=environment,
         dataset_manifest_sha256=manifest_hash,
     )
@@ -57,7 +57,7 @@ def test_rejects_mismatched_sample_list():
         "new-dataset-version",
         [cfg["sample_ids"][0]],
         10,
-        require_new_blind=True,
+        require_frozen_cohort=True,
         local_environment=environment,
         dataset_manifest_sha256=manifest_hash,
     )
@@ -65,7 +65,7 @@ def test_rejects_mismatched_sample_list():
     assert any("sample list differs" in error for error in errors)
 
 
-def test_blocks_historical_cohort_as_new_blind():
+def test_blocks_historical_cohort_as_new_evaluation():
     cfg, environment, manifest_hash = _new_protocol()
     cfg["protocol_id"] = "rq3-heldout-v1"
     cfg["dataset_version"] = "961130b4b17c"
@@ -76,7 +76,7 @@ def test_blocks_historical_cohort_as_new_blind():
         "961130b4b17c",
         cfg["sample_ids"],
         10,
-        require_new_blind=True,
+        require_frozen_cohort=True,
         local_environment=environment,
         dataset_manifest_sha256=manifest_hash,
     )

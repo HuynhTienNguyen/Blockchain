@@ -42,7 +42,7 @@ def validate_protocol(
     dataset_sample_ids: list[str],
     max_actions: int,
     *,
-    require_new_blind: bool = False,
+    require_frozen_cohort: bool = False,
     local_environment: dict[str, Any] | None = None,
     dataset_manifest_sha256: str | None = None,
 ) -> list[str]:
@@ -76,8 +76,8 @@ def validate_protocol(
                 f"sample list differs from manifest: actual={dataset_sample_ids}, "
                 f"expected={sorted(configured_samples)}"
             )
-        if require_new_blind and HISTORICAL_SAMPLE_IDS.intersection(configured_samples):
-            errors.append("new blind cohort includes samples exposed in rq3-heldout-v1")
+        if require_frozen_cohort and HISTORICAL_SAMPLE_IDS.intersection(configured_samples):
+            errors.append("new cohort includes samples exposed in rq3-heldout-v1")
 
     modes = cfg.get("modes")
     if (
@@ -117,13 +117,13 @@ def validate_protocol(
     if cfg.get("primary_detection") != "validated_poc":
         errors.append("primary_detection must be validated_poc")
 
-    if require_new_blind:
+    if require_frozen_cohort:
         if isinstance(protocol_id, str) and protocol_id in HISTORICAL_PROTOCOL_IDS:
-            errors.append(f"{protocol_id} is historical and cannot be run as a new blind evaluation")
+            errors.append(f"{protocol_id} is historical and cannot be run as a new evaluation")
         if isinstance(dataset_version, str) and dataset_version in HISTORICAL_DATASET_VERSIONS:
             errors.append(f"{dataset_version} is a historical dataset version")
-        if not isinstance(cfg.get("curator_approval_ref"), str) or not cfg["curator_approval_ref"].strip():
-            errors.append("curator_approval_ref is required for a new blind cohort")
+        if not isinstance(cfg.get("cohort_selection_ref"), str) or not cfg["cohort_selection_ref"].strip():
+            errors.append("cohort_selection_ref is required for a pre-registered new cohort")
         for field in ("cohort_manifest_sha256", "ground_truth_sha256", "dataset_manifest_sha256"):
             value = cfg.get(field)
             if not isinstance(value, str) or re.fullmatch(r"[0-9a-f]{64}", value) is None:
@@ -136,7 +136,7 @@ def validate_protocol(
 
         environment_lock = cfg.get("environment_lock")
         if not isinstance(environment_lock, dict):
-            errors.append("environment_lock is required for a new blind protocol")
+            errors.append("environment_lock is required for a new frozen-cohort protocol")
         elif local_environment is not None and environment_lock != local_environment:
             errors.append("environment_lock differs from the active Python/requirements/solc environment")
 
@@ -167,9 +167,9 @@ def main() -> int:
         help="fail if Git has staged, modified or untracked files",
     )
     parser.add_argument(
-        "--require-new-blind",
+        "--require-frozen-cohort",
         action="store_true",
-        help="require curator and environment locks; reject historical cohorts",
+        help="require a pre-registered cohort and environment locks; reject historical cohorts",
     )
     args = parser.parse_args()
 
@@ -186,13 +186,13 @@ def main() -> int:
     entries = ds.entries(split if isinstance(split, str) else None)
     samples = sorted(entry.file for entry in entries if entry.role == "sample")
     manifest_sha256 = hashlib.sha256((ds.root / "manifest.json").read_bytes()).hexdigest()
-    environment_lock = current_environment_lock() if args.require_new_blind else None
+    environment_lock = current_environment_lock() if args.require_frozen_cohort else None
     errors = validate_protocol(
         cfg,
         manifest["dataset_version"],
         samples,
         MAX_LEN,
-        require_new_blind=args.require_new_blind,
+        require_frozen_cohort=args.require_frozen_cohort,
         local_environment=environment_lock,
         dataset_manifest_sha256=manifest_sha256,
     )
