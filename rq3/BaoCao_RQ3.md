@@ -6,6 +6,8 @@
 
 **Câu hỏi đánh giá cho cohort kế tiếp (chưa có kết quả):** Với engine đã đóng băng, công cụ có phát hiện và xác nhận được lỗi logic kinh tế/liên contract trong cohort challenge DVDF mới do nhóm đăng ký trước, đồng thời sinh PoC replay được không? Câu hỏi này không kiểm chứng lỗ hổng mới trên protocol production; cohort mới cũng không được gọi là blind đối với nhóm nghiên cứu.
 
+**Cohort đã chọn và khóa digest, chưa chạy:** `rq3-dvdf-preregistered-v2` gồm `the-rewarder`, `shards`, `climber`, `curvy-puppet` và `puppet-v3`, với ground truth riêng theo mẫu. Năm nhóm phân tích theo sample thuộc bốn họ lỗi rộng: accounting, governance, price-oracle dependency và cross-contract read-only reentrancy; Curvy Puppet còn có hậu quả liquidation. Các họ lỗi rộng có giao với dev hoặc lượt lịch sử, nên đây là challenge implementations chưa dùng trước đó, không phải lớp lỗ hổng mới. Snapshot nguồn/công cụ giai đoạn 2 đã commit, nhưng cohort chưa tích hợp đầy đủ vào manifest/harness, hai mẫu cần mainnet fork cố định chưa có setup offline đã kiểm chứng, và chưa có kết quả S/D/G. Xem [biên bản chọn cohort và ground truth](docs/COHORT_SELECTION_AND_GROUND_TRUTH_V2.md).
+
 Báo cáo bên dưới chỉ trình bày kết quả lịch sử của `rq3-heldout-v1`; các kết quả đó chưa trả lời câu hỏi đánh giá cho cohort kế tiếp.
 
 ### Thiết lập thực nghiệm đã khóa (`rq3-heldout-v1`)

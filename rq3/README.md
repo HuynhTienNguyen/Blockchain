@@ -10,6 +10,10 @@ Phạm vi kết luận RQ3 được giới hạn ở khả năng của **engine 
 
 DVDF là bộ thử thách học tập, không phải tập giao thức production. Kết quả trên DVDF **không chứng minh** phát hiện lỗ hổng mới trên mainnet hay tính đại diện cho toàn bộ DeFi. Nếu không đủ mẫu mới hỗ trợ một lớp lỗi, phải báo lớp đó là chưa được đánh giá. Cohort do nhóm chọn sau khi đã thấy v1 là một **cohort challenge đăng ký trước**, không phải holdout mù hay mẫu thống kê đại diện.
 
+Cohort kế tiếp được chọn và khóa digest là `rq3-dvdf-preregistered-v2`, gồm `the-rewarder`, `shards`, `climber`, `curvy-puppet` và `puppet-v3`: năm nhóm phân tích theo sample, thuộc bốn họ lỗi rộng (accounting, governance, oracle, read-only reentrancy). Xem [biên bản chọn cohort và ground truth](docs/COHORT_SELECTION_AND_GROUND_TRUTH_V2.md). Các họ lỗi rộng đã có trong dev hoặc cohort lịch sử; không tuyên bố lớp lỗi mới. Hai mẫu cuối cần mainnet fork ở block cố định và chưa được dựng offline. Snapshot nguồn/công cụ của giai đoạn 2 đã được commit; năm mẫu chưa được tích hợp đầy đủ vào manifest/harness nên chưa thể dùng làm kết quả đánh giá. Flash loan, share inflation và permissionless interaction chưa được đánh giá độc lập trong cohort này.
+
+Snapshot nguồn và công cụ của giai đoạn 2 nằm trong [STAGE2_LOCK.md](cohort/STAGE2_LOCK.md). Bundle cục bộ, dependency, compiler và draft protocol đã có hash; `dataset/manifest.json` và protocol chạy chính vẫn phải chờ kiểm định harness/negative controls của giai đoạn 3. Có thể kiểm tra phần đã khóa bằng `python rq3/cohort/check_stage2_lock.py`.
+
 **Lượt v1 đã thực hiện:** chạy công cụ trên sáu mẫu DVDF hiện có. Báo cáo giữ giá trị lịch sử; không dùng cohort này để tuyên bố tổng quát hóa sang mẫu chưa dùng.
 
 **Dùng lại:** toàn bộ `core/`. Đáp án để chấm: `labels.csv` (split heldout) và test tấn công trong `tests/heldout/`.
@@ -30,7 +34,7 @@ Chỉ số chính `validated_poc` còn yêu cầu reviewer ghi `validated=true` 
 
 Các artifact replay cũ chỉ có `replayed`/`invariant_confirmed` theo logic trước khi siết này không được coi là ground-truth validated. Bộ tổng hợp chỉ tính replay được xác nhận nếu artifact ghi rõ `ground_truth_validated=true`; đồng thời báo riêng số lượt `oracle_reproduced`.
 
-Rubric chấm candidate, oracle replay, ground-truth validation và chỉ số `validated_poc` cho protocol tiếp theo nằm trong [POC_SCORING_PROTOCOL.md](docs/POC_SCORING_PROTOCOL.md). Rubric chung đã định nghĩa; nhóm phải khóa tiêu chí ground truth cho từng sample cùng cohort mới.
+Rubric chấm candidate, oracle replay, ground-truth validation và chỉ số `validated_poc` cho protocol tiếp theo nằm trong [POC_SCORING_PROTOCOL.md](docs/POC_SCORING_PROTOCOL.md). Tiêu chí ground truth theo sample đã được ghi riêng trong [ground_truth_v2.json](cohort/ground_truth_v2.json); vẫn cần tích hợp và khóa hash trong protocol mới trước khi chạy.
 
 Do action space và oracle đã đổi so với giao thức lịch sử, không dùng `rq3-heldout-v1` làm giao thức cho lượt đánh giá kế tiếp. Cần khóa protocol ID/configuration mới trước khi chạy cohort mới. Các test regression tập trung:
 

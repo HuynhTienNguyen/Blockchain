@@ -1,7 +1,7 @@
 # Quyết định phạm vi dataset và nhóm lỗi cho RQ3
 
 **Ngày chốt:** 2026-12-12
-**Trạng thái:** Quyết định phạm vi nghiên cứu; chưa phải protocol cho cohort đánh giá kế tiếp.
+**Trạng thái:** Phạm vi đã chốt; cohort và ground truth mới đã đăng ký, nhưng chưa đủ điều kiện chạy.
 
 ## 1. Quyết định dataset
 
@@ -44,23 +44,28 @@ Kết quả hiện lưu trong [`rq3/results/summary.md`](../results/summary.md):
 
 Vì kết quả và miss reason v1 đã được xem, mọi thay đổi công cụ sau đó rồi chạy lại cùng sáu mẫu chỉ được báo là **follow-up/regression**. Không gọi lượt chạy đó là đánh giá trên cohort mới. Không sửa `rq3-heldout-v1` để đưa kết quả sau sửa vào cùng bảng.
 
-## 4. Heldout mới và điều kiện đánh giá tiếp theo
+## 4. Cohort mới và điều kiện đánh giá tiếp theo
 
-Nếu cần kết luận sau khi sửa công cụ, nhóm tạo cohort/protocol mới bằng các thử thách DVDF chưa dùng làm đầu vào hoặc mục tiêu điều chỉnh engine. Rà soát các ứng viên trong [`dataset/catalog/candidates.csv`](../../dataset/catalog/candidates.csv), đặc biệt:
+Nhóm đã chọn cohort `rq3-dvdf-preregistered-v2` với năm thử thách DVDF chưa dùng trong v1/v2:
 
-- `the-rewarder`: cần xử lý hạ tầng Merkle proof;
-- `climber`: phụ thuộc UUPS/proxy và access-control;
-- `shards`: phụ thuộc ERC1155/clones và có phạm vi lớn;
-- không chọn `naive-receiver` hoặc các biến thể Puppet chỉ để tăng số lượng nếu chúng trùng gốc lỗi với dev hoặc mẫu đã chọn.
+- `the-rewarder`: claim-state và entitlement accounting;
+- `shards`: arithmetic và marketplace settlement accounting;
+- `climber`: governance và timelock access-control ordering;
+- `curvy-puppet`: cross-contract read-only reentrancy gắn với định giá Curve LP và hậu quả liquidation;
+- `puppet-v3`: phụ thuộc TWAP ngắn của Uniswap V3, khác giá spot của Puppet v1.
 
-Các ứng viên này **chưa được chọn**. Với mỗi mẫu, nhóm phải rà nguồn/port, xác minh điều kiện khai thác và hành vi bình thường, kiểm tra trùng lặp với tập dev/v1/v2, rồi ghi tiêu chí chọn trước khi chạy. Không dùng kết quả cohort mới để tiếp tục chỉnh engine rồi vẫn báo cùng lượt đánh giá. Nếu không đủ mẫu cho một lớp, thu hẹp kết luận; không tuyên bố đã đánh giá cả năm nhóm.
+Biên bản lựa chọn và rubric ground truth theo sample nằm trong [`COHORT_SELECTION_AND_GROUND_TRUTH_V2.md`](COHORT_SELECTION_AND_GROUND_TRUTH_V2.md), cùng JSON chọn cohort và ground truth trong [`../cohort/`](../cohort/); các digest được ghi trong `cohort_lock_v2.json`. Snapshot nguồn/công cụ giai đoạn 2 đã commit; các `reject` cũ trong catalog phản ánh chi phí tích hợp, không hàm ý các harness đã sẵn sàng.
+
+Các nhóm rộng có giao với dev (`RewardPool`, `RoundingVault`, `Council`, `EthVault/VaultLender`, `SpotLending`) hoặc lượt v1. Đặc biệt, read-only reentrancy và oracle manipulation không phải lớp lỗi mới của engine. Chỉ mô tả đây là generalization sang năm challenge implementation chưa dùng làm input đánh giá; không tuyên bố phát hiện lớp lỗ hổng mới.
+
+Năm nhóm phân tích theo sample thuộc bốn họ lỗi rộng: accounting (hai cơ chế), governance, price-oracle dependency và cross-contract read-only reentrancy. `curvy-puppet` còn có hậu quả liquidation nhưng không đủ một mình để kết luận recall riêng cho họ liquidation. Cohort chưa đánh giá độc lập flash-loan-assisted attack, share inflation hoặc permissionless interaction. Hai mẫu thêm vào cần mainnet fork ở block cố định; nếu không dựng lại offline được, phải ghi phiên bản thay đổi lựa chọn trước khi đánh giá và báo khoảng trống độ phủ. Không dùng kết quả cohort mới để tiếp tục chỉnh engine rồi vẫn báo cùng lượt đánh giá.
 
 Trước lượt đánh giá mới:
 
 1. Engine follow-up cho token selection, ABI action composition và callback đã được implement/regression-tested; không mã hóa exploit theo tên mẫu.
 2. O3 availability probe trước/sau can thiệp đã được implement; tiếp tục dùng thao tác hợp lệ được kiểm tra trước, không chỉ dựa vào O1/O2.
 3. Replay hỗ trợ O3 và đã test ba lần trên World sạch; khi chấm mẫu mới vẫn cần xác nhận hậu quả theo ground truth.
-4. Tạo protocol mới, khóa manifest, danh sách sample, seed/budget/timeout, ground truth và phiên bản compiler/dependencies **trước** khi chạy cohort.
+4. Tích hợp năm challenge, dựng offline hai fork cố định và kiểm tra setup/negative control; sau đó tạo protocol mới, khóa manifest, danh sách sample, seed/budget/timeout, ground truth hashes và phiên bản compiler/dependencies **trước** khi chạy cohort.
 5. Chạy `S`, `D`, `G` với cùng setup và ngân sách; báo riêng `flagged`, `candidate`, `replayed`, `validated`, `exhausted`, `timeout`, `error`. Không tính timeout/error là âm tính.
 
 Protocol v1 chỉ là tham chiếu lịch sử; lượt đánh giá mới phải có protocol ID/hash mới. Đây là cohort challenge được nhóm chọn và đăng ký trước, không phải mẫu ngẫu nhiên/holdout mù. Không tính FPR trên cohort chỉ có mẫu lỗi; muốn đo FPR cần thêm mẫu an toàn/bản sửa độc lập và chốt chúng trước khi chạy.
@@ -92,5 +97,5 @@ Kiểm tra ngày 2026-12-12:
 
 - Python 3.12.13 và toàn bộ 96 gói trong `configs/requirements-lock.txt` khớp pin; lock SHA-256 là `7d4c1c108f05dc41de5af8d068c5464162fba5658fd53f61ab689f161a84d03e`.
 - Solidity compiler cục bộ: 0.8.28 (`76a71001309810aafd0462d9b2f2612bf19b89550c866140edca26e533de06bc`) và 0.7.6 (`9214e06741c5cb51a61d745697c905f37480c0c8da1d5ac69e`), các giá trị là SHA-256 của binary Windows hiện tại.
-- Preflight được cập nhật để đối chiếu sample list theo manifest thay vì giả định đúng sáu mẫu. Runner yêu cầu `--require-frozen-cohort`, từ chối protocol lịch sử và yêu cầu cohort selection reference, hash cohort/ground truth/manifest cùng environment lock khớp máy chạy.
-- Cohort challenge mới và ground truth vẫn chưa được nhóm chọn/đăng ký. `rq3/evaluation_protocol.json` giữ nguyên v1; cổng frozen-cohort hiện phải từ chối và không được chạy đánh giá mới.
+- Preflight được cập nhật để đối chiếu sample list theo manifest thay vì giả định đúng sáu mẫu. `check_protocol.py --require-frozen-cohort` từ chối protocol lịch sử và yêu cầu cohort selection reference, hash cohort/ground truth/manifest cùng environment lock khớp máy chạy; runner hiện chưa tự gọi cổng này, nên phải nối vào đường chạy mới trước đánh giá.
+- Cohort `rq3-dvdf-preregistered-v2` và rubric ground truth đã được chọn/đăng ký trong `rq3/cohort/`; hash của danh sách, rubric và 26 tệp upstream được ghi trong lock. Tuy nhiên năm challenge chưa được tích hợp đầy đủ vào manifest/harness. `rq3/evaluation_protocol.json` vẫn giữ nguyên v1; cổng frozen-cohort phải từ chối và không được chạy đánh giá mới cho đến khi protocol mới được tạo và khóa.

@@ -1,6 +1,6 @@
 # Quy tắc chấm PoC cho protocol RQ3 kế tiếp
 
-**Trạng thái:** Quy tắc chung cho cohort challenge DVDF được nhóm đăng ký trước. Chưa phải protocol đã khóa: sample IDs và ground truth cụ thể vẫn phải được chọn, ghi hash trước khi chạy.
+**Trạng thái:** Quy tắc chung cho cohort challenge DVDF được nhóm đăng ký trước. Cohort `rq3-dvdf-preregistered-v2` và ground truth đã được chọn; protocol đánh giá vẫn chưa khóa vì challenge chưa tích hợp và các hash chưa được gắn vào protocol mới.
 
 ## 1. Nguyên tắc
 
@@ -83,9 +83,9 @@ Nhóm phải thay `criteria_id` mẫu bằng ID thật gắn với rubric và ha
 
 ## 7. Điều kiện còn lại trước khi khóa
 
-Rubric này chốt cách tính điểm chung, nhưng **chưa đủ để mở lượt chạy**. Trước khi phát hành protocol mới cần:
+Rubric chung và ground truth cho năm sample đã được ghi trong `rq3/cohort/`, nhưng **chưa đủ để mở lượt chạy**. Trước khi phát hành protocol mới cần:
 
-1. nhóm chọn sample IDs DVDF mới, ghi lý do chọn và kiểm tra không trùng các tập đã dùng;
-2. lưu hash của cohort và rubric trong protocol;
+1. tích hợp năm challenge đã chọn, dựng offline hai mainnet fork cố định, xác minh setup sạch và chạy các negative control đã ghi;
+2. cập nhật dataset manifest và tạo protocol mới với hash cohort/ground truth/manifest cùng environment lock khớp;
 3. bảo đảm mọi PoC O1/O2 được xác nhận bằng checker riêng hoặc adjudication thủ công theo mục 6. Trong implementation hiện tại, O1/O2 không tự động trở thành ground-truth validated chỉ nhờ oracle replay;
 4. không dùng cohort này cho phát triển engine sau khi đã mở kết quả; nếu dùng để sửa engine, các kết quả sau sửa phải được báo là vòng follow-up mới.

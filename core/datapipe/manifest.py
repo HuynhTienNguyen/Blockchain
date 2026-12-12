@@ -30,7 +30,13 @@ def tracked_files(layout: Layout) -> list[Path]:
     files = [layout.labels, layout.sources, layout.catalog, layout.root / "tests" / "conftest.py"]
     for d in [layout.dataset / x for x in ("common", *SPLITS)]:
         if d.exists():
-            files += [p for p in d.rglob("*") if p.is_file() and p.suffix in SUFFIXES]
+            files += [
+                p for p in d.rglob("*")
+                if p.is_file() and p.suffix in (*SUFFIXES, ".json")
+            ]
+    vendor = layout.dataset / "vendor"
+    if vendor.exists():
+        files += [p for p in vendor.rglob("*") if p.is_file()]
     for d in [layout.tests_dir(s) for s in SPLITS]:
         if d.exists():
             files += [p for p in d.rglob("*") if p.is_file() and p.suffix in (*SUFFIXES, ".py")]

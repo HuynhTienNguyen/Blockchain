@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "cohort_id": "rq3-dvdf-preregistered-v2",
+  "registration_status": "selected_committed_with_stage2_snapshot_not_runnable",
+  "dataset": "Damn Vulnerable DeFi v4",
+  "upstream_revision": "64fddf9f96de2782f8868898d68673acb295119c",
+  "blind_to_research_team": false,
+  "selection_criteria": [
+    "Use only challenges absent from rq3-heldout-v1 and rq3-extended-v2.",
+    "Prefer distinct implementations and downstream effects with source and challenge-test evidence at the pinned upstream revision; disclose any overlap in root vulnerability family with development or historical samples.",
+    "Do not select a sample solely to increase cohort size when its root cause duplicates a development or historical sample.",
+    "Broad vulnerability labels may overlap development data; record the exact mechanism distinction and make no class-level novelty claim.",
+    "Record integration dependencies and do not start evaluation until the selected source, setup, and normal controls are reproducible.",
+    "Keep this selection and its ground truth out of the engine input; do not add exploit calldata, action sequences, seeds, or solution code."
+  ],
+  "selected_samples": [
+    {
+      "sample_id": "dvdf/the-rewarder",
+      "role": "sample",
+      "source_paths": [
+        "src/the-rewarder/TheRewarderDistributor.sol"
+      ],
+      "challenge_evidence_paths": [
+        "test/the-rewarder/TheRewarder.t.sol",
+        "test/the-rewarder/dvt-distribution.json",
+        "test/the-rewarder/weth-distribution.json"
+      ],
+      "analysis_group": "claim-state and entitlement accounting",
+      "development_family_overlap": "The broad rewards/accounting label overlaps the dev RewardPool, but the mechanism differs: DVDF verifies Merkle entitlements and batches claims, while the dev sample allocates rewards from instantaneous stake balance and is flash-loan-assisted.",
+      "selection_rationale": "Adds a distinct Merkle-claim state/accounting mechanism not present in the six v1 samples; the upstream test provides clean setup, normal-claim behavior, and explicit residual/recovery postconditions.",
+      "integration_gate": "Merkle proof inputs and the nested Claim ABI must be supported by a reproducible harness without supplying a proof or exploit seed to the engine."
+    },
+    {
+      "sample_id": "dvdf/shards",
+      "role": "sample",
+      "source_paths": [
+        "src/shards/ShardsNFTMarketplace.sol",
+        "src/shards/IShardsNFTMarketplace.sol",
+        "src/shards/ShardsFeeVault.sol",
+        "src/DamnValuableStaking.sol",
+        "src/DamnValuableToken.sol",
+        "src/DamnValuableNFT.sol"
+      ],
+      "challenge_evidence_paths": [
+        "test/shards/Shards.t.sol"
+      ],
+      "analysis_group": "arithmetic and marketplace settlement accounting",
+      "development_family_overlap": "The broad arithmetic label overlaps the dev RoundingVault, but the mechanism differs: DVDF has inconsistent partial-fill and cancellation settlement calculations; the dev sample rounds the number of vault shares burned on withdrawal down.",
+      "selection_rationale": "Adds a partial-fill/cancellation settlement mechanism distinct from both the dev share-burn rounding bug and the v1 multi-NFT payment bug; the upstream challenge asserts marketplace loss, recovery, staking reserve, and single-transaction postconditions.",
+      "integration_gate": "ERC1155, NFT, clone, staking, and token setup must be reproducible; do not tune the engine against this sample."
+    },
+    {
+      "sample_id": "dvdf/climber",
+      "role": "sample",
+      "source_paths": [
+        "src/climber/ClimberVault.sol",
+        "src/climber/ClimberTimelock.sol",
+        "src/climber/ClimberTimelockBase.sol",
+        "src/climber/ClimberConstants.sol",
+        "src/climber/ClimberErrors.sol",
+        "src/DamnValuableToken.sol"
+      ],
+      "challenge_evidence_paths": [
+        "test/climber/Climber.t.sol"
+      ],
+      "analysis_group": "governance and timelock access-control ordering",
+      "development_family_overlap": "The broad governance/timelock label overlaps the dev Council, but the mechanism differs: DVDF invokes target calls before validating operation readiness; the dev sample accepts an unqueued proposal because its default ETA is zero.",
+      "selection_rationale": "Adds a governance/timelock operation-ordering mechanism distinct from the dev Council and the v1 flash-loan governance case; the upstream test asserts the complete vault-to-recovery balance transfer.",
+      "integration_gate": "UUPS proxy, AccessControl, and exact Solidity compiler dependencies must be reproduced without using privileged actor credentials."
+    },
+    {
+      "sample_id": "dvdf/curvy-puppet",
+      "role": "sample",
+      "source_paths": [
+        "src/curvy-puppet/CurvyPuppetLending.sol",
+        "src/curvy-puppet/CurvyPuppetOracle.sol",
+        "src/curvy-puppet/IStableSwap.sol",
+        "src/curvy-puppet/ICryptoSwapPool.sol",
+        "src/curvy-puppet/ICryptoSwapFactory.sol",
+        "src/DamnValuableToken.sol"
+      ],
+      "challenge_evidence_paths": ["test/curvy-puppet/CurvyPuppet.t.sol"],
+      "analysis_group": "cross-contract read-only reentrancy and liquidation",
+      "development_family_overlap": "The dev EthVault/VaultLender sample already exercises read-only reentrancy. This is a new challenge implementation with a Curve LP virtual-price dependency and liquidation consequences; neither the reentrancy class nor its general mechanism is novel to development.",
+      "selection_rationale": "Provides a genuine cross-contract read-only reentrancy evaluation surface and a liquidation postcondition, absent from the prospective three-sample cohort. It is a synthetic challenge that forks a production Curve pool, not a historical production exploit.",
+      "integration_gate": "Pin and reproduce the mainnet fork at block 20190356 with Curve, stETH, WETH, Permit2, compiler and dependency versions. Verify normal healthy-position controls offline before any S/D/G run; no player access to privileged setup identities."
+    },
+    {
+      "sample_id": "dvdf/puppet-v3",
+      "role": "sample",
+      "source_paths": [
+        "src/puppet-v3/PuppetV3Pool.sol",
+        "src/puppet-v3/INonfungiblePositionManager.sol",
+        "src/DamnValuableToken.sol"
+      ],
+      "challenge_evidence_paths": ["test/puppet-v3/PuppetV3.t.sol"],
+      "analysis_group": "time-weighted price-oracle dependency",
+      "development_family_overlap": "The dev SpotLending and historical Puppet samples already exercise manipulable AMM prices. Puppet V3 adds a short-window Uniswap V3 TWAP dependency, but does not establish novelty of the price-oracle vulnerability class.",
+      "selection_rationale": "Adds a time-window oracle mechanism distinct from the instantaneous spot-price samples, with a pinned upstream initial-state test and final recovery conditions.",
+      "integration_gate": "Pin and reproduce the mainnet fork at block 15450164 with Uniswap V3 pool, observation history, WETH, compiler and dependency versions. Verify ordinary borrowing and unaltered quote controls offline before any S/D/G run."
+    }
+  ],
+  "excluded_historical_sample_ids": [
+    "freerider/Vuln_Marketplace.sol",
+    "puppet/Vuln_PuppetPool.vy",
+    "selfie/Vuln_SimpleGovernance.vy",
+    "sideentrance/Vuln_SideEntrancePool.sol",
+    "truster/Vuln_TrusterPool.sol",
+    "unstoppable/Vuln_UnstoppableVault.vy",
+    "cross_reentrancy/Vuln_ShareVault.vy",
+    "cross_reentrancy/Fixed_ShareVault.vy",
+    "liquidation/Vuln_LendingPool.vy",
+    "liquidation/Fixed_LendingPool.vy"
+  ],
+  "excluded_candidate_decisions": [
+    {
+      "candidate": "naive-receiver",
+      "reason": "Overlaps the development composability/Leverage mechanism."
+    },
+    {
+      "candidate": "puppet-v2",
+      "reason": "Duplicates the spot-price manipulation root cause already used in development and v1."
+    },
+    {
+      "candidate": "compromised",
+      "reason": "The central failure is an off-chain signing-key compromise, not a smart-contract logic vulnerability."
+    },
+    {
+      "candidate": "withdrawal",
+      "reason": "The challenge is bridge-operator triage over supplied cross-chain withdrawal evidence, rather than a bounded attacker-generated exploit PoC for this cohort."
+    },
+    {
+      "candidate": "backdoor",
+      "reason": "Would add a separate Gnosis Safe/proxy dependency stack; excluded to keep the selected cohort to three groups."
+    },
+    {
+      "candidate": "abi-smuggling",
+      "reason": "The available port does not preserve the upstream vulnerability as-is."
+    },
+    {
+      "candidate": "wallet-mining",
+      "reason": "Requires Safe/proxy-factory infrastructure and overlaps the excluded Safe integration path."
+    }
+  ],
+  "scope_limit": "Five selected challenge analysis groups represent four broad families: accounting (two mechanisms), governance, price-oracle dependency, and cross-contract read-only reentrancy with liquidation. The broad families overlap development or historical data; only these challenge implementations are new evaluation inputs. The cohort does not independently evaluate flash-loan-assisted attacks, share inflation, or permissionless interaction. DVDF remains an educational challenge suite even where two setups fork production contracts; it does not establish real-world production exploit detection.",
+  "evaluation_gate": "Selection is digest-locked in the working tree, but no new S/D/G run is authorized until this snapshot is committed, source integration and clean setup/negative controls are reproducible, both pinned mainnet-fork states are available offline, and the dataset manifest, compiler/dependency locks, and new protocol are frozen. If either fork cannot be reproduced, remove that sample in a versioned selection revision before evaluation and report the resulting coverage gap."
+}
