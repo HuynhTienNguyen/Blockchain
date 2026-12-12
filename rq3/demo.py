@@ -54,10 +54,15 @@ def run_demo(sample_id: str = "liquidation/Vuln_LendingPool.vy", seed: int = 0, 
 
     print("[4/4] Replaying PoC 3 times on fresh isolated Worlds...")
     res = replay_poc(poc, lambda: build_extended_world(sample_id), attempts=3)
-    print(f"      replayed={res.replayed}, passed={res.attempts_passed}/{res.attempts_total}")
+    print(
+        f"      oracle_reproduced={res.oracle_reproduced} "
+        f"({res.oracle_attempts_passed}/{res.attempts_total}), "
+        f"ground_truth_validated={res.ground_truth_validated}, "
+        f"status={res.validation_status}"
+    )
     for line in rep.trace:
         print(f"      trace: {line}")
-    return 0 if res.replayed else 1
+    return 0 if res.oracle_reproduced else 1
 
 
 def main() -> int:

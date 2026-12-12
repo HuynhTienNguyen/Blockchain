@@ -10,7 +10,9 @@ from core.dynamic.action_codec import sha256
 from core.dynamic.fuzzer import MAX_LEN
 
 POC_SCHEMA_VERSION = 1
-VALID_ORACLES = frozenset({"O1", "O2", "O1+O2"})
+VALID_ORACLES = frozenset({
+    "O1", "O2", "O3", "O1+O2", "O1+O3", "O2+O3", "O1+O2+O3",
+})
 REQUIRED_FIELDS = (
     "schema_version",
     "sample_id",
@@ -68,6 +70,7 @@ def build_poc_artifact(
         or {
             "o1": "O1" in oracle,
             "o2": "O2" in oracle,
+            "o3": "O3" in oracle,
         },
         "trace": list(trace or []),
     }

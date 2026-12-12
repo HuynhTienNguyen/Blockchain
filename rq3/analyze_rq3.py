@@ -92,6 +92,7 @@ def analyze_results(results_dir: Path, *, include_mock: bool = False) -> dict[st
             "total_samples": len(samples),
             "flagged_samples": 0,
             "candidate_samples": 0,
+            "oracle_reproduced_samples": 0,
             "replayed_samples": 0,
             "validated_samples": 0,
             "runs_total": 0,
@@ -120,24 +121,41 @@ def analyze_results(results_dir: Path, *, include_mock: bool = False) -> dict[st
             if mode == "S":
                 flagged = s_flagged
                 candidate_found = False
+                oracle_reproduced = False
                 replayed = False
                 validated = False
+                oracle_reproduced_seeds = 0
                 replayed_seeds = 0
                 validated_seeds = 0
             else:
                 flagged = s_flagged or any(bool(r.get("findings")) for r in m_runs)
                 candidate_found = len(found_runs) > 0
+                oracle_reproduced_seeds = sum(
+                    1
+                    for r in found_runs
+                    if replays.get((sample_id, mode, r.get("seed")), {}).get("oracle_reproduced", False)
+                )
+                oracle_reproduced = oracle_reproduced_seeds > 0
                 replayed_seeds = sum(
                     1
                     for r in found_runs
-                    if replays.get((sample_id, mode, r.get("seed")), {}).get("replayed", False)
+                    if (
+                        replays.get((sample_id, mode, r.get("seed")), {}).get("replayed", False)
+                        and replays.get((sample_id, mode, r.get("seed")), {}).get(
+                            "ground_truth_validated", False
+                        )
+                    )
                 )
                 replayed = replayed_seeds > 0
                 validated_seeds = sum(
                     1
                     for r in found_runs
-                    if replays.get((sample_id, mode, r.get("seed")), {}).get("replayed", False)
-                    and _is_validated(validation, sample_id, mode, r.get("seed"))
+                    if (
+                        replays.get((sample_id, mode, r.get("seed")), {}).get(
+                            "oracle_reproduced", False
+                        )
+                        and _is_validated(validation, sample_id, mode, r.get("seed"))
+                    )
                 )
                 validated = validated_seeds > 0
 
@@ -169,9 +187,11 @@ def analyze_results(results_dir: Path, *, include_mock: bool = False) -> dict[st
                     "runs": len(m_runs),
                     "flagged": int(flagged),
                     "candidate_found": int(candidate_found),
+                    "oracle_reproduced": int(oracle_reproduced),
                     "replayed": int(replayed),
                     "validated": int(validated),
                     "found_seeds": len(found_runs),
+                    "oracle_reproduced_seeds": oracle_reproduced_seeds,
                     "replayed_seeds": replayed_seeds,
                     "validated_seeds": validated_seeds,
                     "exhausted_seeds": len(exhausted_runs),
@@ -187,6 +207,7 @@ def analyze_results(results_dir: Path, *, include_mock: bool = False) -> dict[st
             mt = mode_totals[mode]
             mt["flagged_samples"] += int(flagged)
             mt["candidate_samples"] += int(candidate_found)
+            mt["oracle_reproduced_samples"] += int(oracle_reproduced)
             mt["replayed_samples"] += int(replayed)
             mt["validated_samples"] += int(validated)
             mt["runs_total"] += len(m_runs)
@@ -229,30 +250,32 @@ def write_reports(results_dir: Path, summary: dict[str, Any]) -> tuple[Path, Pat
         "",
         "## Mode Summary (/6 samples)",
         "",
-        "| Mode | Flagged | Candidate | Replayed | Validated | Runs (F/Ex/To/Err) | Replays |",
-        "|---|---:|---:|---:|---:|---|---|",
+        "| Mode | Flagged | Candidate | Oracle replayed | Ground-truth validated | Manually validated | Runs (F/Ex/To/Err) | Replays |",
+        "|---|---:|---:|---:|---:|---:|---|---|",
     ]
     for r in mode_rows:
         runs_str = f"{r['runs_found']}/{r['runs_exhausted']}/{r['runs_timeout']}/{r['runs_error']}"
         rep_str = f"{r['replays_passed']}/{r['replays_total']}"
         lines.append(
             f"| {r['mode']} | {r['flagged_samples']}/6 | {r['candidate_samples']}/6 | "
-            f"{r['replayed_samples']}/6 | {r['validated_samples']}/6 | {runs_str} | {rep_str} |"
+            f"{r['oracle_reproduced_samples']}/6 | {r['replayed_samples']}/6 | "
+            f"{r['validated_samples']}/6 | {runs_str} | {rep_str} |"
         )
     lines.extend(
         [
             "",
             "## Per-Sample Breakdown",
             "",
-            "| Sample | Mode | Flagged | Cand | Replayed | Validated | Found/Ex/To/Err | Median s | Oracle gap |",
-            "|---|---|---:|---:|---:|---:|---|---:|---:|",
+            "| Sample | Mode | Flagged | Cand | Oracle replayed | Ground-truth validated | Manually validated | Found/Ex/To/Err | Median s | Oracle gap |",
+            "|---|---|---:|---:|---:|---:|---:|---|---:|---:|",
         ]
     )
     for r in sample_rows:
         counts = f"{r['found_seeds']}/{r['exhausted_seeds']}/{r['timeout_seeds']}/{r['error_seeds']}"
         lines.append(
             f"| {r['sample_id']} | {r['mode']} | {r['flagged']} | {r['candidate_found']} | "
-            f"{r['replayed']} | {r['validated']} | {counts} | {r['median_found_seconds'] or '-'} | {r['oracle_gap']} |"
+            f"{r['oracle_reproduced']} | {r['replayed']} | {r['validated']} | {counts} | "
+            f"{r['median_found_seconds'] or '-'} | {r['oracle_gap']} |"
         )
     summary_md.write_text("\n".join(lines) + "\n", encoding="utf-8")
     return samples_csv, modes_csv, summary_md

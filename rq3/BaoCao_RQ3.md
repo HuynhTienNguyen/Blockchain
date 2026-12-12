@@ -1,5 +1,7 @@
 # Báo cáo RQ3 — Đánh giá phát hiện lỗi chưa thấy trước và sinh PoC chạy lại được
 
+> **Phạm vi dataset:** RQ1/RQ2 dùng split dev từ DeFiVulnLabs; RQ3 chọn Damn Vulnerable DeFi v4 (DVDF) làm nguồn heldout. Báo cáo này ghi lại cohort DVDF lịch sử `rq3-heldout-v1`, gồm sáu mẫu đã được chạy và xem kết quả; cohort này không còn blind cho lượt kế tiếp. `rq3-extended-v2` là vòng khám phá sau v1. Giữ nguyên số liệu lịch sử, không gộp hai vòng hoặc dùng chúng thay cho cohort blind mới đang chờ curator độc lập. Xem [README.md](README.md#phạm-vi-dataset-đã-chốt) để biết trạng thái cohort tiếp theo.
+
 ## 1. Câu hỏi nghiên cứu & Giao thức đánh giá (`rq3-heldout-v1`)
 
 **Câu hỏi 03:** Khi giữ nguyên công cụ của RQ1/RQ2 (không chỉnh sửa theo đáp án) trên tập `dataset/heldout/`, công cụ phát hiện được những lỗi nào, có tự sinh được chuỗi PoC chạy lại được trên môi trường sạch không, và bỏ sót vì sao?
@@ -77,11 +79,15 @@ Nguồn số liệu: [summary.md](results/summary.md), [summary_modes.csv](resul
    - `cross_reentrancy/Vuln_ShareVault.vy` + `Fixed_ShareVault.vy` + `CollateralBank.vy` (lỗi **cross-contract read-only reentrancy** thuộc nhóm `lien_contract` kèm bản sửa an toàn đo FPR).
    - `liquidation/Vuln_LendingPool.vy` + `Fixed_LendingPool.vy` (lỗi **liquidation** kèm bản sửa an toàn đo FPR).
    - `puppet/Vuln_PuppetPool.vy` (kiểm tra hồi quy sau khi sửa `swap`).
-3. **Kịch bản demo (`rq3/demo.py`):** Minh họa luồng đầy đủ `Static -> Guided Fuzzing -> Structured PoC -> 3x Fresh World Replay` trên `liquidation/Vuln_LendingPool.vy` (kết quả chạy thực tế: `found=True`, `oracle=O1`, `profit_usd=2000.00`, `sequences=121`, `txs=301`, `replayed=True (3/3)`).
+3. **Kịch bản demo (`rq3/demo.py`):** Minh họa `Static -> Guided Fuzzing -> Structured PoC -> 3x Fresh World Replay` trên `liquidation/Vuln_LendingPool.vy` (kết quả lịch sử: `found=True`, `oracle=O1`, `profit_usd=2000.00`, `sequences=121`, `txs=301`). Replay lúc đó chỉ kiểm tra O1 được lặp lại; do chưa có checker hậu quả riêng, không được xem là PoC đã ground-truth validated.
 
-### 5.1. Kết quả thực nghiệm vòng mở rộng `rq3-extended-v2` ([summary_v2.md](results_v2/summary_v2.md))
+### 5.1. Lưu ý về xác nhận replay trong kết quả cũ
 
-| Chế độ | Vuln Flagged | Vuln Replayed (Recall) | Safe Flagged (Static FP) | Safe Replayed (Dyn FPR) | Errors |
+Các artifact `rq3-heldout-v1` và `rq3-extended-v2` được tạo trước khi replay yêu cầu checker tường minh. Vì vậy, trường `replayed`/`invariant_confirmed` trong các artifact cũ không chứng minh hậu quả riêng của mẫu; trường hợp có kết quả này chỉ nên hiểu là **oracle replayed**. Không sửa các artifact lịch sử, nhưng cũng không dùng các cột replay cũ làm ground-truth validation. Từ đây báo cáo tách riêng oracle reproduction khỏi kiểm chứng invariant.
+
+### 5.2. Kết quả thực nghiệm vòng mở rộng `rq3-extended-v2` ([summary_v2.md](results_v2/summary_v2.md))
+
+| Chế độ | Vuln Flagged | Vuln Oracle Replayed (legacy) | Safe Flagged (Static FP) | Safe Oracle Replayed (legacy) | Errors |
 |---|---:|---:|---:|---:|---:|
 | `S` | 2/3 | 0/3 | 1/2 | 0/2 | 0 |
 | `D` | **2/3** | **3/3** | 1/2 | **0/2** | **0** |

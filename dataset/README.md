@@ -7,7 +7,9 @@ Phương pháp chọn, port, gán nhãn và kiểm định: **[METHODS.md](METHO
 | Split | Dùng cho | Nội dung | Nguồn |
 |---|---|---|---|
 | `dev/` | RQ1, RQ2 | 20 cặp `Vuln_X` / `Fixed_X` (14 Vyper, 6 Solidity) + 1 contract support | DeFiVulnLabs + 4 cặp tự thiết kế |
-| `heldout/` | RQ3 | 6 bản có lỗi (3 Vyper, 3 Solidity) + 2 contract support | Damn Vulnerable DeFi |
+| `heldout/` | RQ3 lịch sử (`rq3-heldout-v1`) | 6 bản có lỗi (3 Vyper, 3 Solidity) + 2 contract support | Damn Vulnerable DeFi v4 |
+
+RQ3 đã chọn DVDF làm nguồn heldout. Sáu mẫu trong split hiện tại đã được chạy và xem kết quả; đây là cohort lịch sử, **không phải cohort blind cho lượt kế tiếp**. Cohort DVDF mới cần curator độc lập phê duyệt trước khi thêm sample, đóng băng manifest và tạo protocol mới. DeFiVulnLabs trong `dev/` là nguồn phát triển/đánh giá RQ1–RQ2, không phải heldout chính của RQ3.
 
 Số mẫu theo từng lớp lỗi nằm ở [`reports/coverage.md`](reports/coverage.md). Cả 8 lớp đều có ≥ 2 mẫu có lỗi trong dev.
 

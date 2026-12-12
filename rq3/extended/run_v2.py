@@ -57,6 +57,9 @@ def run_v2(
                     "flagged": len(static_rep.findings) > 0,
                     "found": False,
                     "replayed": False,
+                    "oracle_reproduced": False,
+                    "ground_truth_validated": False,
+                    "validation_status": "not_applicable",
                     "seconds": round(float(static_rep.elapsed_s), 4),
                     "error": None,
                 }
@@ -69,6 +72,9 @@ def run_v2(
                 err = None
                 found = False
                 replayed = False
+                oracle_reproduced = False
+                ground_truth_validated = False
+                validation_status = "not_run"
                 try:
                     with boa.env.anchor():
                         world = build_extended_world(sid)
@@ -90,8 +96,12 @@ def run_v2(
                             attempts=int(cfg["replay_fresh_world_attempts"]),
                         )
                         replayed = rep_res.replayed
+                        oracle_reproduced = rep_res.oracle_reproduced
+                        ground_truth_validated = rep_res.ground_truth_validated
+                        validation_status = rep_res.validation_status
                 except Exception as exc:  # noqa: BLE001
                     err = f"{type(exc).__name__}: {exc}"
+                    validation_status = "execution_failed"
 
                 rows.append(
                     {
@@ -102,6 +112,9 @@ def run_v2(
                         "flagged": len(static_rep.findings) > 0,
                         "found": found,
                         "replayed": replayed,
+                        "oracle_reproduced": oracle_reproduced,
+                        "ground_truth_validated": ground_truth_validated,
+                        "validation_status": validation_status,
                         "seconds": round(time.perf_counter() - t0, 4),
                         "error": err,
                     }
@@ -115,21 +128,30 @@ def run_v2(
     summary_lines = [
         "# RQ3 Extended v2 Summary (Priority 6)",
         "",
-        "| Mode | Vuln Flagged | Vuln Replayed (Recall) | Safe Flagged (Static FP) | Safe Replayed (Dyn FPR) | Errors |",
-        "|---|---:|---:|---:|---:|---:|",
+        "| Mode | Vuln Flagged | Vuln Oracle Reproduced | Vuln Ground-truth Validated | Safe Flagged (Static FP) | Safe Oracle Reproduced | Safe Ground-truth Validated | Errors |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|",
     ]
     vuln_ids = [e["sample_id"] for e in cfg["samples"] if e["vulnerable"]]
     safe_ids = [e["sample_id"] for e in cfg["samples"] if not e["vulnerable"]]
     for mode in target_modes:
         m_rows = [r for r in rows if r["mode"] == mode]
         v_flag = sum(1 for s in vuln_ids if any(r["sample_id"] == s and r["flagged"] for r in m_rows))
-        v_rep = sum(1 for s in vuln_ids if any(r["sample_id"] == s and r["replayed"] for r in m_rows))
+        v_oracle = sum(1 for s in vuln_ids if any(r["sample_id"] == s and r["oracle_reproduced"] for r in m_rows))
+        v_validated = sum(
+            1 for s in vuln_ids
+            if any(r["sample_id"] == s and r["ground_truth_validated"] for r in m_rows)
+        )
         s_flag = sum(1 for s in safe_ids if any(r["sample_id"] == s and r["flagged"] for r in m_rows))
-        s_rep = sum(1 for s in safe_ids if any(r["sample_id"] == s and r["replayed"] for r in m_rows))
+        s_oracle = sum(1 for s in safe_ids if any(r["sample_id"] == s and r["oracle_reproduced"] for r in m_rows))
+        s_validated = sum(
+            1 for s in safe_ids
+            if any(r["sample_id"] == s and r["ground_truth_validated"] for r in m_rows)
+        )
         errs = sum(1 for r in m_rows if r["error"])
         summary_lines.append(
-            f"| {mode} | {v_flag}/{len(vuln_ids)} | {v_rep}/{len(vuln_ids)} | "
-            f"{s_flag}/{len(safe_ids)} | {s_rep}/{len(safe_ids)} | {errs} |"
+            f"| {mode} | {v_flag}/{len(vuln_ids)} | {v_oracle}/{len(vuln_ids)} | "
+            f"{v_validated}/{len(vuln_ids)} | {s_flag}/{len(safe_ids)} | "
+            f"{s_oracle}/{len(safe_ids)} | {s_validated}/{len(safe_ids)} | {errs} |"
         )
 
     out_md = RESULTS_V2_DIR / "summary_v2.md"

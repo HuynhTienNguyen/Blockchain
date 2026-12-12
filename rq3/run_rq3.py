@@ -27,7 +27,7 @@ from core.guide import build_plan, fuzz_with_guide
 from core.static import analyze
 from rq3.harnesses import build_world
 from rq3.poc_schema import build_poc_from_report, save_poc_artifact
-from rq3.replay import render_pytest_poc, replay_poc
+from rq3.replay import availability_loss_invariant, render_pytest_poc, replay_poc
 
 PROTOCOL_PATH = Path(__file__).with_name("evaluation_protocol.json")
 DEFAULT_RESULTS_DIR = Path(__file__).with_name("results")
@@ -231,15 +231,21 @@ def _mock_worker(
                 "mode": mode,
                 "seed": seed,
                 "is_mock": True,
-                "replayed": replayed_ok,
-                "attempts_passed": 3 if replayed_ok else 0,
+                "replayed": False,
+                "attempts_passed": 0,
+                "oracle_attempts_passed": 3 if replayed_ok else 0,
                 "attempts_total": cfg["replay_fresh_world_attempts"],
                 "setup_ok": True,
                 "actions_ok": replayed_ok,
                 "oracle_reproduced": replayed_ok,
-                "invariant_confirmed": replayed_ok,
+                "invariant_checked": False,
+                "invariant_confirmed": False,
+                "ground_truth_validated": False,
+                "validation_status": "oracle_only" if replayed_ok else "oracle_mismatch",
                 "observed_effect": {"o1": replayed_ok, "o2": False, "profit_usd": 1000.0 if replayed_ok else 0.0},
-                "error": None if replayed_ok else "mock replay mismatch",
+                "error": "ground-truth invariant checker was not provided"
+                if replayed_ok
+                else "mock replay mismatch",
             },
         )
     return base
@@ -347,21 +353,33 @@ def run_single_worker(
             poc_json_path = save_poc_artifact(
                 poc, poc_dir / f"{sample_slug(sample_id)}__{mode}_seed{seed}.json"
             )
+            invariant_check = (
+                availability_loss_invariant
+                if "O3" in poc["oracle_claim"]["oracle"]
+                else None
+            )
             rep_res = replay_poc(
                 poc,
                 lambda: build_world(sample_id),
                 attempts=cfg["replay_fresh_world_attempts"],
+                invariant_check=invariant_check,
             )
             _write_json(replay_path(results_dir, sample_id, mode, seed), rep_res.to_dict())
             if rep_res.replayed:
                 render_pytest_poc(
                     poc_json_path,
                     poc_dir / f"test_poc_{sample_slug(sample_id)}__{mode}_seed{seed}.py",
+                    invariant_check_expr=(
+                        "availability_loss_invariant" if invariant_check is not None else None
+                    ),
                 )
             art["evidence"] = {
                 "oracle": rep.oracle,
                 "profit_usd": float(rep.profit_usd),
                 "victim_loss_usd": float(rep.victim_loss_usd),
+                "oracle_reproduced": rep_res.oracle_reproduced,
+                "ground_truth_validated": rep_res.ground_truth_validated,
+                "replay_validation_status": rep_res.validation_status,
                 "target_functions": list(rep.functions),
                 "actions": list(rep.actions),
                 "trace": list(rep.trace),
@@ -420,6 +438,19 @@ def run_suite(
                     counts["skipped"] += 1
                     continue
 
+                if is_mock:
+                    run_single_worker(
+                        sample_id=sample_id,
+                        mode=mode,
+                        seed=seed,
+                        results_dir=out_dir,
+                        poc_dir=out_poc_dir,
+                        engine_version=git_commit,
+                        is_mock=True,
+                    )
+                    counts["executed"] += 1
+                    continue
+
                 cmd = [
                     sys.executable,
                     "-m",
@@ -438,9 +469,6 @@ def run_suite(
                 ]
                 if seed is not None:
                     cmd.extend(["--seed", str(seed)])
-                if is_mock:
-                    cmd.append("--mock")
-
                 try:
                     proc = subprocess.run(
                         cmd,

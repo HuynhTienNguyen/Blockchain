@@ -47,7 +47,14 @@ def decode_actions(encoded, world):
     if not isinstance(encoded, list):
         raise ValueError("actions must be a list")
     addresses = {name: addr for addr, name in _names(world).items()}
-    functions = {(fn.to, fn.sig): fn for fn in fuzz_surface(world)[0]}
+    functions = {
+        (fn.to, fn.sig): fn
+        for fn in fuzz_surface(
+            world,
+            include_tokens=world.enable_composed_actions,
+            include_composed=world.enable_composed_actions,
+        )[0]
+    }
 
     def dec(value):
         if isinstance(value, list):

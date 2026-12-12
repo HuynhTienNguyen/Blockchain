@@ -4,7 +4,7 @@
 @notice Cho fuzzer những khả năng mà một tài khoản thường (EOA) không có:
         - act       : gọi contract bất kỳ nhân danh agent (agent là một "người dùng" thứ hai của kẻ tấn công);
         - reentry   : khi nhận ETH (__default__), gọi lại một lời gọi đã cài sẵn, tối đa `reentryLeft` lần;
-        - callback  : onFlashLoan / execute chạy chuỗi lời gọi đã cài sẵn (queue), rồi trả khoản vay cho lender;
+        - callback  : onFlashLoan / execute chạy queue và xử lý callback ERC721;
         - sweep     : gom token / ETH về chủ (kẻ tấn công).
         Lời gọi trong callback và reentry dùng revert_on_failure=False: một bước hỏng không làm hỏng cả chuỗi.
 """
@@ -88,6 +88,11 @@ def onFlashLoan(_initiator: address, _amount: uint256, _fee: uint256, _data: Byt
 def execute():
     """Callback trả bằng ETH: chạy queue."""
     self._runQueue()
+
+
+@external
+def onERC721Received(_operator: address, _from: address, _tokenId: uint256, _data: Bytes[1024]) -> bytes4:
+    return 0x150b7a02
 
 
 @external

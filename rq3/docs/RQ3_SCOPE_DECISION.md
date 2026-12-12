@@ -1,0 +1,83 @@
+# Quyết định phạm vi dataset và nhóm lỗi cho RQ3
+
+**Ngày chốt:** 2026-12-12
+**Trạng thái:** Quyết định phạm vi nghiên cứu; chưa phải protocol cho một lượt heldout mới.
+
+## 1. Quyết định dataset
+
+Chọn **Damn Vulnerable DeFi (DVDF)** làm nguồn đánh giá riêng cho RQ3. RQ1/RQ2 giữ nguyên phạm vi và kết quả hiện tại; không gộp kết quả RQ3 vào tập dev của hai câu hỏi đó.
+
+Dataset DVDF trong repo được ghim tại commit `64fddf9f96de2782f8868898d68673acb295119c`. Tập hiện tại gồm sáu mẫu lỗi và hai contract support. Thông tin nguồn nằm trong [`dataset/sources.json`](../../dataset/sources.json), kiểm kê mẫu và các sai khác khi port nằm trong [`PHASE1_HELDOUT_INVENTORY.md`](PHASE1_HELDOUT_INVENTORY.md).
+
+## 2. Năm nhóm lỗi RQ3 tập trung đánh giá
+
+| Nhóm phân tích RQ3 | Mẫu DVDF hiện có | Cơ chế cần xác nhận |
+|---|---|---|
+| Oracle và thao túng giá | `puppet/Vuln_PuppetPool.vy` | Giá spot AMM bị thao túng làm giảm yêu cầu thế chấp và cho phép vay quá mức. Đây là biến thể của họ lỗi oracle spot đã có trong dev, không phải một lớp lỗi hoàn toàn mới. |
+| Flash loan và composability/callback | `sideentrance/Vuln_SideEntrancePool.sol`, `truster/Vuln_TrusterPool.sol` | Dùng callback/deposit để vượt kiểm tra hoàn trả; hoặc gọi tùy ý dưới danh tính pool để chiếm tài sản. |
+| Governance bị thao túng bằng flash loan | `selfie/Vuln_SimpleGovernance.vy` | Quyền biểu quyết tạm thời từ flash loan cho phép xếp hàng hành động; cần xác nhận cả hoàn trả khoản vay và hậu quả sau timelock. |
+| Accounting/state invariant và DoS | `unstoppable/Vuln_UnstoppableVault.vy` | Sai lệch giữa số dư thực và sổ cổ phần làm một flash loan hợp lệ bị từ chối. Đây là DoS, không yêu cầu attacker có lãi. |
+| Logic thanh toán và chiếm đoạt tài sản | `freerider/Vuln_Marketplace.sol` | Thanh toán sai trong giao dịch mua nhiều NFT làm attacker nhận tài sản nhiều hơn giá trị đã trả. |
+
+`selfie` có thể được phân tích ở cả nhóm flash loan và governance; một sample chỉ được tính **một lần** trong tổng số mẫu. Các nhóm trên là phân loại phân tích RQ3, không thay thế `rq1_classes` trong `labels.csv`.
+
+### Giới hạn thuật ngữ liên contract
+
+SideEntrance và Truster có tương tác giữa nhiều contract/callback, phù hợp để phân tích **cross-contract composability**. Tuy nhiên, không được suy rộng kết quả thành độ phủ của lớp `lien_contract` hoặc thành bằng chứng phát hiện **cross-contract reentrancy**: tập DVDF hiện tại có 0 sample mang nhãn `lien_contract`. Nếu kết luận RQ3 yêu cầu riêng hai loại lỗi đó, phải thêm sample có nguồn và ground truth phù hợp trước khi khóa protocol mới.
+
+## 3. Cách xử lý kết quả `rq3-heldout-v1`
+
+Giữ nguyên kết quả v1 như một lượt đánh giá lịch sử trên sáu mẫu DVDF; không sửa artifact cũ và không đổi nhãn lượt này thành một benchmark mới.
+
+Kết quả hiện lưu trong [`rq3/results/summary.md`](../results/summary.md):
+
+- `S` flagged 4/6 mẫu, nhưng không sinh candidate hay PoC.
+- `D` và `G` đều có 0 candidate, 0 replay và 0 mẫu validated.
+- Mỗi mode động có 25 lượt exhausted và 5 lượt error. Cả năm error ở Puppet do fuzzer chọn cứng token `USDC` trong khi pool dùng cặp DVT/WETH.
+- O1/O2 hiện tại không quan sát được DoS của Unstoppable.
+
+Đây là kết quả “chưa chứng minh được phát hiện/PoC” trên lượt v1; error và oracle gap phải được báo riêng, không tính là các lượt fuzz đã hoàn tất nhưng bỏ sót.
+
+Vì kết quả và miss reason v1 đã được xem, mọi thay đổi công cụ sau đó rồi chạy lại cùng sáu mẫu chỉ được báo là **follow-up/regression**. Không gọi lượt chạy đó là blind heldout. Không sửa `rq3-heldout-v1` để đưa kết quả sau sửa vào cùng bảng.
+
+## 4. Heldout mới và điều kiện đánh giá tiếp theo
+
+Nếu cần kết luận sau khi sửa công cụ, tạo một cohort/protocol mới bằng các thử thách DVDF chưa dùng. Rà soát lại các ứng viên bị loại trong [`dataset/catalog/candidates.csv`](../../dataset/catalog/candidates.csv), đặc biệt:
+
+- `the-rewarder`: cần xử lý hạ tầng Merkle proof;
+- `climber`: phụ thuộc UUPS/proxy và access-control;
+- `shards`: phụ thuộc ERC1155/clones và có phạm vi lớn;
+- không chọn `naive-receiver` hoặc các biến thể Puppet chỉ để tăng số lượng nếu chúng trùng gốc lỗi với dev hoặc mẫu đã chọn.
+
+Các ứng viên này **chưa được chấp nhận** làm heldout mới. Mỗi mẫu mới phải được rà nguồn/port, có điều kiện khai thác và hành vi bình thường kiểm chứng được, tránh rò rỉ vào engine, rồi mới thêm vào cohort. Nếu sau rà soát không có đủ mẫu DVDF độc lập, thu hẹp phạm vi kết luận; không tuyên bố đã đánh giá cả năm nhóm trên heldout mới.
+
+Trước lượt đánh giá mới:
+
+1. Engine follow-up cho token selection, ABI action composition và callback đã được implement/regression-tested; không mã hóa exploit theo tên mẫu.
+2. O3 availability probe trước/sau can thiệp đã được implement; tiếp tục dùng thao tác hợp lệ được kiểm tra trước, không chỉ dựa vào O1/O2.
+3. Replay hỗ trợ O3 và đã test ba lần trên World sạch; khi chấm mẫu mới vẫn cần xác nhận hậu quả theo ground truth.
+4. Tạo protocol mới, khóa manifest, danh sách sample, seed/budget/timeout, commit công cụ và phiên bản compiler/dependencies **trước** khi mở heldout.
+5. Chạy `S`, `D`, `G` với cùng setup và ngân sách; báo riêng `flagged`, `candidate`, `replayed`, `validated`, `exhausted`, `timeout`, `error`. Không tính timeout/error là âm tính.
+
+Protocol v1 chỉ là tham chiếu lịch sử; lượt đánh giá mới phải có protocol ID/hash mới. Không tính FPR trên cohort chỉ có mẫu lỗi; muốn đo FPR cần thêm mẫu an toàn/bản sửa độc lập và chốt chúng trước khi chạy.
+
+## 5. Follow-up công cụ sau lượt v1
+
+Đã triển khai trong nhánh làm việc, nhưng chưa chạy lượt heldout mới:
+
+- Swap trong guided fuzzer chọn từ token hiện có trong `World`; có regression DVT/WETH.
+- RQ3 bật action composition lấy từ ABI cục bộ: dynamic array, calldata lồng nhau, token call, callback flash-loan, nhiều actor và tua thời gian. `AttackerAgent` nhận ERC721 callback. Không thêm seed hoặc exploit theo tên mẫu.
+- Oracle `O3` ghi nhận một thao tác availability đã thành công trên World sạch nhưng thất bại sau chuỗi fuzz. Probe chạy trong anchor để không làm thay đổi trạng thái; Unstoppable cấu hình flash loan hợp lệ trước can thiệp.
+- Schema/replay nhận O3 và test xác nhận PoC chạy lại đủ ba lần trên World mới.
+
+Regression đã chạy trên `tests/test_dynamic.py` và `rq3/test_harnesses.py`: 63 passed. Đây là kiểm tra kỹ thuật trên fixture/local World, không phải kết quả đánh giá heldout mới. `rq3-heldout-v1` và các artifact lịch sử vẫn giữ nguyên; do action space/oracle đã thay đổi, lượt đánh giá kế tiếp phải khóa protocol mới trước khi mở cohort.
+
+## 6. Tài liệu liên quan
+
+- [RQ3 README](../README.md)
+- [Protocol RQ3 v1](../EVALUATION_PROTOCOL.md)
+- [Biên bản kiểm kê heldout DVDF](PHASE1_HELDOUT_INVENTORY.md)
+- [Kế hoạch kiểm định heldout](HELDOUT_VALIDATION_PLAN.md)
+- [Kế hoạch triển khai RQ3](IMPLEMENTATION_PLAN.md)
+- [Kết quả heldout v1](../results/summary.md)
+- [Kết quả mở rộng v2 — exploratory, không phải blind heldout](../results_v2/summary_v2.md)

@@ -23,3 +23,7 @@ rq*/results/tmp/
 .DS_Store
 
 /rq3/docs
+!/rq3/docs/
+/rq3/docs/*
+!/rq3/docs/RQ3_SCOPE_DECISION.md
+!/rq3/docs/POC_SCORING_PROTOCOL.md

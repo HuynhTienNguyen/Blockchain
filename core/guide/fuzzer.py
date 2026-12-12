@@ -152,7 +152,7 @@ class GuidedGenerator(Generator):
         for step in tpl.steps:
             if step in self.plan.prefer_sybil_fns and self.rng.random() < 0.65:
                 return "sybil"
-        if "@swap" in tpl.steps and "attacker" in self.initial_holders.get("USDC", set()):
+        if "@swap" in tpl.steps and any("attacker" in holders for holders in self.initial_holders.values()):
             return "attacker"
         if self.w.amm is None:
             for step in tpl.steps:
@@ -170,6 +170,8 @@ class GuidedGenerator(Generator):
             cands.append(("c", a))
             if a >= 10:
                 cands.append(("c", a // 2))
+        if sym is None and self.w.tokens:
+            sym = self.rng.choice(list(self.w.tokens))
         if sym and sym in self.w.tokens:
             cands.append(("bal", sym, "target"))
         return self.rng.choice(cands)
@@ -185,6 +187,9 @@ class GuidedGenerator(Generator):
         force_small: bool = False,
     ):
         if not self.flags.use_seeds:
+            return self.arg_spec(ptype, in_flash)
+
+        if ptype.endswith("[]"):
             return self.arg_spec(ptype, in_flash)
 
         if ptype == "address":
@@ -247,30 +252,29 @@ class GuidedGenerator(Generator):
 
     def call_spec(self, in_flash=False, fn: Fn | None = None, shared_id: int | None = None, force_small: bool = False):
         chosen = fn or self._weighted_fn()
+        args = [
+            self._arg_spec_for(
+                chosen,
+                i,
+                t,
+                in_flash=in_flash,
+                shared_id=shared_id,
+                force_small=force_small,
+            )
+            for i, t in enumerate(chosen.inputs)
+        ]
+        args = self.compose_call_args(chosen, args, in_flash)
         return {
             "fn": chosen,
-            "args": [
-                self._arg_spec_for(
-                    chosen,
-                    i,
-                    t,
-                    in_flash=in_flash,
-                    shared_id=shared_id,
-                    force_small=force_small,
-                )
-                for i, t in enumerate(chosen.inputs)
-            ],
-            "value": self.eth_spec(chosen),
+            "args": args,
+            "value": self.eth_spec(chosen, in_flash),
         }
 
     def _swap_amount_spec(self, tok: str, in_flash: bool = False):
         if not self.flags.use_seeds:
             return self.uint_spec(in_flash)
-        if tok == "WETH":
-            return ("bal", "WETH", "self") if self.rng.random() < 0.7 else self._moderate_amount_spec("WETH")
-        cands = [("c", 100_000 * E18), ("c", 200_000 * E18), ("c", 50_000 * E18), ("frac", ("bal", "USDC", "self"), 1, 4)]
-        for a in self.w.amounts:
-            cands.append(("c", min(a, 200_000 * E18)))
+        cands = [("bal", tok, "self"), ("c", E18), ("c", 10 * E18), ("c", 100 * E18)]
+        cands.extend(("c", min(a, 200_000 * E18)) for a in self.w.amounts)
         return self.rng.choice(cands)
 
     def _reenter_action(self, ep_name: str | None = None, shared_id: int | None = None) -> dict:
@@ -309,12 +313,12 @@ class GuidedGenerator(Generator):
         if token == "@swap":
             if self.w.amm is None:
                 return None
-            tok = "USDC" if "USDC" in self.w.tokens else self.rng.choice(["WETH", "USDC"])
+            tok = self.rng.choice(list(self.w.tokens))
             return {"k": "swap", "by": caller, "token": tok, "amount": self._swap_amount_spec(tok, in_flash)}
         if token == "@swap_back":
             if self.w.amm is None:
                 return None
-            tok = "WETH" if "WETH" in self.w.tokens else self.rng.choice(["WETH", "USDC"])
+            tok = self.rng.choice(list(self.w.tokens))
             return {"k": "swap", "by": caller, "token": tok, "amount": self._swap_amount_spec(tok, in_flash)}
         if token == "@crash":
             if self.w.feed is not None:
@@ -346,7 +350,7 @@ class GuidedGenerator(Generator):
                     queue.append(act)
             if not queue:
                 queue = [self.action(in_flash=True)]
-            amt = self._moderate_amount_spec("USDC") if self.flags.use_seeds else self.uint_spec()
+            amt = self._moderate_amount_spec() if self.flags.use_seeds else self.uint_spec()
             return {"k": "flash", "amount": amt, "queue": queue}
 
         fn = self.target_fn_map.get(token)
@@ -380,6 +384,8 @@ class GuidedGenerator(Generator):
             menu += [("reenter", 8.0), ("time", 5.0)] + ([("approve", 3.0)] if w.tokens else [])
             if w.lender is not None:
                 menu.append(("flash", 6.0))
+            if w.enable_composed_actions and self.callback_fns:
+                menu.append(("callback", 5.0))
             if w.feed is not None:
                 menu.append(("crash", 3.0))
             if w.victim_actions:
@@ -400,10 +406,12 @@ class GuidedGenerator(Generator):
             return self._reenter_action()
         caller = "agent" if in_flash else (caller_hint if caller_hint and rng.random() < 0.7 else rng.choice(CALLERS))
         if kind == "flash":
-            amt = self._moderate_amount_spec("USDC") if self.flags.use_seeds else self.uint_spec()
+            amt = self._moderate_amount_spec() if self.flags.use_seeds else self.uint_spec()
             return {"k": "flash", "amount": amt, "queue": [self.action(in_flash=True) for _ in range(rng.randint(1, 3))]}
+        if kind == "callback":
+            return self.callback_action()
         if kind == "swap":
-            tok = rng.choice(["USDC", "WETH"]) if not self.flags.use_seeds else ("USDC" if rng.random() < 0.7 else "WETH")
+            tok = rng.choice(list(w.tokens))
             return {"k": "swap", "by": caller, "token": tok, "amount": self._swap_amount_spec(tok, in_flash)}
         if kind == "transfer":
             sym = rng.choice(list(w.tokens) + ["ETH"])
@@ -509,17 +517,18 @@ def fuzz_with_guide(
             rep.o1_time_hits += 1
             if not rep.o1_time_example:
                 rep.o1_time_example = ex.run(minimize(ex, seq, lambda x: x.o1_time), trace=True).trace
-        if r.o1 or r.o2:
+        if r.o1 or r.o2 or r.o3:
             def check(x, r=r):
-                return (x.o1 or not r.o1) and (x.o2 or not r.o2)
+                return (x.o1 or not r.o1) and (x.o2 or not r.o2) and (x.o3 or not r.o3)
 
             seq = minimize(ex, seq, check)
             final = ex.run(seq, trace=True)
             rep.found = True
-            rep.oracle = "+".join(o for o, hit in (("O1", final.o1), ("O2", final.o2)) if hit) or ("O1" if r.o1 else "O2")
+            rep.oracle = "+".join(o for o, hit in (("O1", final.o1), ("O2", final.o2), ("O3", final.o3)) if hit)
             rep.profit_usd = final.profit / E18
             rep.victim_loss_usd = final.victim_loss / E18
             rep.trace = final.trace
+            rep.availability_failures = final.availability_failures
             from core.dynamic.action_codec import encode_actions
             rep.actions = encode_actions(seq, world)
             rep.functions = _target_functions(seq, str(world.target.address))

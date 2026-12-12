@@ -1,5 +1,9 @@
 # Giao thức đánh giá RQ3 — khóa trước lần chạy heldout
 
+> **Phạm vi đã hòa giải:** RQ1/RQ2 dùng split dev từ DeFiVulnLabs; DVDF được chọn làm nguồn heldout cho RQ3. Tài liệu này chỉ ghi protocol lịch sử `rq3-heldout-v1` trên sáu mẫu DVDF đã chạy và xem kết quả. Cohort đó không còn blind cho lượt kế tiếp; curator độc lập cần cung cấp danh sách DVDF mới trước khi tạo protocol RQ3 tiếp theo.
+>
+> Quy tắc chấm PoC dự kiến cho protocol tiếp theo được tách riêng tại [POC_SCORING_PROTOCOL.md](POC_SCORING_PROTOCOL.md); tài liệu đó chưa gắn sample IDs hay được đóng băng thành protocol mới.
+
 **Ngày chốt tham số:** 2026-12-07. **Mã giao thức:** `rq3-heldout-v1`. Tệp cấu hình máy đọc là [`../evaluation_protocol.json`](../evaluation_protocol.json). Tài liệu này chốt **cách chạy và cách chấm**, không công bố kết quả phát hiện. Không chạy fuzzer RQ3 trên heldout khi chuẩn bị giao thức này.
 
 **Hash SHA-256 cấu hình đã chốt:** `9079799df9f1178ea3d89654068bc2bb1a595ce63a6b47507691e9be5fa5407c`. Chạy `PYTHONUTF8=1 .venv/Scripts/python.exe rq3/check_protocol.py` để kiểm tra phiên bản manifest, danh sách sáu mẫu, giới hạn action và in lại hash; thêm `--require-clean` trước lượt chạy chính để bắt buộc Git sạch. Trên Windows CMD, dùng `set PYTHONUTF8=1&& .venv\Scripts\python.exe rq3\check_protocol.py`.

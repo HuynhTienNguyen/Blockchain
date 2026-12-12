@@ -11,7 +11,7 @@ from pathlib import Path
 import boa
 
 from core.dataset import Dataset
-from core.dynamic.world import E18, ETH_PRICE, MAX_UINT, Builder, World
+from core.dynamic.world import AvailabilityCheck, E18, ETH_PRICE, MAX_UINT, Builder, World
 from core.deploy import deploy
 
 
@@ -34,7 +34,7 @@ def _freerider(b: Builder) -> World:
         nft.mint(b.victim, token_id)
     nft.setApprovalForAll(market.address, True)
     market.offerMany(ids, [15 * E18] * len(ids))
-    return b.build(market, amounts=[15 * E18], ids=ids)
+    return b.build(market, amounts=[15 * E18], ids=ids, enable_composed_actions=True)
 
 
 def _puppet(b: Builder) -> World:
@@ -49,7 +49,7 @@ def _puppet(b: Builder) -> World:
     pool = b.deploy_target(dvt.address, weth.address, b.amm.address)
     dvt.mint(pool.address, 100_000 * E18)
     b.fund(b.attacker, {"DVT": 1_000 * E18})
-    return b.build(pool, amounts=[E18, 10 * E18, 100_000 * E18])
+    return b.build(pool, amounts=[E18, 10 * E18, 100_000 * E18], enable_composed_actions=True)
 
 
 def _selfie(b: Builder) -> World:
@@ -59,7 +59,7 @@ def _selfie(b: Builder) -> World:
     pool = b.deploy_extra(pool_path, dvt.address, gov.address, name="pool")
     dvt.mint(pool.address, 1_500_000 * E18)
     dvt.mint(b.deployer, 500_000 * E18)
-    return b.build(gov, amounts=[1_500_000 * E18], ids=[1])
+    return b.build(gov, amounts=[1_500_000 * E18], ids=[1], enable_composed_actions=True)
 
 
 def _sideentrance(b: Builder) -> World:
@@ -73,14 +73,14 @@ def _sideentrance(b: Builder) -> World:
             pool.withdraw()
 
     return b.build(pool, victim_funds={"ETH": 1_000 * E18}, setup_victim=setup,
-                   victim_exit=_safe_exit(exit_), amounts=[E18, 1_000 * E18])
+                   victim_exit=_safe_exit(exit_), amounts=[E18, 1_000 * E18], enable_composed_actions=True)
 
 
 def _truster(b: Builder) -> World:
     usdc = b.usdc
     pool = b.deploy_target(usdc.address)
     usdc.mint(pool.address, 1_000_000 * E18)
-    return b.build(pool, amounts=[E18, 1_000_000 * E18])
+    return b.build(pool, amounts=[E18, 1_000_000 * E18], enable_composed_actions=True)
 
 
 def _unstoppable(b: Builder) -> World:
@@ -88,7 +88,8 @@ def _unstoppable(b: Builder) -> World:
     vault = b.deploy_target(usdc.address)
     borrower_path = Path(__file__).with_name("HonestFlashBorrower.vy")
     borrower = b.deploy_extra(borrower_path, usdc.address, vault.address, name="borrower")
-    usdc.mint(borrower.address, 1_000 * E18)
+    borrow_amount = 10_000 * E18
+    usdc.mint(borrower.address, 20_000 * E18)
 
     def setup(_world):
         vault.deposit(1_000_000 * E18)
@@ -99,11 +100,18 @@ def _unstoppable(b: Builder) -> World:
 
     def borrow(_world):
         with boa.env.prank(b.victim):
-            vault.flashLoan(borrower.address, 10_000 * E18, b"")
+            vault.flashLoan(borrower.address, borrow_amount, b"")
 
+    availability = AvailabilityCheck(
+        name="ordinary_flash_loan",
+        target=str(vault.address),
+        sender=b.victim,
+        calldata=vault.flashLoan.prepare_calldata(borrower.address, borrow_amount, b""),
+    )
     return b.build(vault, victim_funds={"USDC": 1_000_000 * E18}, setup_victim=setup,
                    victim_actions=[("ordinary_flash_loan", borrow)], victim_exit=_safe_exit(exit_),
-                   amounts=[E18, 10_000 * E18, 1_000_000 * E18])
+                   amounts=[E18, borrow_amount, 1_000_000 * E18],
+                   availability_checks=[availability], enable_composed_actions=True)
 
 
 HARNESSES = {

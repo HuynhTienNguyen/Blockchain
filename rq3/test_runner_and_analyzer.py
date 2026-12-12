@@ -56,7 +56,9 @@ def test_mock_runner_resume_and_aggregator(tmp_path):
     assert by_mode["G"]["runs_total"] == 30
     assert by_mode["G"]["runs_timeout"] == 1
     assert by_mode["G"]["candidate_samples"] == 5
-    assert by_mode["G"]["replayed_samples"] == 5
+    assert by_mode["G"]["oracle_reproduced_samples"] == 5
+    assert by_mode["G"]["replayed_samples"] == 0
+    assert by_mode["G"]["replays_passed"] == 0
     assert by_mode["G"]["replays_passed"] < by_mode["G"]["replays_total"]
     assert by_mode["G"]["validated_samples"] == 0
 
