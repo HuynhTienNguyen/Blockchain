@@ -1,18 +1,13 @@
-"""Auto-generated replayable PoC test for D:/Blockchain/rq3/realworld/results_production/poc/harvest-2020-10__G_seed0.json."""
+"""Auto-generated replayable PoC test for harvest-2020-10__G_seed0.json."""
 from pathlib import Path
 
-from rq3.realworld.harnesses import build_realworld_world
 from rq3.poc_schema import load_poc_artifact
-from rq3.replay import replay_poc
+from rq3.realworld.adjudicate import adjudicate_poc
 
-POC_PATH = Path(r"D:\Blockchain\rq3\realworld\results_production\poc\harvest-2020-10__G_seed0.json")
+POC_PATH = Path(__file__).with_name("harvest-2020-10__G_seed0.json")
 
 
 def test_replay_poc():
     poc = load_poc_artifact(POC_PATH)
-    result = replay_poc(
-        poc,
-        lambda: build_realworld_world(poc["sample_id"]),
-        attempts=3,
-    )
-    assert result.replayed, result.error
+    rep, decision = adjudicate_poc(poc["sample_id"], poc, attempts=3)
+    assert rep.replayed and decision.validated, decision.reason

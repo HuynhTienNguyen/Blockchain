@@ -169,11 +169,18 @@ def run_worker(*, case_id: str, mode: str, seed: int | None, results_dir: Path, 
             art["replay"] = {"replayed": rep_res.replayed, "attempts_passed": rep_res.attempts_passed}
             art["adjudication"] = decision.to_dict()
             if decision.validated:
-                render_pytest_poc(
-                    poc_path,
-                    results_dir / "poc" / f"test_poc_{case_id.replace('-', '_')}__{mode}_seed{seed}.py",
-                    world_factory_expr="build_realworld_world",
-                    world_factory_module="rq3.realworld.harnesses",
+                poc_test_path = results_dir / "poc" / f"test_poc_{case_id.replace('-', '_')}__{mode}_seed{seed}.py"
+                poc_test_path.write_text(
+                    f'"""Auto-generated replayable PoC test for {poc_path.name}."""\n'
+                    "from pathlib import Path\n\n"
+                    "from rq3.poc_schema import load_poc_artifact\n"
+                    "from rq3.realworld.adjudicate import adjudicate_poc\n\n"
+                    f'POC_PATH = Path(r"{poc_path}")\n\n\n'
+                    "def test_replay_poc():\n"
+                    "    poc = load_poc_artifact(POC_PATH)\n"
+                    '    rep, decision = adjudicate_poc(poc["sample_id"], poc, attempts=3)\n'
+                    "    assert rep.replayed and decision.validated, decision.reason\n",
+                    encoding="utf-8",
                 )
             art["evidence"] = {
                 "oracle": rep.oracle,
