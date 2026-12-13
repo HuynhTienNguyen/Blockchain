@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "protocol_id": "rq3-production-v2",
+  "case_id": "harvest-2020-10",
+  "criteria_id": "rw.harvest.curve-vault-pricing.v1",
+  "engine_version": "22eb4338b5d2f5ed4054e65173ca730b5ea0d5a0",
+  "mode": "G",
+  "seed": 0,
+  "budget_sequences": 3000,
+  "status": "found",
+  "findings": [
+    {
+      "detector": "balance_as_accounting",
+      "rq1_class": "so_hoc",
+      "function": "deposit",
+      "line": 57,
+      "message": "số dư thực balanceOf(self) dùng trong phép quy đổi: token chuyển thẳng vào (không qua hàm gửi) làm lệch tỷ giá",
+      "confidence": "medium",
+      "hints": {
+        "entrypoint": "deposit",
+        "seed_actions": [
+          "donate"
+        ]
+      }
+    },
+    {
+      "detector": "balance_as_accounting",
+      "rq1_class": "so_hoc",
+      "function": "withdraw",
+      "line": 68,
+      "message": "số dư thực balanceOf(self) dùng trong phép quy đổi: token chuyển thẳng vào (không qua hàm gửi) làm lệch tỷ giá",
+      "confidence": "medium",
+      "hints": {
+        "entrypoint": "withdraw",
+        "seed_actions": [
+          "donate"
+        ]
+      }
+    },
+    {
+      "detector": "instant_share_payout",
+      "rq1_class": "kinh_te",
+      "function": "swap_curve",
+      "line": 45,
+      "message": "chi trả theo tỷ lệ số dư tại thời điểm gọi, không phụ thuộc thời gian/block (vốn vay chớp nhoáng hưởng trọn phần chia)",
+      "confidence": "medium",
+      "hints": {
+        "entrypoint": "swap_curve",
+        "seed_actions": [
+          "flash_loan"
+        ]
+      }
+    },
+    {
+      "detector": "instant_share_payout",
+      "rq1_class": "kinh_te",
+      "function": "swap_curve",
+      "line": 51,
+      "message": "chi trả theo tỷ lệ số dư tại thời điểm gọi, không phụ thuộc thời gian/block (vốn vay chớp nhoáng hưởng trọn phần chia)",
+      "confidence": "medium",
+      "hints": {
+        "entrypoint": "swap_curve",
+        "seed_actions": [
+          "flash_loan"
+        ]
+      }
+    },
+    {
+      "detector": "instant_share_payout",
+      "rq1_class": "kinh_te",
+      "function": "withdraw",
+      "line": 73,
+      "message": "chi trả theo tỷ lệ số dư tại thời điểm gọi, không phụ thuộc thời gian/block (vốn vay chớp nhoáng hưởng trọn phần chia)",
+      "confidence": "medium",
+      "hints": {
+        "entrypoint": "withdraw",
+        "seed_actions": [
+          "flash_loan"
+        ]
+      }
+    },
+    {
+      "detector": "fee_on_transfer_credit",
+      "rq1_class": "lap_ghep",
+      "function": "swap_curve",
+      "line": 41,
+      "message": "ghi có đúng 'amount' sau transferFrom, không đo số token thực nhận (sai với token thu phí khi chuyển)",
+      "confidence": "low",
+      "hints": {
+        "entrypoint": "swap_curve"
+      }
+    },
+    {
+      "detector": "fee_on_transfer_credit",
+      "rq1_class": "lap_ghep",
+      "function": "swap_curve",
+      "line": 47,
+      "message": "ghi có đúng 'amount' sau transferFrom, không đo số token thực nhận (sai với token thu phí khi chuyển)",
+      "confidence": "low",
+      "hints": {
+        "entrypoint": "swap_curve"
+      }
+    }
+  ],
+  "evidence": {
+    "oracle": "O2",
+    "profit_usd": -28096951.148854494,
+    "victim_loss_usd": 72660.57284581722,
+    "target_functions": [
+      "swap_curve"
+    ],
+    "trace": [
+      "sybil: target.swap_curve(False, balance(USDT, self))"
+    ],
+    "poc_path": "rq3\\realworld\\results_production_v2\\poc\\harvest-2020-10__G_seed0.json"
+  },
+  "replay": {
+    "replayed": true,
+    "attempts_passed": 3
+  },
+  "adjudication": {
+    "case_id": "harvest-2020-10",
+    "criteria_id": "rw.harvest.curve-vault-pricing.v1",
+    "replayed": true,
+    "consequence_confirmed": true,
+    "validated": true,
+    "reason": "replayed 3/3 and sample-specific consequence confirmed"
+  },
+  "cost": {
+    "setup_seconds": 1.8903,
+    "static_seconds": 0.8778,
+    "dynamic_seconds": 4.779,
+    "total_seconds": 7.5537,
+    "sequences_executed": 108,
+    "transactions_executed": 344
+  },
+  "error": null
+}

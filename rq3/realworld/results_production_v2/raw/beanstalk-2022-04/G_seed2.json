@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "protocol_id": "rq3-production-v2",
+  "case_id": "beanstalk-2022-04",
+  "criteria_id": "rw.beanstalk.temporary-voting-power.v1",
+  "engine_version": "22eb4338b5d2f5ed4054e65173ca730b5ea0d5a0",
+  "mode": "G",
+  "seed": 2,
+  "budget_sequences": 3000,
+  "status": "found",
+  "findings": [
+    {
+      "detector": "fee_on_transfer_credit",
+      "rq1_class": "lap_ghep",
+      "function": "deposit",
+      "line": 29,
+      "message": "ghi có đúng 'amount' sau transferFrom, không đo số token thực nhận (sai với token thu phí khi chuyển)",
+      "confidence": "low",
+      "hints": {
+        "entrypoint": "deposit"
+      }
+    },
+    {
+      "detector": "movable_vote_weight",
+      "rq1_class": "quan_tri",
+      "function": "vote",
+      "line": 58,
+      "message": "cộng 'bip_votes' bằng số dư 'stalk' hiện tại, trong khi số dư này rút ra được ngay (cùng token bỏ phiếu nhiều lần)",
+      "confidence": "medium",
+      "hints": {
+        "entrypoint": "vote",
+        "target_var": "bip_votes"
+      }
+    }
+  ],
+  "evidence": {
+    "oracle": "O1",
+    "profit_usd": 1000000.0,
+    "victim_loss_usd": 0.0,
+    "target_functions": [
+      "deposit",
+      "propose",
+      "vote",
+      "emergencyCommit"
+    ],
+    "trace": [
+      "sybil: target.deposit(balance(BEAN, self))",
+      "sybil: target.propose(agent, view:bb0177a7())",
+      "sybil: target.vote(0)",
+      "attacker: target.emergencyCommit(0)"
+    ],
+    "poc_path": "rq3\\realworld\\results_production_v2\\poc\\beanstalk-2022-04__G_seed2.json"
+  },
+  "replay": {
+    "replayed": true,
+    "attempts_passed": 3
+  },
+  "adjudication": {
+    "case_id": "beanstalk-2022-04",
+    "criteria_id": "rw.beanstalk.temporary-voting-power.v1",
+    "replayed": true,
+    "consequence_confirmed": true,
+    "validated": true,
+    "reason": "replayed 3/3 and sample-specific consequence confirmed"
+  },
+  "cost": {
+    "setup_seconds": 1.6874,
+    "static_seconds": 0.3795,
+    "dynamic_seconds": 19.333,
+    "total_seconds": 21.404,
+    "sequences_executed": 767,
+    "transactions_executed": 3134
+  },
+  "error": null
+}

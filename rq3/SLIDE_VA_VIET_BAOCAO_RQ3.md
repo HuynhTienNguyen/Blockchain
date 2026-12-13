@@ -69,9 +69,11 @@ flowchart LR
         trace: agent: target.liquidate(agent, 1)
   ```
 
-### 5. Kết quả chuyển giao Production `rq3-production-v1`
-- **Cổng nhận mẫu (`scope_v2.json`):** `harvest-2020-10` (block `11129473`, `compiled_match=True`) và `cream-amp-2021-08` (block `13124590`, `compiled_match=True`) đạt `ADMISSIBLE`; `beanstalk-2022-04` (thiếu `IBean.sol`) và `euler-v1-2023-03` (lệch bytecode `18712` vs `20012` bytes) bị chặn ở Bước 2 và công bố mất độ phủ minh bạch.
-- **Bảng số liệu (`summary_production.md`):**
+### 5. Kết quả chuyển giao Production (`rq3-production-v1` & `rq3-production-v2`)
+- **Cổng nhận mẫu:**
+  - Ở `rq3-production-v1` (`scope_v2.json`), 2 case `harvest-2020-10` (block `11129473`) và `cream-amp-2021-08` (block `13124590`) đạt `ADMISSIBLE`.
+  - Ở `rq3-production-v2` (`production_protocol_v2.json`), sau khi đối chiếu Etherscan Standard JSON (`verify_etherscan.py`), cả **4/4** incident (`harvest`, `cream`, `beanstalk`, `euler`) đều đạt `ADMISSIBLE` (`check_admission.py`: 4/4).
+- **Bảng số liệu `rq3-production-v2` (`results_production_v2/summary_production.md`):**
 
 | Case | Nhóm lỗi chính | Mode | Runs | Found | Replayed (3/3) | Validated | Exhausted | Timeout | Error |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|
@@ -81,18 +83,23 @@ flowchart LR
 | `cream-amp-2021-08` | `cross_contract_reentrancy` | `S` | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
 | `cream-amp-2021-08` | `cross_contract_reentrancy` | `D` | 5 | 0 | 0 | **0** | 5 | 0 | 0 |
 | `cream-amp-2021-08` | `cross_contract_reentrancy` | `G` | 5 | 5 | 5 | **5** | 0 | 0 | 0 |
+| `beanstalk-2022-04` | `governance_manipulation` | `S` | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
+| `beanstalk-2022-04` | `governance_manipulation` | `D` | 5 | 0 | 0 | **0** | 5 | 0 | 0 |
+| `beanstalk-2022-04` | `governance_manipulation` | `G` | 5 | 1 | 1 | **1** | 4 | 0 | 0 |
+| `euler-v1-2023-03` | `incorrect_accounting_or_rounding` | `S` | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
+| `euler-v1-2023-03` | `incorrect_accounting_or_rounding` | `D` | 5 | 0 | 0 | **0** | 5 | 0 | 0 |
+| `euler-v1-2023-03` | `incorrect_accounting_or_rounding` | `G` | 5 | 0 | 0 | **0** | 5 | 0 | 0 |
 
-- **Hai điểm nhấn phân tích:**
-  1. Trên `cream-amp-2021-08` (*cross-contract reentrancy*), **`D` bỏ sót `0/5`**, còn **`G` đạt `5/5` validated** — chứng minh hiệu quả của static-guided fuzzing.
-  2. Trên `harvest-2020-10`, bộ chấm `adjudicate_poc` loại các candidate chỉ có lãi `O1` mà không gây thiệt hại vault `O2` (`reject_if`), giữ đúng **`2/5` (`D`)** và **`1/5` (`G`)**.
-  3. Toàn bộ **8/8** file `pytest` PoC tự sinh chạy lại pass `3/3` (`8 passed in 9.45s`).
+- **Ba điểm nhấn phân tích:**
+  1. **`G` vượt trội `D` (`3/4` vs `1/4`):** Trên `cream-amp-2021-08` (`D` `0/5` vs `G` **`5/5`**) và `beanstalk-2022-04` (`D` `0/5` vs `G` **`1/5`**), static guidance giúp fuzzer tìm ra chuỗi tấn công mà fuzz ngẫu nhiên bỏ sót.
+  2. **Bộ chấm hậu quả (`reject_if`):** Trên `harvest-2020-10`, `adjudicate_poc` loại các candidate chỉ có `O1` mà không gây thiệt hại vault `O2`. Toàn bộ **9/9** file `pytest` PoC tự sinh chạy lại pass (`9 passed in 12.30s`).
+  3. **Bỏ sót `euler-v1-2023-03`:** Cần chuỗi phối hợp 2 actor (`attacker` tự đẩy tài khoản âm vốn bằng `donateToReserves`, rồi `sybil` nạp thế chấp trước khi `liquidate`).
 
 ### 6. Kết luận trả lời Câu hỏi 03 & Ranh giới phát biểu
-- **Trả lời ngắn:** **Có** — đối với các lỗi logic kinh tế và cross-contract reentrancy đã được mô hình hóa chuỗi hành động & oracle (`Harvest Finance`, `C.R.E.A.M. Finance`, `LendingPool`, `ShareVault`, `Puppet`), phương pháp hybrid `G` phát hiện, xác nhận hậu quả và sinh PoC `pytest` chạy lại `3/3` lần (đạt `2/2` production cases so với `1/2` của `D`).
-- **3 giới hạn trung thực bắt buộc phải nêu:**
+- **Trả lời ngắn:** **Có** — đối với các lỗi logic kinh tế, cross-contract reentrancy và thao túng quản trị (`Harvest Finance`, `C.R.E.A.M. Finance`, `Beanstalk`, `LendingPool`, `ShareVault`, `Puppet`), phương pháp hybrid `G` phát hiện, xác nhận hậu quả và sinh PoC `pytest` chạy lại `3/3` lần (đạt **`3/4` sự cố production** so với **`1/4`** của `D`).
+- **2 giới hạn trung thực bắt buộc phải nêu:**
   1. Các incident production là incident lịch sử chạy trên mô hình trạng thái snapshot offline, không chứng minh phát hiện zero-day trực tiếp trên mainnet.
   2. Không đo được FPR trên tập production vì không có mẫu an toàn production đi kèm (FPR chỉ đo trên 2 mẫu `Fixed_` ở `v2`).
-  3. Độ phủ `governance_manipulation` (Beanstalk) và `incorrect_accounting_or_rounding` (Euler) ở tầng production chưa được đánh giá do bị chặn tại cổng bytecode Bước 2.
 
 ---
 

@@ -135,7 +135,33 @@ $env:PYTHONUTF8=1
 | `cream-amp-2021-08` | `cross_contract_reentrancy` | `G` | 5 | 5 | 5 | **5** | 0 | 0 | 0 |
 
 ### 6.3. Kết luận & Ranh giới phát biểu
-- **Tổng hợp `/2` mẫu production đã nhận:** `S` gắn cờ `2/2`; `D` xác nhận `1/2` (`harvest-2020-10`, bỏ sót hoàn toàn `cream-amp-2021-08` ở cả 5 seed); **`G` (hybrid) xác nhận `2/2`** (`harvest-2020-10` 1/5 seed và `cream-amp-2021-08` **5/5 seed**), không có `timeout` hay `error`.
-- Ở `harvest-2020-10`, một số candidate `found` (5/5 ở `D` và `G`) bị bộ chấm [adjudicate.py](realworld/adjudicate.py) loại vì chỉ sinh lãi giao dịch `O1` mà không gây thiệt hại vault `O2` (tuân thủ `reject_if`).
-- **Ranh giới kết luận:** Kết quả chứng minh khả năng chuyển giao của pipeline hybrid trên **2 incident lịch sử đã đóng băng** (`Harvest Finance` & `C.R.E.A.M. Finance`) thông qua mô hình trạng thái snapshot offline; chưa thể suy rộng thành tỷ lệ phát hiện tổng quát trên toàn bộ DeFi hay đo FPR (vì không có mẫu an toàn production đi kèm).
+- **Trả lời ngắn:** Tập `rq3-production-v1` chứng minh khả năng chuyển giao trên 2 incident đã nhận ở vòng 1 (`G` `2/2` vs `D` `1/2`).
+
+---
+
+## 7. Mở rộng đầy đủ 4/4 Incident Production (`rq3-production-v2`)
+
+Sau khi bổ sung đối chiếu Etherscan Standard JSON ([verify_etherscan.py](realworld/verify_etherscan.py)) cho `Beanstalk GovernanceFacet` (`exact_stripped_match=True`) và `Euler` (`Markets`, `Governance`, `Exec`: `immutable_masked_match=True`), cả **4/4** incident thuộc [scope_v1.json](realworld/scope_v1.json) đều vượt qua [check_admission.py](realworld/check_admission.py) (`ADMISSIBLE`) và được khóa trong [production_protocol_v2.json](realworld/production_protocol_v2.json) (`protocol_sha256 = 36e7d0f08575100471b378be26804f62dbe21572e42cd9c6afaccf304f55e1f5`, `git_commit = 581f809ade291cb9103a8052f9890da4b50e8991`).
+
+### 7.1. Kết quả `S / D / G` trên 4 Incident Production ([summary_production.md](realworld/results_production_v2/summary_production.md))
+
+| Case | Nhóm lỗi chính | Mode | Runs | Found | Replayed (3/3) | Validated | Exhausted | Timeout | Error |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| `harvest-2020-10` | `price_oracle_dependency_and_manipulation` | `S` | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
+| `harvest-2020-10` | `price_oracle_dependency_and_manipulation` | `D` | 5 | 5 | 2 | **2** | 0 | 0 | 0 |
+| `harvest-2020-10` | `price_oracle_dependency_and_manipulation` | `G` | 5 | 5 | 1 | **1** | 0 | 0 | 0 |
+| `cream-amp-2021-08` | `cross_contract_reentrancy` | `S` | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
+| `cream-amp-2021-08` | `cross_contract_reentrancy` | `D` | 5 | 0 | 0 | **0** | 5 | 0 | 0 |
+| `cream-amp-2021-08` | `cross_contract_reentrancy` | `G` | 5 | 5 | 5 | **5** | 0 | 0 | 0 |
+| `beanstalk-2022-04` | `governance_manipulation` | `S` | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
+| `beanstalk-2022-04` | `governance_manipulation` | `D` | 5 | 0 | 0 | **0** | 5 | 0 | 0 |
+| `beanstalk-2022-04` | `governance_manipulation` | `G` | 5 | 1 | 1 | **1** | 4 | 0 | 0 |
+| `euler-v1-2023-03` | `incorrect_accounting_or_rounding` | `S` | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
+| `euler-v1-2023-03` | `incorrect_accounting_or_rounding` | `D` | 5 | 0 | 0 | **0** | 5 | 0 | 0 |
+| `euler-v1-2023-03` | `incorrect_accounting_or_rounding` | `G` | 5 | 0 | 0 | **0** | 5 | 0 | 0 |
+
+### 7.2. Tổng kết & Ranh giới phát biểu
+- **Tổng hợp `/4` nhóm production:** `S` gắn cờ **4/4**; `D` xác nhận **1/4** (`harvest-2020-10`); **`G` (hybrid) xác nhận 3/4** (`harvest-2020-10`, `cream-amp-2021-08` 5/5 seed, và `beanstalk-2022-04` 1/5 seed), với **0 timeout, 0 error**, và **9/9** PoC `pytest` tự sinh chạy lại pass (`9 passed in 12.30s`).
+- **Phân tích ca bỏ sót `euler-v1-2023-03`:** `S` phát hiện được cảnh báo tĩnh, nhưng `D`/`G` hết ngân sách `3.000` chuỗi vì chuỗi khai thác đòi hỏi phối hợp 2 actor có điều kiện phụ thuộc lẫn nhau (`attacker` `deposit` → `mintBorrow` → `donateToReserves` làm tài khoản tự âm vốn, rồi `sybil` phải `deposit` trước khi `liquidate(attacker)` và `withdraw` để không bị revert `underwater`).
+- **Ranh giới kết luận:** Kết quả chứng minh khả năng chuyển giao của pipeline hybrid trên **4 incident lịch sử đã đóng băng** thông qua mô hình trạng thái snapshot offline; không suy rộng thành tỷ lệ phát hiện zero-day trực tiếp trên mainnet hay FPR (do không có mẫu an toàn production đi kèm).
 

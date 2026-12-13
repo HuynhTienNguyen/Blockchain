@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "action_schema_version": 1,
+  "sample_id": "beanstalk-2022-04",
+  "dataset_version": "rq3-production-v2",
+  "engine_version": "22eb4338b5d2f5ed4054e65173ca730b5ea0d5a0",
+  "mode": "G",
+  "seed": 2,
+  "setup_id": "beanstalk-2022-04",
+  "actions": [
+    {
+      "k": "call",
+      "by": "sybil",
+      "fn": {
+        "$fn": {
+          "contract": "target",
+          "signature": "deposit(uint256)"
+        }
+      },
+      "args": [
+        {
+          "$tuple": [
+            "bal",
+            "BEAN",
+            "self"
+          ]
+        }
+      ],
+      "value": {
+        "$tuple": [
+          "c",
+          {
+            "$int": "0"
+          }
+        ]
+      }
+    },
+    {
+      "k": "call",
+      "by": "sybil",
+      "fn": {
+        "$fn": {
+          "contract": "target",
+          "signature": "propose(address,uint256)"
+        }
+      },
+      "args": [
+        {
+          "$tuple": [
+            "a",
+            "agent"
+          ]
+        },
+        {
+          "$view": [
+            "target",
+            {
+              "$bytes": "bb0177a7"
+            },
+            null
+          ]
+        }
+      ],
+      "value": {
+        "$tuple": [
+          "c",
+          {
+            "$int": "0"
+          }
+        ]
+      }
+    },
+    {
+      "k": "call",
+      "by": "sybil",
+      "fn": {
+        "$fn": {
+          "contract": "target",
+          "signature": "vote(uint256)"
+        }
+      },
+      "args": [
+        {
+          "$tuple": [
+            "c",
+            {
+              "$int": "0"
+            }
+          ]
+        }
+      ],
+      "value": {
+        "$tuple": [
+          "c",
+          {
+            "$int": "0"
+          }
+        ]
+      }
+    },
+    {
+      "k": "call",
+      "by": "attacker",
+      "fn": {
+        "$fn": {
+          "contract": "target",
+          "signature": "emergencyCommit(uint256)"
+        }
+      },
+      "args": [
+        {
+          "$tuple": [
+            "c",
+            {
+              "$int": "0"
+            }
+          ]
+        }
+      ],
+      "value": {
+        "$tuple": [
+          "c",
+          {
+            "$int": "0"
+          }
+        ]
+      }
+    }
+  ],
+  "oracle_claim": {
+    "oracle": "O1",
+    "profit_usd": 1000000.0,
+    "victim_loss_usd": 0.0,
+    "functions": [
+      "deposit",
+      "propose",
+      "vote",
+      "emergencyCommit"
+    ]
+  },
+  "expected_effect": {
+    "o1": true,
+    "o2": false,
+    "o3": false
+  },
+  "trace": [
+    "sybil: target.deposit(balance(BEAN, self))",
+    "sybil: target.propose(agent, view:bb0177a7())",
+    "sybil: target.vote(0)",
+    "attacker: target.emergencyCommit(0)"
+  ],
+  "artifact_hash": "80834a9149af7ca509eb3c62c0559cb0a9643b56628dc7a987ea2388103e3286"
+}
