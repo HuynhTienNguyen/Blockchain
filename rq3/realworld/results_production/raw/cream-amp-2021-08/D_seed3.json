@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "protocol_id": "rq3-production-v1",
+  "case_id": "cream-amp-2021-08",
+  "criteria_id": "rw.cream.amp-callback-debt-ordering.v1",
+  "engine_version": "350931a88e79f5d917f32037d4a8c127d23a0bc3",
+  "mode": "D",
+  "seed": 3,
+  "budget_sequences": 3000,
+  "status": "exhausted",
+  "findings": [],
+  "evidence": null,
+  "replay": null,
+  "adjudication": null,
+  "cost": {
+    "setup_seconds": 0.7146,
+    "static_seconds": 0.0,
+    "dynamic_seconds": 26.175,
+    "total_seconds": 26.8895,
+    "sequences_executed": 3000,
+    "transactions_executed": 15073
+  },
+  "error": null
+}

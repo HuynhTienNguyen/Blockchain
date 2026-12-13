@@ -110,3 +110,32 @@ $env:PYTHONUTF8=1
 .\.venv\Scripts\python.exe -m rq3.extended.run_v2
 .\.venv\Scripts\python.exe -m rq3.demo
 ```
+
+---
+
+## 6. Đánh giá chuyển giao trên Incident Production thực tế (`rq3-production-v1`)
+
+### 6.1. Cổng nhận mẫu & Khóa giao thức (`scope_v2` / `rq3-production-v1`)
+- Trong 4 ứng viên lịch sử từ [candidate_incidents_v1.json](realworld/candidate_incidents_v1.json):
+  - **`harvest-2020-10`** (`preincident_block = 11129473`, `VaultUSDC`/`VaultUSDT` `compiled_match=True`) và **`cream-amp-2021-08`** (`preincident_block = 13124590`, `crAMP`/`Comptroller` `compiled_match=True`) đã qua toàn bộ cổng nhận mẫu [check_admission.py](realworld/check_admission.py) (`ADMISSIBLE`) với snapshot offline có SHA-256 và đủ 5 kiểm định (`clean_setup`, `normal_behavior`, `negative_control`, `reference_effect`, `three_fresh_replays`).
+  - **`beanstalk-2022-04`** (thiếu `contracts/interfaces/IBean.sol` trong bản checkout `f5e69b76...`) và **`euler-v1-2023-03`** (lệch bytecode biên dịch `18712` vs `20012` bytes tại `dfaa7788...`) vẫn ở trạng thái `BLOCKED` và được ghi nhận mất độ phủ trong [scope_v2.json](realworld/scope_v2.json).
+- **Khóa phiên bản chạy ([run_meta.json](realworld/results_production/run_meta.json)):**
+  - `protocol_id`: `rq3-production-v1` (`protocol_sha256 = 37c678a2215bd8e8ce9c15df1773e002185ffbbfc2ffe2e7adfc027d93c515b3`)
+  - `git_commit`: `350931a88e79f5d917f32037d4a8c127d23a0bc3` (`git_dirty = false`)
+
+### 6.2. Kết quả chạy `S / D / G` trên tập Production ([summary_production.md](realworld/results_production/summary_production.md))
+
+| Case | Nhóm lỗi chính | Mode | Runs | Found | Replayed (3/3) | Validated | Exhausted | Timeout | Error |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| `harvest-2020-10` | `price_oracle_dependency_and_manipulation` | `S` | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
+| `harvest-2020-10` | `price_oracle_dependency_and_manipulation` | `D` | 5 | 5 | 2 | **2** | 0 | 0 | 0 |
+| `harvest-2020-10` | `price_oracle_dependency_and_manipulation` | `G` | 5 | 5 | 1 | **1** | 0 | 0 | 0 |
+| `cream-amp-2021-08` | `cross_contract_reentrancy` | `S` | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
+| `cream-amp-2021-08` | `cross_contract_reentrancy` | `D` | 5 | 0 | 0 | **0** | 5 | 0 | 0 |
+| `cream-amp-2021-08` | `cross_contract_reentrancy` | `G` | 5 | 5 | 5 | **5** | 0 | 0 | 0 |
+
+### 6.3. Kết luận & Ranh giới phát biểu
+- **Tổng hợp `/2` mẫu production đã nhận:** `S` gắn cờ `2/2`; `D` xác nhận `1/2` (`harvest-2020-10`, bỏ sót hoàn toàn `cream-amp-2021-08` ở cả 5 seed); **`G` (hybrid) xác nhận `2/2`** (`harvest-2020-10` 1/5 seed và `cream-amp-2021-08` **5/5 seed**), không có `timeout` hay `error`.
+- Ở `harvest-2020-10`, một số candidate `found` (5/5 ở `D` và `G`) bị bộ chấm [adjudicate.py](realworld/adjudicate.py) loại vì chỉ sinh lãi giao dịch `O1` mà không gây thiệt hại vault `O2` (tuân thủ `reject_if`).
+- **Ranh giới kết luận:** Kết quả chứng minh khả năng chuyển giao của pipeline hybrid trên **2 incident lịch sử đã đóng băng** (`Harvest Finance` & `C.R.E.A.M. Finance`) thông qua mô hình trạng thái snapshot offline; chưa thể suy rộng thành tỷ lệ phát hiện tổng quát trên toàn bộ DeFi hay đo FPR (vì không có mẫu an toàn production đi kèm).
+
