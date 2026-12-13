@@ -60,12 +60,13 @@ def _write_json(path: Path, data: dict[str, Any]) -> Path:
     return path
 
 
-def _has_valid(path: Path) -> bool:
+def _has_valid(path: Path, *, retry_errors: bool = False) -> bool:
     if not path.exists():
         return False
     try:
         d = json.loads(path.read_text(encoding="utf-8"))
-        return isinstance(d, dict) and d.get("status") in VALID_STATUSES
+        valid = {"found", "exhausted", "timeout"} if retry_errors else VALID_STATUSES
+        return isinstance(d, dict) and d.get("status") in valid
     except Exception:  # noqa: BLE001
         return False
 
@@ -188,7 +189,7 @@ def run_worker(*, case_id: str, mode: str, seed: int | None, results_dir: Path, 
                 "victim_loss_usd": float(rep.victim_loss_usd),
                 "target_functions": list(rep.functions),
                 "trace": list(rep.trace),
-                "poc_path": str(poc_path.relative_to(ROOT)),
+                "poc_path": str(poc_path.resolve().relative_to(ROOT)),
             }
     except Exception as exc:  # noqa: BLE001
         art["status"] = "error"
@@ -235,7 +236,7 @@ def summarize_production(results_dir: Path, proto: dict[str, Any]) -> Path:
         w.writerows(rows)
 
     md_lines = [
-        "# RQ3 Production Evaluation Summary (`rq3-production-v1`)",
+        f"# RQ3 Production Evaluation Summary (`{proto['protocol_id']}`)",
         "",
         "| Case | Group | Mode | Runs | Found | Replayed (3/3) | Validated | Exhausted | Timeout | Error |",
         "|---|---|---|---:|---:|---:|---:|---:|---:|---:|",
@@ -260,6 +261,7 @@ def main() -> int:
     parser.add_argument("--protocol", type=Path, default=PROTOCOL_PATH)
     parser.add_argument("--results-dir", type=Path, default=DEFAULT_RESULTS_DIR)
     parser.add_argument("--resume", action="store_true")
+    parser.add_argument("--retry-errors", action="store_true")
     parser.add_argument("--allow-dirty", action="store_true")
     args = parser.parse_args()
 
@@ -308,7 +310,7 @@ def main() -> int:
             seeds = [None] if mode == "S" else list(proto["dynamic_seeds"])
             for seed in seeds:
                 out = _artifact_path(args.results_dir, cid, mode, seed)
-                if args.resume and _has_valid(out):
+                if args.resume and _has_valid(out, retry_errors=args.retry_errors):
                     print(f"[SKIP] {cid} {mode} seed={seed}")
                     continue
                 print(f"[RUN]  {cid} {mode} seed={seed}", flush=True)
