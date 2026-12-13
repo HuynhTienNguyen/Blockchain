@@ -1,0 +1,15 @@
+{
+  "case_id": "euler-v1-2023-03",
+  "reference_transaction": "0xc310a0affe2169d1f6feec1c63dbc7f7c62a887fa48795d327d4d2da2d6b111d",
+  "tx_block": 16817996,
+  "preincident_block": 16817995,
+  "preincident_block_hash": "0x9218163f892b710003a56169af6f1a109f5f97eda093fedebb84901babb3527d",
+  "contracts": [
+    {
+      "label": "EulerProxy",
+      "address": "0x27182842E098f60e3D576794A5bFFb0777E025d3",
+      "code_bytes_len": 907,
+      "runtime_bytecode_sha256": "f0492f376493cf80fcb38de4ffeaab80dc246d94b493b0367672d6cab251bb37"
+    }
+  ]
+}

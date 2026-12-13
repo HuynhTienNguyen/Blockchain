@@ -1,0 +1,24 @@
+{
+  "case_id": "beanstalk-2022-04",
+  "preincident_block": 14602789,
+  "preincident_block_hash": "0x4c4cf90a37a7e4ac169c9e18dc5f983eed8b97bd7793ad661241d1738883a9cd",
+  "implementations": [
+    {
+      "label": "GovernanceFacet",
+      "proxy": "0xC1E088fC1323b20BCBee9bd1B9fC9546db5624C5",
+      "implementation": {
+        "address": "0xf480ee81a54e21be47aa02d0f9e29985bc7667c4",
+        "code_bytes_len": 17045,
+        "runtime_sha256": "623f7dce7caf828efcede5ac27a7396228afa736f95234cdd8a3f8987c632fa1",
+        "stripped_sha256": "490e221ebc9280afc25f618141a8f7a290133c8db009b5698026a741e6d365c5"
+      },
+      "compile_check": {
+        "compiled": false,
+        "matched": false,
+        "reason": "contracts/C.sol:9:1: ParserError: Source \"contracts/interfaces/IBean.sol\" not found: File outside of allowed directories."
+      }
+    }
+  ],
+  "all_implementations_have_code": true,
+  "all_compiled_matched": false
+}

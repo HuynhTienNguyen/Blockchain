@@ -1,0 +1,63 @@
+{
+  "case_id": "euler-v1-2023-03",
+  "preincident_block": 16817995,
+  "preincident_block_hash": "0x9218163f892b710003a56169af6f1a109f5f97eda093fedebb84901babb3527d",
+  "implementations": [
+    {
+      "label": "EToken",
+      "proxy": "0x27182842E098f60e3D576794A5bFFb0777E025d3",
+      "implementation": {
+        "address": "0x1e21cac3eb590a5f5482e1cce07174dcdb7f7fce",
+        "code_bytes_len": 20012,
+        "runtime_sha256": "81d9c156ecaa88b5d01e294c0f7abc55b023bcfafa8f8ba3795f7e9f0bb243f8",
+        "stripped_sha256": "3857e4ef49f9db75e18c536054d9aed0972010505898e4bbe82c855a0af59909",
+        "onchain_moduleGitCommit": "0x000000000000000000000000d7f62927eb58592d82302c87205490c26cccca7c"
+      },
+      "compile_check": {
+        "compiled": true,
+        "matched": false,
+        "compiled_bytes_len": 18736,
+        "compiled_stripped_sha256": "20ecd0e131c8d51284e229757e1b2abaa1694db391cb5e781000a043bb1e83cc",
+        "onchain_stripped_sha256": "3857e4ef49f9db75e18c536054d9aed0972010505898e4bbe82c855a0af59909"
+      }
+    },
+    {
+      "label": "RiskManager",
+      "proxy": "0x27182842E098f60e3D576794A5bFFb0777E025d3",
+      "implementation": {
+        "address": "0xe83b69edfd12e477fe47152c0e1d65576b91a1cf",
+        "code_bytes_len": 12814,
+        "runtime_sha256": "bc970e3f04b8cf1e4339237c2e128d1deb209fc6b337d1a75f03013b100e2886",
+        "stripped_sha256": "c25797565ca72d6996ad5779a87fcfe5379c5f36b463715a5145de289393b7cf",
+        "onchain_moduleGitCommit": "0x000000000000000000000000fa9398728165676a5666939d8c34a7578d8e1919"
+      },
+      "compile_check": {
+        "compiled": true,
+        "matched": false,
+        "compiled_bytes_len": 16282,
+        "compiled_stripped_sha256": "ca30fb1bc1741fb2b1feb9e1d5f3c23968622f1028999bc39124187dceceecdc",
+        "onchain_stripped_sha256": "c25797565ca72d6996ad5779a87fcfe5379c5f36b463715a5145de289393b7cf"
+      }
+    },
+    {
+      "label": "Liquidation",
+      "proxy": "0x27182842E098f60e3D576794A5bFFb0777E025d3",
+      "implementation": {
+        "address": "0x0bf04952a5b3ef6bad343c2218f584a7413bb44d",
+        "code_bytes_len": 12599,
+        "runtime_sha256": "0333b12c654ff94bd021b0fd5ced3df7318c072e156f4fe1b440220d765a0d01",
+        "stripped_sha256": "7272d3649c317242c4dc82ac7f577f407a0f4f555c72bb7e413962c381fd86f1",
+        "onchain_moduleGitCommit": "0x000000000000000000000000d7f62927eb58592d82302c87205490c26cccca7c"
+      },
+      "compile_check": {
+        "compiled": true,
+        "matched": false,
+        "compiled_bytes_len": 15068,
+        "compiled_stripped_sha256": "e32e73d40ef3b20f5bd8c322c8cde413148001e89ff29387a457667d38a9d95a",
+        "onchain_stripped_sha256": "7272d3649c317242c4dc82ac7f577f407a0f4f555c72bb7e413962c381fd86f1"
+      }
+    }
+  ],
+  "all_implementations_have_code": true,
+  "all_compiled_matched": false
+}

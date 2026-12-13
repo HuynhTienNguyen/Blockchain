@@ -1,0 +1,15 @@
+{
+  "case_id": "beanstalk-2022-04",
+  "reference_transaction": "0xcd314668aaa9bbfebaf1a0bd2b6553d01dd58899c508d4729fa7311dc5d33ad7",
+  "tx_block": 14602790,
+  "preincident_block": 14602789,
+  "preincident_block_hash": "0x4c4cf90a37a7e4ac169c9e18dc5f983eed8b97bd7793ad661241d1738883a9cd",
+  "contracts": [
+    {
+      "label": "BeanstalkDiamond",
+      "address": "0xC1E088fC1323b20BCBee9bd1B9fC9546db5624C5",
+      "code_bytes_len": 5547,
+      "runtime_bytecode_sha256": "f85905af8d6a42756b9a57d715fa69d1053acc9cf115cf7f39005606682117e9"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "case_id": "harvest-2020-10",
+  "preincident_block": 11129473,
+  "preincident_block_hash": "0xc1a72e991ccaea0d723c1a06cfbff8a1b51b9299d82d039070ddf6a01d58907d",
+  "implementations": [
+    {
+      "label": "VaultUSDC",
+      "proxy": "0xf0358e8c3CD5Fa238a29301d0bEa3D63A17bEdBE",
+      "implementation": {
+        "address": "0x9b3be0cc5dd26fd0254088d03d8206792715588b",
+        "code_bytes_len": 17195,
+        "runtime_sha256": "573f3ad3eda6175a21f65b42abdff2346e610f52c90f100e1446977f031a7cca",
+        "stripped_sha256": "8b3c01247d6832976afe473f4f1b061080db94cfe12e1f03c4b12cc79f7c202b"
+      },
+      "compile_check": {
+        "compiled": true,
+        "matched": true,
+        "compiled_bytes_len": 17195,
+        "compiled_stripped_sha256": "8b3c01247d6832976afe473f4f1b061080db94cfe12e1f03c4b12cc79f7c202b",
+        "onchain_stripped_sha256": "8b3c01247d6832976afe473f4f1b061080db94cfe12e1f03c4b12cc79f7c202b"
+      }
+    },
+    {
+      "label": "VaultUSDT",
+      "proxy": "0x053c80eA73Dc6941F518a68E2FC52Ac45BDE7c9C",
+      "implementation": {
+        "address": "0x9b3be0cc5dd26fd0254088d03d8206792715588b",
+        "code_bytes_len": 17195,
+        "runtime_sha256": "573f3ad3eda6175a21f65b42abdff2346e610f52c90f100e1446977f031a7cca",
+        "stripped_sha256": "8b3c01247d6832976afe473f4f1b061080db94cfe12e1f03c4b12cc79f7c202b"
+      },
+      "compile_check": {
+        "compiled": true,
+        "matched": true,
+        "compiled_bytes_len": 17195,
+        "compiled_stripped_sha256": "8b3c01247d6832976afe473f4f1b061080db94cfe12e1f03c4b12cc79f7c202b",
+        "onchain_stripped_sha256": "8b3c01247d6832976afe473f4f1b061080db94cfe12e1f03c4b12cc79f7c202b"
+      }
+    }
+  ],
+  "all_implementations_have_code": true,
+  "all_compiled_matched": true
+}

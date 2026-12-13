@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "protocol_id": "rq3-production-v1",
+  "scope_id": "rq3-production-incidents-scope-v2",
+  "status": "locked",
+  "frozen_date_local": "2026-12-13",
+  "primary_unit": "one production incident per protocol",
+  "case_ids": [
+    "harvest-2020-10",
+    "cream-amp-2021-08"
+  ],
+  "modes": ["S", "D", "G"],
+  "dynamic_seeds": [0, 1, 2, 3, 4],
+  "budget_sequences_per_seed": 3000,
+  "max_top_level_actions_per_sequence": 10,
+  "run_timeout_seconds": 600,
+  "replay_fresh_world_attempts": 3,
+  "backend": "titanoboa",
+  "cases": {
+    "harvest-2020-10": {
+      "criteria_id": "rw.harvest.curve-vault-pricing.v1",
+      "source_revision": "4d711897bd5c0f4fca66457d615ec363666292dd",
+      "preincident_block": 11129473,
+      "preincident_block_hash": "0xc1a72e991ccaea0d723c1a06cfbff8a1b51b9299d82d039070ddf6a01d58907d",
+      "state_snapshot_sha256": "c09ad4d5388621466b1480790121e67ce5e3b4c0941c827a6f81206ff48b6023",
+      "state_snapshot_path": "rq3/realworld/snapshots/harvest-2020-10_11129473.json",
+      "model_contract": "rq3/realworld/models/HarvestVaultSim.vy"
+    },
+    "cream-amp-2021-08": {
+      "criteria_id": "rw.cream.amp-callback-debt-ordering.v1",
+      "source_revision": "23214f681bb947cfd0e34303356dac17664a054a",
+      "preincident_block": 13124590,
+      "preincident_block_hash": "0x41d2dccbf1514e90a8698ab146e71778d10107611f0b85f9a64bf1c586c19202",
+      "state_snapshot_sha256": "70509dd46496d0a432a512930dfbed39689cb6e8f104cf6b516f6bc597334784",
+      "state_snapshot_path": "rq3/realworld/snapshots/cream-amp-2021-08_13124590.json",
+      "model_contract": "rq3/realworld/models/CreamMarketSim.vy"
+    }
+  }
+}

@@ -6,6 +6,7 @@ import json
 import hashlib
 import re
 import subprocess
+import sys
 from pathlib import Path
 
 REGISTRY = Path(__file__).with_name("candidate_incidents_v1.json")
@@ -95,7 +96,17 @@ def missing_evidence(case: dict) -> list[str]:
 
 
 def main() -> int:
+    sys.path.insert(0, str(ROOT))
+    from rq3.realworld.check_scope import SCOPE, validate_scope
+
     registry = json.loads(REGISTRY.read_text(encoding="utf-8"))
+    scope = json.loads(SCOPE.read_text(encoding="utf-8"))
+    scope_errors = validate_scope(scope, registry)
+    if scope_errors:
+        print("BLOCKED: production case selection differs from the scope lock")
+        for error in scope_errors:
+            print(f"  {error}")
+        return 1
     cases = registry["candidates"]
     ids = [case["id"] for case in cases]
     if len(ids) != len(set(ids)) or len(cases) < 4:
