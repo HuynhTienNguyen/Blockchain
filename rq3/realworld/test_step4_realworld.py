@@ -21,6 +21,8 @@ def test_engine_wiring_smoke_on_admitted_cases():
     for case_id, fname in [
         ("harvest-2020-10", "HarvestVaultSim.vy"),
         ("cream-amp-2021-08", "CreamMarketSim.vy"),
+        ("beanstalk-2022-04", "BeanstalkGovSim.vy"),
+        ("euler-v1-2023-03", "EulerDonateSim.vy"),
     ]:
         srep = analyze(MODELS_DIR / fname)
         plan = build_plan(srep)
@@ -44,6 +46,14 @@ def test_adjudicate_rejects_profit_or_alert_without_consequence():
     # Static-only / non-replayed finding must be rejected.
     d_not_replayed = adjudicate_observed_only("harvest-2020-10", replayed=False, o1=True, o2=True)
     assert not d_not_replayed.validated
+
+    # Beanstalk reject_if: passed vote without unauthorized asset payout must be rejected.
+    d_beanstalk_vote_only = adjudicate_observed_only("beanstalk-2022-04", replayed=True, o1=False, o2=False, bip_payout=False)
+    assert not d_beanstalk_vote_only.validated
+
+    # Euler reject_if: liquidation/profit alone without depositor loss must be rejected.
+    d_euler_profit_only = adjudicate_observed_only("euler-v1-2023-03", replayed=True, o1=True, o2=False, reserve_loss=False)
+    assert not d_euler_profit_only.validated
 
 
 def test_adjudicate_cream_reentrancy_poc_3x():

@@ -134,6 +134,58 @@ def snapshot_cream(rpc_url: str, block: int, block_hash: str) -> dict[str, Any]:
     }
 
 
+def snapshot_beanstalk(rpc_url: str, block: int, block_hash: str) -> dict[str, Any]:
+    blk = _rpc(rpc_url, "eth_getBlockByNumber", [hex(block), False])
+    diamond = "0xC1E088fC1323b20BCBee9bd1B9fC9546db5624C5"
+    bean = "0xDC59ac4FeFa32293A95889Dc396682858d52e5Db"
+    return {
+        "schema_version": 1,
+        "case_id": "beanstalk-2022-04",
+        "chain_id": 1,
+        "preincident_block": block,
+        "preincident_block_hash": block_hash,
+        "block_timestamp": int(blk["timestamp"], 16),
+        "contracts": {
+            "BeanstalkDiamond": diamond,
+            "BEAN": bean,
+        },
+        "state": {
+            "total_roots": str(_eth_call_uint_safe(rpc_url, diamond, "totalRoots()", block=block) or 0),
+            "total_stalk": str(_eth_call_uint_safe(rpc_url, diamond, "totalStalk()", block=block) or 0),
+            "bean_total_supply": str(_eth_call_uint_safe(rpc_url, bean, "totalSupply()", block=block) or 0),
+            "diamond_bean_balance": str(
+                _eth_call_uint_safe(rpc_url, bean, "balanceOf(address)", _addr_word(diamond), block=block) or 0
+            ),
+        },
+    }
+
+
+def snapshot_euler(rpc_url: str, block: int, block_hash: str) -> dict[str, Any]:
+    blk = _rpc(rpc_url, "eth_getBlockByNumber", [hex(block), False])
+    euler = "0x27182842E098f60e3D576794A5bFFb0777E025d3"
+    dai = "0x6B175474E89094C44Da98b954EedeAC495271d0F"
+    e_dai = "0xe025E3ca2bE02316033184551D4d3Aa22024D9DC"
+    return {
+        "schema_version": 1,
+        "case_id": "euler-v1-2023-03",
+        "chain_id": 1,
+        "preincident_block": block,
+        "preincident_block_hash": block_hash,
+        "block_timestamp": int(blk["timestamp"], 16),
+        "contracts": {
+            "Euler": euler,
+            "DAI": dai,
+            "eDAI": e_dai,
+        },
+        "state": {
+            "euler_dai_balance": str(
+                _eth_call_uint_safe(rpc_url, dai, "balanceOf(address)", _addr_word(euler), block=block) or 0
+            ),
+            "edai_total_supply": str(_eth_call_uint_safe(rpc_url, e_dai, "totalSupply()", block=block) or 0),
+        },
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--rpc-url", default=os.environ.get("ETH_RPC_URL", ""))
@@ -147,6 +199,8 @@ def main() -> int:
     builders = {
         "harvest-2020-10": snapshot_harvest,
         "cream-amp-2021-08": snapshot_cream,
+        "beanstalk-2022-04": snapshot_beanstalk,
+        "euler-v1-2023-03": snapshot_euler,
     }
 
     for case in registry["candidates"]:

@@ -33,12 +33,14 @@ def _has_null(obj) -> bool:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--protocol", type=Path, default=PROTOCOL_PATH)
+    parser.add_argument("--scope", type=Path, default=SCOPE_V2_PATH)
     parser.add_argument("--require-clean", action="store_true", help="fail if Git worktree is dirty")
     args = parser.parse_args()
 
-    raw = PROTOCOL_PATH.read_bytes()
+    raw = args.protocol.read_bytes()
     proto = json.loads(raw)
-    scope = json.loads(SCOPE_V2_PATH.read_text(encoding="utf-8"))
+    scope = json.loads(args.scope.read_text(encoding="utf-8"))
     registry = json.loads(REGISTRY_PATH.read_text(encoding="utf-8"))
     by_id = {c["id"]: c for c in registry["candidates"]}
 

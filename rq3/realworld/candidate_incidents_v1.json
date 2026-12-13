@@ -154,16 +154,37 @@
         "protocol/contracts/farm/facets/GovernanceFacet/VotingBooth.sol": "57ff45dc5c36d373f705056a2fd1ebf42e44787c6cdd7e6f2b1018a83e6beb1d"
       },
       "deployment_bytecode_match": {
-        "verified": false,
-        "onchain_implementations_resolved": true,
-        "evidence_ref": "rq3/realworld/evidence/beanstalk-2022-04_bytecode_match.json"
+        "verified": true,
+        "via": "etherscan_standard_json",
+        "evidence_ref": "rq3/realworld/evidence/etherscan/beanstalk-2022-04_GovernanceFacet.json"
       },
       "preincident_block": 14602789,
       "preincident_block_hash": "0x4c4cf90a37a7e4ac169c9e18dc5f983eed8b97bd7793ad661241d1738883a9cd",
-      "state_snapshot_sha256": null,
-      "state_snapshot_path": null,
-      "verification": null,
-      "admission_status": "blocked_pending_deployment_and_historical_state"
+      "state_snapshot_sha256": "9dbecd3044c375c34b73cfec3f712d053786853028409e8e28615e3726eff70f",
+      "state_snapshot_path": "rq3/realworld/snapshots/beanstalk-2022-04_14602789.json",
+      "verification": {
+        "clean_setup": {
+          "passed": true,
+          "evidence_ref": "rq3/realworld/evidence/beanstalk-2022-04_step3_verification.json"
+        },
+        "normal_behavior": {
+          "passed": true,
+          "evidence_ref": "rq3/realworld/evidence/beanstalk-2022-04_step3_verification.json"
+        },
+        "negative_control": {
+          "passed": true,
+          "evidence_ref": "rq3/realworld/evidence/beanstalk-2022-04_step3_verification.json"
+        },
+        "reference_effect": {
+          "passed": true,
+          "evidence_ref": "rq3/realworld/evidence/beanstalk-2022-04_step3_verification.json"
+        },
+        "three_fresh_replays": {
+          "passed": true,
+          "evidence_ref": "rq3/realworld/evidence/beanstalk-2022-04_step3_verification.json"
+        }
+      },
+      "admission_status": "admitted"
     },
     {
       "id": "euler-v1-2023-03",
@@ -194,16 +215,37 @@
         "contracts/Storage.sol": "b1fb49e71950821efe7469f8f65b53eb42154709656d3384f8a63e7abfa10302"
       },
       "deployment_bytecode_match": {
-        "verified": false,
-        "onchain_implementations_resolved": true,
-        "evidence_ref": "rq3/realworld/evidence/euler-v1-2023-03_bytecode_match.json"
+        "verified": true,
+        "via": "etherscan_standard_json",
+        "evidence_ref": "rq3/realworld/evidence/etherscan/euler-v1-2023-03_EToken.json"
       },
       "preincident_block": 16817995,
       "preincident_block_hash": "0x9218163f892b710003a56169af6f1a109f5f97eda093fedebb84901babb3527d",
-      "state_snapshot_sha256": null,
-      "state_snapshot_path": null,
-      "verification": null,
-      "admission_status": "blocked_pending_deployment_and_historical_state"
+      "state_snapshot_sha256": "ba404de36f18fc0be799369d39cc3f10730a414c0561a7c7c6df474c597ac17d",
+      "state_snapshot_path": "rq3/realworld/snapshots/euler-v1-2023-03_16817995.json",
+      "verification": {
+        "clean_setup": {
+          "passed": true,
+          "evidence_ref": "rq3/realworld/evidence/euler-v1-2023-03_step3_verification.json"
+        },
+        "normal_behavior": {
+          "passed": true,
+          "evidence_ref": "rq3/realworld/evidence/euler-v1-2023-03_step3_verification.json"
+        },
+        "negative_control": {
+          "passed": true,
+          "evidence_ref": "rq3/realworld/evidence/euler-v1-2023-03_step3_verification.json"
+        },
+        "reference_effect": {
+          "passed": true,
+          "evidence_ref": "rq3/realworld/evidence/euler-v1-2023-03_step3_verification.json"
+        },
+        "three_fresh_replays": {
+          "passed": true,
+          "evidence_ref": "rq3/realworld/evidence/euler-v1-2023-03_step3_verification.json"
+        }
+      },
+      "admission_status": "admitted"
     }
   ]
 }

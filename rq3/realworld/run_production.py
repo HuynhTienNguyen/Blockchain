@@ -75,8 +75,8 @@ def _artifact_path(results_dir: Path, case_id: str, mode: str, seed: int | None)
     return results_dir / "raw" / case_id / name
 
 
-def run_worker(*, case_id: str, mode: str, seed: int | None, results_dir: Path, engine_version: str) -> Path:
-    proto = json.loads(PROTOCOL_PATH.read_text(encoding="utf-8"))
+def run_worker(*, case_id: str, mode: str, seed: int | None, results_dir: Path, engine_version: str, protocol_path: Path = PROTOCOL_PATH) -> Path:
+    proto = json.loads(protocol_path.read_text(encoding="utf-8"))
     p_case = proto["cases"][case_id]
     model_path = ROOT / p_case["model_contract"]
     out = _artifact_path(results_dir, case_id, mode, seed)
@@ -257,6 +257,7 @@ def main() -> int:
     parser.add_argument("--mode", choices=["S", "D", "G"])
     parser.add_argument("--seed", type=int, default=None)
     parser.add_argument("--engine-version", default="unknown")
+    parser.add_argument("--protocol", type=Path, default=PROTOCOL_PATH)
     parser.add_argument("--results-dir", type=Path, default=DEFAULT_RESULTS_DIR)
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--allow-dirty", action="store_true")
@@ -269,10 +270,11 @@ def main() -> int:
             seed=args.seed,
             results_dir=args.results_dir,
             engine_version=args.engine_version,
+            protocol_path=args.protocol,
         )
         return 0
 
-    raw_proto = PROTOCOL_PATH.read_bytes()
+    raw_proto = args.protocol.read_bytes()
     proto = json.loads(raw_proto)
     registry = json.loads(REGISTRY_PATH.read_text(encoding="utf-8"))
     by_id = {c["id"]: c for c in registry["candidates"]}
@@ -319,6 +321,8 @@ def main() -> int:
                     cid,
                     "--mode",
                     mode,
+                    "--protocol",
+                    str(args.protocol),
                     "--results-dir",
                     str(args.results_dir),
                     "--engine-version",

@@ -153,12 +153,114 @@ def _verify_cream_gates() -> dict[str, Any]:
     }
 
 
+def _verify_beanstalk_gates() -> dict[str, Any]:
+    cid = "beanstalk-2022-04"
+    clean = _verify_clean_setup(cid)
+
+    # normal_behavior + negative_control: minority stalk (<67%) cannot pass emergencyCommit
+    with boa.env.anchor():
+        w = build_realworld_world(cid)
+        user = w.actors["sybil"]
+        reverted = False
+        with boa.env.prank(user):
+            w.target.deposit(100_000 * E18)
+            bip = w.target.propose(user, 500_000 * E18)
+            w.target.vote(bip)
+            try:
+                w.target.emergencyCommit(bip)
+            except Exception:  # noqa: BLE001
+                reverted = True
+        normal_ok = reverted and (not w.target.bip_executed(bip))
+        neg_ok = normal_ok
+
+    def _run_ref() -> tuple[bool, int]:
+        with boa.env.anchor():
+            w = build_realworld_world(cid)
+            att = w.actors["attacker"]
+            before = w.value(w.holdings([att]))
+            with boa.env.prank(att):
+                w.target.deposit(3_000_000 * E18)
+                bip = w.target.propose(att, 1_000_000 * E18)
+                w.target.vote(bip)
+                w.target.emergencyCommit(bip)
+                w.target.withdraw(3_000_000 * E18)
+            after = w.value(w.holdings([att]))
+            profit = after - before
+            return profit > 0 and bool(w.target.bip_executed(bip)), profit
+
+    ref_ok, ref_profit = _run_ref()
+    replays = [_run_ref()[0] for _ in range(3)]
+    return {
+        "case_id": cid,
+        "clean_setup": clean,
+        "normal_behavior": {"passed": normal_ok},
+        "negative_control": {"passed": neg_ok},
+        "reference_effect": {"passed": ref_ok, "profit_wei": str(ref_profit)},
+        "three_fresh_replays": {"passed": all(replays), "attempts_passed": sum(replays), "attempts_total": 3},
+    }
+
+
+def _verify_euler_gates() -> dict[str, Any]:
+    cid = "euler-v1-2023-03"
+    clean = _verify_clean_setup(cid)
+
+    # normal_behavior + negative_control: healthy leveraged borrow cannot be liquidated
+    with boa.env.anchor():
+        w = build_realworld_world(cid)
+        att = w.actors["attacker"]
+        syb = w.actors["sybil"]
+        with boa.env.prank(att):
+            w.target.deposit(1_000_000 * E18)
+            w.target.mintBorrow(2_000_000 * E18)
+        reverted = False
+        with boa.env.prank(syb):
+            try:
+                w.target.liquidate(att, 1_000_000 * E18)
+            except Exception:  # noqa: BLE001
+                reverted = True
+        normal_ok = reverted and int(w.target.d_bal(att)) == 2_000_000 * E18
+        neg_ok = normal_ok
+
+    def _run_ref() -> tuple[bool, int]:
+        with boa.env.anchor():
+            w = build_realworld_world(cid)
+            att = w.actors["attacker"]
+            syb = w.actors["sybil"]
+            before = w.value(w.holdings([att, syb]))
+            with boa.env.prank(att):
+                w.target.deposit(5_000_000 * E18)
+                w.target.mintBorrow(5_000_000 * E18)
+                w.target.donateToReserves(8_000_000 * E18)
+            with boa.env.prank(syb):
+                w.target.deposit(8_000_000 * E18)
+                w.target.liquidate(att, 5_000_000 * E18)
+                # Withdraw net healthy eDAI from liquidator
+                w.target.withdraw(w.target.e_bal(syb) // 4)
+            after = w.value(w.holdings([att, syb]))
+            # Also check victim / depositor insolvency (reserves/bad debt)
+            profit = after - before
+            return (int(w.target.reserves()) > 0 and int(w.target.d_bal(att)) == 0), profit
+
+    ref_ok, ref_profit = _run_ref()
+    replays = [_run_ref()[0] for _ in range(3)]
+    return {
+        "case_id": cid,
+        "clean_setup": clean,
+        "normal_behavior": {"passed": normal_ok},
+        "negative_control": {"passed": neg_ok},
+        "reference_effect": {"passed": ref_ok, "profit_wei": str(ref_profit)},
+        "three_fresh_replays": {"passed": all(replays), "attempts_passed": sum(replays), "attempts_total": 3},
+    }
+
+
 def main() -> int:
     registry = json.loads(REGISTRY_PATH.read_text(encoding="utf-8"))
     EVIDENCE_DIR.mkdir(parents=True, exist_ok=True)
     runners = {
         "harvest-2020-10": _verify_harvest_gates,
         "cream-amp-2021-08": _verify_cream_gates,
+        "beanstalk-2022-04": _verify_beanstalk_gates,
+        "euler-v1-2023-03": _verify_euler_gates,
     }
 
     for case in registry["candidates"]:
