@@ -14,6 +14,8 @@ python rq2/analyze_rq2.py              # sinh các bảng CSV và 5 biểu đồ
 
 Thử nhanh: `python rq2/run_rq2.py --seeds 2 --budget 300 --only oracle --skip-ablation`
 
+Demo một contract (khoảng 45 giây, không ghi vào `results/`): `python rq2/demo_rq2.py`. Mặc định chạy `reentrancy/Vuln_EthVault.vy`: cảnh báo tĩnh, kế hoạch định hướng, D hết 3000 chuỗi không tìm ra, G tìm ra sau 5 chuỗi, rồi đối chiếu với kết quả đã commit. `--step N` chạy riêng từng bước, `--file` đổi contract.
+
 `run_rq2.py` gọi `Dataset().check_ready()` trước khi chạy. Mỗi contract chạy trong tiến trình riêng (`maxtasksperchild=1`), xen kẽ `D` và `G` trên từng seed để so sánh công bằng và tái lập hoàn toàn với cùng `seed` và `dataset_version`.
 
 ## Thành phần dùng

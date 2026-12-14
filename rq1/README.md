@@ -14,6 +14,8 @@ python rq1/analyze_rq1.py              # CSV + biểu đồ trong rq1/results/
 
 Thử nhanh: `python rq1/run_rq1.py --seeds 2 --budget 100 --only reentrancy` (kết quả thô ghi đè `results/raw/`).
 
+Demo một cặp (khoảng 50 giây, không ghi vào `results/`): `python rq1/demo_rq1.py`. Mặc định chạy `rounding/Vuln_RoundingVault.vy` và bản Fixed: S cảnh báo cả hai bản, D chỉ xác nhận bản Vuln, rồi đối chiếu với kết quả đã commit. `--step N` chạy riêng từng bước, `--pair` đổi cặp.
+
 `run_rq1.py` gọi `Dataset().check_ready()` trước: dataset phải khớp `manifest.json`. `run_meta.json` ghi lại `dataset_version`, cấu hình và phiên bản công cụ. Mỗi contract chạy trong một tiến trình mới, nên cùng seed và cùng ngân sách cho cùng `per_sample.csv`. Chỉ thời gian chạy (`timing.csv`) là thay đổi giữa các lần.
 
 ## Thành phần dùng
