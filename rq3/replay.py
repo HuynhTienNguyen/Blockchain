@@ -1,6 +1,7 @@
 """Independent PoC replay runner and pytest exporter for RQ3."""
 from __future__ import annotations
 
+import os
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any, Callable
@@ -233,6 +234,8 @@ def render_pytest_poc(
     invariant_check_expr: str | None = None,
 ) -> Path:
     """Generate a standalone runnable pytest file that replays a saved PoC JSON."""
+    out = Path(out_path)
+    rel_to_poc = Path(os.path.relpath(Path(poc_path).resolve(), out.resolve().parent)).as_posix()
     poc_rel = Path(poc_path).as_posix()
     invariant_arg = (
         f", invariant_check={invariant_check_expr}" if invariant_check_expr is not None else ""
@@ -249,7 +252,7 @@ from {world_factory_module} import {world_factory_expr}
 from rq3.poc_schema import load_poc_artifact
 {invariant_import}
 
-POC_PATH = Path(r"{Path(poc_path)}")
+POC_PATH = Path(__file__).resolve().parent / "{rel_to_poc}"
 
 
 def test_replay_poc():
@@ -261,7 +264,6 @@ def test_replay_poc():
     )
     assert result.replayed, result.error
 '''
-    out = Path(out_path)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(code, encoding="utf-8")
     return out

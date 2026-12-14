@@ -387,7 +387,7 @@ def run_single_worker(
                 "target_functions": list(rep.functions),
                 "actions": list(rep.actions),
                 "trace": list(rep.trace),
-                "poc_path": str(poc_json_path.relative_to(ROOT)),
+                "poc_path": poc_json_path.resolve().relative_to(ROOT).as_posix(),
             }
     except Exception as exc:  # noqa: BLE001
         art["status"] = "error"

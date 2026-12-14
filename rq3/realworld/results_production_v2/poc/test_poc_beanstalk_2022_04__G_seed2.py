@@ -4,7 +4,7 @@ from pathlib import Path
 from rq3.poc_schema import load_poc_artifact
 from rq3.realworld.adjudicate import adjudicate_poc
 
-POC_PATH = Path(r"rq3\realworld\results_production_v2\poc\beanstalk-2022-04__G_seed2.json")
+POC_PATH = Path(__file__).resolve().parent / "beanstalk-2022-04__G_seed2.json"
 
 
 def test_replay_poc():

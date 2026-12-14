@@ -103,5 +103,31 @@ Chạy demo và bộ mở rộng Ưu tiên 6 trên PowerShell:
 ```powershell
 .\.venv\Scripts\python.exe -m pytest -q rq3\extended\test_extended.py
 .\.venv\Scripts\python.exe -m rq3.extended.run_v2
-.\.venv\Scripts\python.exe -m rq3.demo
+.\.venv\Scripts\python.exe -m rq3.demo --sample cream-amp-2021-08
 ```
+
+## Tái lập toàn bộ trên máy sạch (Linux / macOS / Windows)
+
+### 1. Cài đặt & tải mã nguồn upstream (không cần API key)
+```bash
+export PYTHONUTF8=1
+python -m core.datapipe fetch
+python -m rq3.realworld.fetch_upstream
+```
+*(Trên Windows PowerShell, thay `export PYTHONUTF8=1` bằng `$env:PYTHONUTF8=1` và `python` bằng `.\.venv\Scripts\python.exe`; script `run_heldout.sh` là bản bash tương đương `run_heldout.ps1` cho Linux/macOS).*
+
+### 2. Chạy kiểm tra & replay PoC (100% offline — KHÔNG cần API key)
+Tất cả các bước dưới đây chạy hoàn toàn từ snapshot lịch sử và evidence đã commit trong repo (`rq3/realworld/snapshots/`, `rq3/realworld/evidence/`):
+```bash
+python rq3/realworld/check_scope.py
+python rq3/realworld/check_admission.py
+python rq3/realworld/check_production_protocol.py --protocol rq3/realworld/production_protocol_v2.json --scope rq3/realworld/scope_v1.json
+python -m pytest -q rq3/realworld/test_step3_realworld.py rq3/realworld/test_step4_realworld.py rq3/realworld/results_production_v2/poc
+python -m rq3.demo --sample cream-amp-2021-08
+```
+
+### 3. Các script cần API key (CHỈ dùng nếu muốn tự lấy lại dữ liệu on-chain)
+Không commit API key vào repo. Chỉ cần đặt biến môi trường nếu muốn tự kiểm chứng lại dữ liệu gốc từ Ethereum Mainnet:
+- `ETH_RPC_URL` (Ethereum Mainnet Archive RPC): dùng cho `rq3/realworld/admit_step2.py`, `verify_bytecode.py`, `snapshot_step3.py`, `verify_etherscan.py`.
+- `ETHERSCAN_API_KEY`: chỉ dùng cho `rq3/realworld/verify_etherscan.py` (tải Standard JSON của Beanstalk & Euler).
+- Người clone về để kiểm định `check_admission.py`, chạy lại `rq3.demo`, hoặc replay `9` PoC production **không cần** bất kỳ API key nào.

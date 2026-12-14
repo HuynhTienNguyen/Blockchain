@@ -176,7 +176,7 @@ def run_worker(*, case_id: str, mode: str, seed: int | None, results_dir: Path, 
                     "from pathlib import Path\n\n"
                     "from rq3.poc_schema import load_poc_artifact\n"
                     "from rq3.realworld.adjudicate import adjudicate_poc\n\n"
-                    f'POC_PATH = Path(r"{poc_path}")\n\n\n'
+                    f'POC_PATH = Path(__file__).resolve().parent / "{poc_path.name}"\n\n\n'
                     "def test_replay_poc():\n"
                     "    poc = load_poc_artifact(POC_PATH)\n"
                     '    rep, decision = adjudicate_poc(poc["sample_id"], poc, attempts=3)\n'
