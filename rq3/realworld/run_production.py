@@ -189,7 +189,7 @@ def run_worker(*, case_id: str, mode: str, seed: int | None, results_dir: Path, 
                 "victim_loss_usd": float(rep.victim_loss_usd),
                 "target_functions": list(rep.functions),
                 "trace": list(rep.trace),
-                "poc_path": str(poc_path.resolve().relative_to(ROOT)),
+                "poc_path": poc_path.resolve().relative_to(ROOT).as_posix(),
             }
     except Exception as exc:  # noqa: BLE001
         art["status"] = "error"

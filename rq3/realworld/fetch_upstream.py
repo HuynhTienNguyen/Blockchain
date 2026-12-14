@@ -29,6 +29,16 @@ def ensure_case_upstream(case: dict) -> list[str]:
         if res.returncode != 0:
             return [f"git clone failed: {res.stderr.strip()}"]
 
+    # source_files_sha256 được tính trên bản checkout CRLF (Git for Windows mặc định
+    # core.autocrlf=true). Ép cùng chế độ để mã băm khớp trên Linux/macOS.
+    prev = _run(["git", "config", "--get", "core.autocrlf"], cwd=dest).stdout.strip()
+    if prev != "true":
+        _run(["git", "config", "core.autocrlf", "true"], cwd=dest)
+        if _run(["git", "rev-parse", "--verify", "-q", "HEAD"], cwd=dest).returncode == 0:
+            # Bản checkout cũ (LF): viết lại toàn bộ file theo chế độ mới.
+            _run(["git", "rm", "-r", "-q", "--cached", "."], cwd=dest)
+            _run(["git", "reset", "-q", "--hard", "HEAD"], cwd=dest)
+
     head = _run(["git", "rev-parse", "HEAD"], cwd=dest)
     if head.returncode != 0 or head.stdout.strip() != rev:
         co = _run(["git", "checkout", "--force", rev], cwd=dest)
