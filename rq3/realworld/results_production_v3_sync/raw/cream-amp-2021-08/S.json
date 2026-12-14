@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "protocol_id": "rq3-production-v2",
+  "case_id": "cream-amp-2021-08",
+  "criteria_id": "rw.cream.amp-callback-debt-ordering.v1",
+  "engine_version": "df612b0991e2678c4492748d02d606fe7c40cd3e",
+  "mode": "S",
+  "seed": null,
+  "budget_sequences": null,
+  "status": "found",
+  "findings": [
+    {
+      "detector": "reentrancy_cei",
+      "rq1_class": "ngon_ngu_evm",
+      "function": "borrow",
+      "line": 33,
+      "message": "ghi 'borrows' SAU khi gửi ETH/gọi ra ngoài (vi phạm checks-effects-interactions)",
+      "confidence": "high",
+      "hints": {
+        "entrypoint": "borrow",
+        "target_var": "borrows"
+      }
+    }
+  ],
+  "evidence": null,
+  "replay": null,
+  "adjudication": null,
+  "cost": {
+    "setup_seconds": 0.0,
+    "static_seconds": 0.1367,
+    "dynamic_seconds": 0.0,
+    "total_seconds": 0.1368,
+    "sequences_executed": 0,
+    "transactions_executed": 0
+  },
+  "error": null
+}

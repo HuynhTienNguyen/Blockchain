@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "action_schema_version": 1,
+  "sample_id": "harvest-2020-10",
+  "dataset_version": "rq3-production-v2",
+  "engine_version": "df612b0991e2678c4492748d02d606fe7c40cd3e",
+  "mode": "D",
+  "seed": 3,
+  "setup_id": "harvest-2020-10",
+  "actions": [
+    {
+      "k": "call",
+      "by": "sybil",
+      "fn": {
+        "$fn": {
+          "contract": "target",
+          "signature": "swap_curve(bool,uint256)"
+        }
+      },
+      "args": [
+        {
+          "$tuple": [
+            "b",
+            false
+          ]
+        },
+        {
+          "$tuple": [
+            "bal",
+            "USDT",
+            "self"
+          ]
+        }
+      ],
+      "value": {
+        "$tuple": [
+          "c",
+          {
+            "$int": "0"
+          }
+        ]
+      }
+    }
+  ],
+  "oracle_claim": {
+    "oracle": "O2",
+    "profit_usd": -28096951.148854494,
+    "victim_loss_usd": 72660.57284581722,
+    "functions": [
+      "swap_curve"
+    ]
+  },
+  "expected_effect": {
+    "o1": false,
+    "o2": true,
+    "o3": false
+  },
+  "trace": [
+    "sybil: target.swap_curve(False, balance(USDT, self))"
+  ],
+  "artifact_hash": "b73bd76653ea8bb841c8ae479a36d03751fb3901a5e500d924c68945fbd1de97"
+}

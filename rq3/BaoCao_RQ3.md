@@ -175,8 +175,28 @@ Sau khi bổ sung đối chiếu Etherscan Standard JSON ([verify_etherscan.py](
    - `BeanstalkGovSim.vy` ↔ `beanstalk-production/protocol/contracts/farm/facets/GovernanceFacet/GovernanceFacet.sol` + `VotingBooth.sol` (`propose`, `vote`, `emergencyCommit`): giữ nguyên cơ chế tính phiếu theo số dư Silo tức thời không khóa thời gian, lược bỏ quy đổi đa LP token.
    - `EulerDonateSim.vy` ↔ `euler-legacy-contracts/contracts/modules/EToken.sol` + `Liquidation.sol` + `RiskManager.sol` (`deposit`, `mintBorrow`, `donateToReserves`, `liquidate`, `withdraw`): giữ nguyên thiếu sót không gọi `checkLiquidity` trong `donateToReserves` và cơ chế thanh lý thưởng 20%, lược bỏ sub-account và đường cong lãi suất.
 2. **Tạo và tái lập snapshot lịch sử (Item 12):** Các file trong `rq3/realworld/snapshots/` được trích xuất từ Ethereum Mainnet Archive RPC tại đúng `preincident_block` (`11129473`, `13124590`, `14602789`, `16817995`), băm SHA-256 và lưu sẵn trong repo để người khác chạy lại 100% offline không cần RPC.
-3. **Đối chiếu DeFiHackLabs (Item 13):** Cả 4 sự cố (`Harvest`, `C.R.E.A.M.`, `Beanstalk`, `Euler`) đều là các sự cố công khai có mặt trong DeFiHackLabs; quá trình tuyển chọn chỉ dùng postmortem gốc và giao dịch tham chiếu ở phía người chấm (`evaluator-only`), không đưa vào engine.
+3. **Đối chiếu DeFiHackLabs (Item 13):** Cả 4 sự cố (`Harvest`, `C.R.E.A.M.`, `Beanstalk`, `Euler`) đều là các sự cố công khai có mặt trong DeFiHackLabs (mục `20201026 Harvest Finance`, `20210830 Cream Finance`, `20220416 BeanstalkFarms`, `20230313 EulerFinance` trong README của [DeFiHackLabs](https://github.com/SunWeb3Sec/DeFiHackLabs)), tức thuộc một nguồn dataset được đề bài liệt kê; quá trình tuyển chọn chỉ dùng postmortem gốc và giao dịch tham chiếu ở phía người chấm (`evaluator-only`), không đưa vào engine.
 4. **Nguồn gốc mẫu mở rộng `v2` & tín hiệu `Fixed_ShareVault` (Item 14):** `Vuln_ShareVault` / `CollateralBank` mô hình hóa read-only reentrancy theo mẫu `dev/reentrancy/Vuln_EthVault.vy` + `VaultLender.vy`; `Vuln_LendingPool` mô hình hóa lỗi thanh lý thiếu kiểm tra hệ số sức khỏe. Tín hiệu `5/5` trên `Fixed_ShareVault` ở mode `G` xuất phát từ việc `CollateralBank.borrow()` đọc `balanceOf` mà không khóa cổ phần thế chấp trước khi rút — đây là lỗi thiết kế ở contract phụ trợ `CollateralBank`, không phải reentrancy trên `Fixed_ShareVault`.
-5. **Trạng thái `rq3-dvdf-preregistered-v2` & đồng bộ RQ2 (Items 9, 10, 15):** Cohort `rq3-dvdf-preregistered-v2` (`climber`, `shards`, …) nằm ngoài phạm vi đánh giá lần này và không chạy trước hạn. Bản vá chọn token `swap` nằm ở `core/dynamic/fuzzer.py`; nhánh `rq3/guide-rq2-compat` giữ nguyên khả năng tái lập `22/22` của RQ2. Kết quả lịch sử `rq3/results/` (`be4e8d3`) được giữ nguyên vẹn không ghi đè.
+5. **Trạng thái `rq3-dvdf-preregistered-v2` & đồng bộ RQ2 (Items 9, 10, 15):** Cohort `rq3-dvdf-preregistered-v2` (`climber`, `shards`, …) nằm ngoài phạm vi đánh giá lần này và không chạy trước hạn. Bản vá `KeyError: 'USDC'` sửa cả `core/dynamic/fuzzer.py` (fuzzer ngẫu nhiên D) và `core/guide/fuzzer.py` (fuzzer định hướng G). Phần sửa trong `core/guide/fuzzer.py` thay đổi cách G chọn token/số lượng cho `@swap`, `@swap_back`, flash và swap tự do, làm RQ2 lệch `13/22` lần chạy kiểm tra so với kết quả đã commit và `tests/test_guide.py` (SpotLending) fail. Nhánh `rq3/guide-rq2-compat` khôi phục vai trò quote/base như RQ2 (chỉ rơi về token ngẫu nhiên khi world không có cặp quote/base): RQ2 tái lập `22/22`, toàn bộ test pass, heldout G tìm thêm `puppet` (`1/5`). Kết quả chạy lại production trên engine đồng bộ ở mục 9. Kết quả lịch sử `rq3/results/` (`be4e8d3`) được giữ nguyên vẹn không ghi đè.
 6. **Ghi nhận `git_dirty: true` ở `results_production_v2/run_meta.json` (Item 8) & nhãn `oracle_only` (Item 16):** Lượt chạy chính 44 runs của `rq3-production-v2` bắt đầu trên working tree sạch tại commit `581f809ade291cb9103a8052f9890da4b50e8991`; lần chạy `--resume --retry-errors --allow-dirty` tại `22eb433` (sửa format đường dẫn tương đối `poc_path`) ghi `git_dirty: true` chỉ vì thư mục `results_production_v2/` mới sinh chưa được commit lúc đó. Với replay PoC, `rq3/replay.py` phân tách rõ `oracle_only` (chỉ lặp lại O1/O2) và `ground_truth_validated` (khi có `invariant_check`); toàn bộ 9 PoC production đều được kiểm tra `adjudicate_poc` với `invariant_check` tường minh.
 
+
+---
+
+## 9. Chạy lại `rq3-production-v2` trên engine đồng bộ RQ2
+
+Nhánh `rq3/guide-rq2-compat` chỉ đổi `core/guide/fuzzer.py` so với lượt chạy ở mục 7. Để kiểm tra kết luận Tầng 3 không phụ thuộc phần lệch này, toàn bộ protocol được chạy lại trên một bản clone sạch theo README (Linux, `fetch_upstream` → `check_admission` 4/4), ghi vào thư mục mới [results_production_v3_sync/](realworld/results_production_v3_sync/summary_production.md). Kết quả mục 7 giữ nguyên.
+
+- Commit `df612b0`, `git_dirty: false`, cùng `protocol_sha256 = 36e7d0f0…5e1f5`, 44 lượt (S + D/G × 5 seed × 4 sự cố), ngân sách 3.000 chuỗi.
+- **Bảng tổng hợp trùng khớp từng ô với `results_production_v2`:** S 4/4 có cảnh báo; D xác nhận 1/4 sự cố (Harvest 2/5); G xác nhận 3/4 sự cố (Harvest 1/5, C.R.E.A.M. 5/5, Beanstalk 1/5); Euler bỏ sót ở cả D và G. 9 PoC sinh mới đều replay 3/3 (`pytest rq3/realworld/results_production_v3_sync/poc`: 9 passed).
+- **Khác biệt duy nhất là số chuỗi tới lần phát hiện đầu tiên của G** (do luồng ngẫu nhiên thay đổi):
+
+| Sự cố (G) | Bản RQ3 gốc (mục 7) | Engine đồng bộ |
+|---|---|---|
+| Harvest | 108, 59, 513, 21, 12 (trung vị 59) | 3, 210, 72, 58, 12 (trung vị 58) |
+| C.R.E.A.M. | 120, 329, 1449, 260, 444 (trung vị 329) | 1296, 222, 113, 997, 937 (trung vị 937) |
+| Beanstalk (seed 2) | 767 | 752 |
+
+- **Demo:** `python -m rq3.demo --sample cream-amp-2021-08` (seed 0) trên engine đồng bộ cần 1.296 chuỗi (O1, lợi nhuận 28.000) thay vì 120; vẫn replay 3/3. Seed 2 (`--seed 2`) tìm ra sau 113 chuỗi.
+
+**Kết luận:** kết quả Tầng 3 (G 3/4, D 1/4, S 4/4 không có PoC) không thay đổi khi đồng bộ engine với RQ2; báo cáo chung dùng engine đồng bộ cho cả RQ2 và RQ3.

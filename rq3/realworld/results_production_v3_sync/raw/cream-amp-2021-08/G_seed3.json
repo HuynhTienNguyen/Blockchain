@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "protocol_id": "rq3-production-v2",
+  "case_id": "cream-amp-2021-08",
+  "criteria_id": "rw.cream.amp-callback-debt-ordering.v1",
+  "engine_version": "df612b0991e2678c4492748d02d606fe7c40cd3e",
+  "mode": "G",
+  "seed": 3,
+  "budget_sequences": 3000,
+  "status": "found",
+  "findings": [
+    {
+      "detector": "reentrancy_cei",
+      "rq1_class": "ngon_ngu_evm",
+      "function": "borrow",
+      "line": 33,
+      "message": "ghi 'borrows' SAU khi gửi ETH/gọi ra ngoài (vi phạm checks-effects-interactions)",
+      "confidence": "high",
+      "hints": {
+        "entrypoint": "borrow",
+        "target_var": "borrows"
+      }
+    }
+  ],
+  "evidence": {
+    "oracle": "O1",
+    "profit_usd": 5030.0,
+    "victim_loss_usd": 0.0,
+    "target_functions": [
+      "supplyCollateral",
+      "borrow"
+    ],
+    "trace": [
+      "agent: target.supplyCollateral() value=5e18",
+      "agent: target.borrow(10e18, True)  ⟲ khi nhận ETH gọi lại target.borrow(1,000e18, True) ×5"
+    ],
+    "poc_path": "rq3/realworld/results_production_v3_sync/poc/cream-amp-2021-08__G_seed3.json"
+  },
+  "replay": {
+    "replayed": true,
+    "attempts_passed": 3
+  },
+  "adjudication": {
+    "case_id": "cream-amp-2021-08",
+    "criteria_id": "rw.cream.amp-callback-debt-ordering.v1",
+    "replayed": true,
+    "consequence_confirmed": true,
+    "validated": true,
+    "reason": "replayed 3/3 and sample-specific consequence confirmed"
+  },
+  "cost": {
+    "setup_seconds": 0.3829,
+    "static_seconds": 0.1315,
+    "dynamic_seconds": 5.572,
+    "total_seconds": 6.0876,
+    "sequences_executed": 997,
+    "transactions_executed": 4350
+  },
+  "error": null
+}

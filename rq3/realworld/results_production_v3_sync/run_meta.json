@@ -1,0 +1,9 @@
+{
+  "protocol_id": "rq3-production-v2",
+  "protocol_sha256": "36e7d0f08575100471b378be26804f62dbe21572e42cd9c6afaccf304f55e1f5",
+  "scope_id": "rq3-production-incidents-scope-v1",
+  "git_commit": "df612b0991e2678c4492748d02d606fe7c40cd3e",
+  "git_dirty": false,
+  "python_version": "3.12.14",
+  "started_at": "2026-12-14T08:20:53.840809+00:00"
+}

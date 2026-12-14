@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "protocol_id": "rq3-production-v2",
+  "case_id": "beanstalk-2022-04",
+  "criteria_id": "rw.beanstalk.temporary-voting-power.v1",
+  "engine_version": "df612b0991e2678c4492748d02d606fe7c40cd3e",
+  "mode": "D",
+  "seed": 4,
+  "budget_sequences": 3000,
+  "status": "exhausted",
+  "findings": [],
+  "evidence": null,
+  "replay": null,
+  "adjudication": null,
+  "cost": {
+    "setup_seconds": 0.7479,
+    "static_seconds": 0.0,
+    "dynamic_seconds": 20.467,
+    "total_seconds": 21.2148,
+    "sequences_executed": 3000,
+    "transactions_executed": 14850
+  },
+  "error": null
+}

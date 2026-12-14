@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "protocol_id": "rq3-production-v2",
+  "case_id": "harvest-2020-10",
+  "criteria_id": "rw.harvest.curve-vault-pricing.v1",
+  "engine_version": "df612b0991e2678c4492748d02d606fe7c40cd3e",
+  "mode": "D",
+  "seed": 0,
+  "budget_sequences": 3000,
+  "status": "found",
+  "findings": [],
+  "evidence": {
+    "oracle": "O1",
+    "profit_usd": 217283.74470282876,
+    "victim_loss_usd": -10520.478891327073,
+    "target_functions": [
+      "swap_curve"
+    ],
+    "trace": [
+      "attacker: target.swap_curve(True, 1,000,000e18)"
+    ],
+    "poc_path": "rq3/realworld/results_production_v3_sync/poc/harvest-2020-10__D_seed0.json"
+  },
+  "replay": {
+    "replayed": false,
+    "attempts_passed": 0
+  },
+  "adjudication": {
+    "case_id": "harvest-2020-10",
+    "criteria_id": "rw.harvest.curve-vault-pricing.v1",
+    "replayed": false,
+    "consequence_confirmed": false,
+    "validated": false,
+    "reason": "invariant_check returned False"
+  },
+  "cost": {
+    "setup_seconds": 0.7976,
+    "static_seconds": 0.0,
+    "dynamic_seconds": 0.063,
+    "total_seconds": 0.8604,
+    "sequences_executed": 6,
+    "transactions_executed": 17
+  },
+  "error": null
+}

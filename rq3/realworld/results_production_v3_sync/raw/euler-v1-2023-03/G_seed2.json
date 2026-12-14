@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "protocol_id": "rq3-production-v2",
+  "case_id": "euler-v1-2023-03",
+  "criteria_id": "rw.euler.reserve-donation-health-check.v1",
+  "engine_version": "df612b0991e2678c4492748d02d606fe7c40cd3e",
+  "mode": "G",
+  "seed": 2,
+  "budget_sequences": 3000,
+  "status": "exhausted",
+  "findings": [
+    {
+      "detector": "instant_share_payout",
+      "rq1_class": "kinh_te",
+      "function": "withdraw",
+      "line": 92,
+      "message": "chi trả theo tỷ lệ số dư tại thời điểm gọi, không phụ thuộc thời gian/block (vốn vay chớp nhoáng hưởng trọn phần chia)",
+      "confidence": "medium",
+      "hints": {
+        "entrypoint": "withdraw",
+        "seed_actions": [
+          "flash_loan"
+        ]
+      }
+    },
+    {
+      "detector": "fee_on_transfer_credit",
+      "rq1_class": "lap_ghep",
+      "function": "deposit",
+      "line": 36,
+      "message": "ghi có đúng 'amount' sau transferFrom, không đo số token thực nhận (sai với token thu phí khi chuyển)",
+      "confidence": "low",
+      "hints": {
+        "entrypoint": "deposit"
+      }
+    }
+  ],
+  "evidence": null,
+  "replay": null,
+  "adjudication": null,
+  "cost": {
+    "setup_seconds": 0.3976,
+    "static_seconds": 0.2207,
+    "dynamic_seconds": 24.611,
+    "total_seconds": 25.2305,
+    "sequences_executed": 3000,
+    "transactions_executed": 12999
+  },
+  "error": null
+}

@@ -1,0 +1,91 @@
+{
+  "sample_id": "harvest-2020-10",
+  "replayed": false,
+  "attempts_passed": 0,
+  "oracle_attempts_passed": 3,
+  "attempts_total": 3,
+  "setup_ok": true,
+  "actions_ok": true,
+  "oracle_reproduced": true,
+  "invariant_checked": true,
+  "invariant_confirmed": false,
+  "ground_truth_validated": false,
+  "validation_status": "invariant_failed",
+  "observed_effect": {
+    "o1": true,
+    "o2": false,
+    "o3": false,
+    "availability_before": {},
+    "availability_after": {},
+    "availability_failures": [],
+    "profit_usd": 627660.3461335308,
+    "victim_loss_usd": -57245.4821801833,
+    "txs": 1
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "setup_ok": true,
+      "actions_ok": true,
+      "oracle_reproduced": true,
+      "invariant_checked": true,
+      "invariant_confirmed": false,
+      "o1": true,
+      "o2": false,
+      "o3": false,
+      "availability_before": {},
+      "availability_after": {},
+      "availability_failures": [],
+      "profit_usd": 627660.3461335308,
+      "victim_loss_usd": -57245.4821801833,
+      "txs": 1,
+      "trace": [
+        "sybil: target.swap_curve(True, 5,000,000e18)"
+      ],
+      "error": "invariant_check returned False"
+    },
+    {
+      "attempt": 2,
+      "setup_ok": true,
+      "actions_ok": true,
+      "oracle_reproduced": true,
+      "invariant_checked": true,
+      "invariant_confirmed": false,
+      "o1": true,
+      "o2": false,
+      "o3": false,
+      "availability_before": {},
+      "availability_after": {},
+      "availability_failures": [],
+      "profit_usd": 627660.3461335308,
+      "victim_loss_usd": -57245.4821801833,
+      "txs": 1,
+      "trace": [
+        "sybil: target.swap_curve(True, 5,000,000e18)"
+      ],
+      "error": "invariant_check returned False"
+    },
+    {
+      "attempt": 3,
+      "setup_ok": true,
+      "actions_ok": true,
+      "oracle_reproduced": true,
+      "invariant_checked": true,
+      "invariant_confirmed": false,
+      "o1": true,
+      "o2": false,
+      "o3": false,
+      "availability_before": {},
+      "availability_after": {},
+      "availability_failures": [],
+      "profit_usd": 627660.3461335308,
+      "victim_loss_usd": -57245.4821801833,
+      "txs": 1,
+      "trace": [
+        "sybil: target.swap_curve(True, 5,000,000e18)"
+      ],
+      "error": "invariant_check returned False"
+    }
+  ],
+  "error": "invariant_check returned False"
+}

@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "protocol_id": "rq3-production-v2",
+  "case_id": "harvest-2020-10",
+  "criteria_id": "rw.harvest.curve-vault-pricing.v1",
+  "engine_version": "df612b0991e2678c4492748d02d606fe7c40cd3e",
+  "mode": "G",
+  "seed": 0,
+  "budget_sequences": 3000,
+  "status": "found",
+  "findings": [
+    {
+      "detector": "balance_as_accounting",
+      "rq1_class": "so_hoc",
+      "function": "deposit",
+      "line": 57,
+      "message": "số dư thực balanceOf(self) dùng trong phép quy đổi: token chuyển thẳng vào (không qua hàm gửi) làm lệch tỷ giá",
+      "confidence": "medium",
+      "hints": {
+        "entrypoint": "deposit",
+        "seed_actions": [
+          "donate"
+        ]
+      }
+    },
+    {
+      "detector": "balance_as_accounting",
+      "rq1_class": "so_hoc",
+      "function": "withdraw",
+      "line": 68,
+      "message": "số dư thực balanceOf(self) dùng trong phép quy đổi: token chuyển thẳng vào (không qua hàm gửi) làm lệch tỷ giá",
+      "confidence": "medium",
+      "hints": {
+        "entrypoint": "withdraw",
+        "seed_actions": [
+          "donate"
+        ]
+      }
+    },
+    {
+      "detector": "instant_share_payout",
+      "rq1_class": "kinh_te",
+      "function": "swap_curve",
+      "line": 45,
+      "message": "chi trả theo tỷ lệ số dư tại thời điểm gọi, không phụ thuộc thời gian/block (vốn vay chớp nhoáng hưởng trọn phần chia)",
+      "confidence": "medium",
+      "hints": {
+        "entrypoint": "swap_curve",
+        "seed_actions": [
+          "flash_loan"
+        ]
+      }
+    },
+    {
+      "detector": "instant_share_payout",
+      "rq1_class": "kinh_te",
+      "function": "swap_curve",
+      "line": 51,
+      "message": "chi trả theo tỷ lệ số dư tại thời điểm gọi, không phụ thuộc thời gian/block (vốn vay chớp nhoáng hưởng trọn phần chia)",
+      "confidence": "medium",
+      "hints": {
+        "entrypoint": "swap_curve",
+        "seed_actions": [
+          "flash_loan"
+        ]
+      }
+    },
+    {
+      "detector": "instant_share_payout",
+      "rq1_class": "kinh_te",
+      "function": "withdraw",
+      "line": 73,
+      "message": "chi trả theo tỷ lệ số dư tại thời điểm gọi, không phụ thuộc thời gian/block (vốn vay chớp nhoáng hưởng trọn phần chia)",
+      "confidence": "medium",
+      "hints": {
+        "entrypoint": "withdraw",
+        "seed_actions": [
+          "flash_loan"
+        ]
+      }
+    },
+    {
+      "detector": "fee_on_transfer_credit",
+      "rq1_class": "lap_ghep",
+      "function": "swap_curve",
+      "line": 41,
+      "message": "ghi có đúng 'amount' sau transferFrom, không đo số token thực nhận (sai với token thu phí khi chuyển)",
+      "confidence": "low",
+      "hints": {
+        "entrypoint": "swap_curve"
+      }
+    },
+    {
+      "detector": "fee_on_transfer_credit",
+      "rq1_class": "lap_ghep",
+      "function": "swap_curve",
+      "line": 47,
+      "message": "ghi có đúng 'amount' sau transferFrom, không đo số token thực nhận (sai với token thu phí khi chuyển)",
+      "confidence": "low",
+      "hints": {
+        "entrypoint": "swap_curve"
+      }
+    }
+  ],
+  "evidence": {
+    "oracle": "O1",
+    "profit_usd": 627660.3461335308,
+    "victim_loss_usd": -57245.4821801833,
+    "target_functions": [
+      "swap_curve"
+    ],
+    "trace": [
+      "sybil: target.swap_curve(True, 5,000,000e18)"
+    ],
+    "poc_path": "rq3/realworld/results_production_v3_sync/poc/harvest-2020-10__G_seed0.json"
+  },
+  "replay": {
+    "replayed": false,
+    "attempts_passed": 0
+  },
+  "adjudication": {
+    "case_id": "harvest-2020-10",
+    "criteria_id": "rw.harvest.curve-vault-pricing.v1",
+    "replayed": false,
+    "consequence_confirmed": false,
+    "validated": false,
+    "reason": "invariant_check returned False"
+  },
+  "cost": {
+    "setup_seconds": 0.4591,
+    "static_seconds": 0.2404,
+    "dynamic_seconds": 0.052,
+    "total_seconds": 0.7536,
+    "sequences_executed": 3,
+    "transactions_executed": 9
+  },
+  "error": null
+}

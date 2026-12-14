@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "protocol_id": "rq3-production-v2",
+  "case_id": "beanstalk-2022-04",
+  "criteria_id": "rw.beanstalk.temporary-voting-power.v1",
+  "engine_version": "df612b0991e2678c4492748d02d606fe7c40cd3e",
+  "mode": "S",
+  "seed": null,
+  "budget_sequences": null,
+  "status": "found",
+  "findings": [
+    {
+      "detector": "fee_on_transfer_credit",
+      "rq1_class": "lap_ghep",
+      "function": "deposit",
+      "line": 29,
+      "message": "ghi có đúng 'amount' sau transferFrom, không đo số token thực nhận (sai với token thu phí khi chuyển)",
+      "confidence": "low",
+      "hints": {
+        "entrypoint": "deposit"
+      }
+    },
+    {
+      "detector": "movable_vote_weight",
+      "rq1_class": "quan_tri",
+      "function": "vote",
+      "line": 58,
+      "message": "cộng 'bip_votes' bằng số dư 'stalk' hiện tại, trong khi số dư này rút ra được ngay (cùng token bỏ phiếu nhiều lần)",
+      "confidence": "medium",
+      "hints": {
+        "entrypoint": "vote",
+        "target_var": "bip_votes"
+      }
+    }
+  ],
+  "evidence": null,
+  "replay": null,
+  "adjudication": null,
+  "cost": {
+    "setup_seconds": 0.0,
+    "static_seconds": 0.2375,
+    "dynamic_seconds": 0.0,
+    "total_seconds": 0.2375,
+    "sequences_executed": 0,
+    "transactions_executed": 0
+  },
+  "error": null
+}
