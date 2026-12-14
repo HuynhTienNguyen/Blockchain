@@ -86,6 +86,26 @@ class GuidedGenerator(Generator):
                     holders.add(actor)
             self.initial_holders[sym] = holders
 
+    # -------------------------------------------------------------- Token roles
+    def _quote_sym(self) -> str:
+        """Token dùng để mua trong swap/flash loan. Giữ đúng RQ2 (USDC) khi world có USDC."""
+        if "USDC" in self.w.tokens or self.w.amm is None:
+            return "USDC"
+        others = [t for t in self.w.tokens if t != "WETH"]
+        return others[0] if others else next(iter(self.w.tokens), "USDC")
+
+    def _base_sym(self) -> str:
+        """Token bị đẩy giá / bán lại. Giữ đúng RQ2 (WETH) khi world có WETH."""
+        if "WETH" in self.w.tokens:
+            return "WETH"
+        quote = self._quote_sym()
+        others = [t for t in self.w.tokens if t != quote]
+        return others[0] if others else quote
+
+    def _has_pair(self) -> bool:
+        q, b = self._quote_sym(), self._base_sym()
+        return q != b and q in self.w.tokens and b in self.w.tokens
+
     # -------------------------------------------------------------- Seed selection
     def _match_token_sym(self, hint_var: str) -> str | None:
         if not self.w.tokens:
@@ -152,7 +172,7 @@ class GuidedGenerator(Generator):
         for step in tpl.steps:
             if step in self.plan.prefer_sybil_fns and self.rng.random() < 0.65:
                 return "sybil"
-        if "@swap" in tpl.steps and any("attacker" in holders for holders in self.initial_holders.values()):
+        if "@swap" in tpl.steps and "attacker" in self.initial_holders.get(self._quote_sym(), set()):
             return "attacker"
         if self.w.amm is None:
             for step in tpl.steps:
@@ -170,8 +190,6 @@ class GuidedGenerator(Generator):
             cands.append(("c", a))
             if a >= 10:
                 cands.append(("c", a // 2))
-        if sym is None and self.w.tokens:
-            sym = self.rng.choice(list(self.w.tokens))
         if sym and sym in self.w.tokens:
             cands.append(("bal", sym, "target"))
         return self.rng.choice(cands)
@@ -273,6 +291,13 @@ class GuidedGenerator(Generator):
     def _swap_amount_spec(self, tok: str, in_flash: bool = False):
         if not self.flags.use_seeds:
             return self.uint_spec(in_flash)
+        if self._has_pair() and tok == self._base_sym():
+            return ("bal", tok, "self") if self.rng.random() < 0.7 else self._moderate_amount_spec(tok)
+        if self._has_pair() and tok == self._quote_sym():
+            cands = [("c", 100_000 * E18), ("c", 200_000 * E18), ("c", 50_000 * E18), ("frac", ("bal", tok, "self"), 1, 4)]
+            for a in self.w.amounts:
+                cands.append(("c", min(a, 200_000 * E18)))
+            return self.rng.choice(cands)
         cands = [("bal", tok, "self"), ("c", E18), ("c", 10 * E18), ("c", 100 * E18)]
         cands.extend(("c", min(a, 200_000 * E18)) for a in self.w.amounts)
         return self.rng.choice(cands)
@@ -313,12 +338,12 @@ class GuidedGenerator(Generator):
         if token == "@swap":
             if self.w.amm is None:
                 return None
-            tok = self.rng.choice(list(self.w.tokens))
+            tok = self._quote_sym() if self._quote_sym() in self.w.tokens else self.rng.choice(list(self.w.tokens))
             return {"k": "swap", "by": caller, "token": tok, "amount": self._swap_amount_spec(tok, in_flash)}
         if token == "@swap_back":
             if self.w.amm is None:
                 return None
-            tok = self.rng.choice(list(self.w.tokens))
+            tok = self._base_sym() if self._base_sym() in self.w.tokens else self.rng.choice(list(self.w.tokens))
             return {"k": "swap", "by": caller, "token": tok, "amount": self._swap_amount_spec(tok, in_flash)}
         if token == "@crash":
             if self.w.feed is not None:
@@ -350,7 +375,7 @@ class GuidedGenerator(Generator):
                     queue.append(act)
             if not queue:
                 queue = [self.action(in_flash=True)]
-            amt = self._moderate_amount_spec() if self.flags.use_seeds else self.uint_spec()
+            amt = self._moderate_amount_spec(self._quote_sym()) if self.flags.use_seeds else self.uint_spec()
             return {"k": "flash", "amount": amt, "queue": queue}
 
         fn = self.target_fn_map.get(token)
@@ -406,12 +431,16 @@ class GuidedGenerator(Generator):
             return self._reenter_action()
         caller = "agent" if in_flash else (caller_hint if caller_hint and rng.random() < 0.7 else rng.choice(CALLERS))
         if kind == "flash":
-            amt = self._moderate_amount_spec() if self.flags.use_seeds else self.uint_spec()
+            amt = self._moderate_amount_spec(self._quote_sym()) if self.flags.use_seeds else self.uint_spec()
             return {"k": "flash", "amount": amt, "queue": [self.action(in_flash=True) for _ in range(rng.randint(1, 3))]}
         if kind == "callback":
             return self.callback_action()
         if kind == "swap":
-            tok = rng.choice(list(w.tokens))
+            if self._has_pair():
+                q, b = self._quote_sym(), self._base_sym()
+                tok = rng.choice([q, b]) if not self.flags.use_seeds else (q if rng.random() < 0.7 else b)
+            else:
+                tok = rng.choice(list(w.tokens))
             return {"k": "swap", "by": caller, "token": tok, "amount": self._swap_amount_spec(tok, in_flash)}
         if kind == "transfer":
             sym = rng.choice(list(w.tokens) + ["ETH"])
@@ -524,7 +553,8 @@ def fuzz_with_guide(
             seq = minimize(ex, seq, check)
             final = ex.run(seq, trace=True)
             rep.found = True
-            rep.oracle = "+".join(o for o, hit in (("O1", final.o1), ("O2", final.o2), ("O3", final.o3)) if hit)
+            rep.oracle = "+".join(o for o, hit in (("O1", final.o1), ("O2", final.o2), ("O3", final.o3)) if hit) or (
+                "O1" if r.o1 else "O2" if r.o2 else "O3")
             rep.profit_usd = final.profit / E18
             rep.victim_loss_usd = final.victim_loss / E18
             rep.trace = final.trace
