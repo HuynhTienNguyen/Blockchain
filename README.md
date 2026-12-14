@@ -3,6 +3,8 @@
 Đồ án môn IS355 – Công nghệ Blockchain (Bài tập 03). Contract viết bằng **Vyper 0.4.3** hoặc **Solidity**,
 chạy chung trên một EVM giả lập (titanoboa); công cụ phân tích viết bằng **Python 3.12**.
 
+**Xem nhanh:** [giới thiệu và video demo](report/README.md).
+
 ## Cài đặt
 
 ```bash

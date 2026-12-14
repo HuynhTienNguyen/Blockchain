@@ -1,0 +1,6 @@
+# Chỉ đưa lên repo trang giới thiệu và demo đã dựng.
+# Bản quay gốc, slide, ghi chú nội bộ và tài liệu chấm điểm giữ ở máy.
+/*
+!/.gitignore
+!/README.md
+!/demo/
