@@ -15,6 +15,7 @@ Kẻ tấn công có ba tài khoản: `attacker` (EOA có vốn, đã approve s�
 Oracle chung (không phụ thuộc lỗi) – xem fuzzer.py:
     O1 attacker_profit : tổng giá trị ba tài khoản của kẻ tấn công tăng, trong cùng một block (nguyên tử);
     O2 victim_loss     : nạn nhân làm thủ tục rút ra (victim_exit) mà thu về ít hơn 95% giá trị ban đầu.
+    O3 availability    : thao tác hợp lệ được harness khai báo pass ở trạng thái sạch nhưng fail sau chuỗi.
 """
 from __future__ import annotations
 
@@ -48,6 +49,15 @@ class Token:
     price: int                         # USD cho 1e18 đơn vị, nhân 1e18
 
 
+@dataclass(frozen=True)
+class AvailabilityCheck:
+    name: str
+    target: str
+    sender: str
+    calldata: bytes
+    value: int = 0
+
+
 @dataclass
 class World:
     target: object
@@ -70,6 +80,8 @@ class World:
 
     actors: dict[str, str] = field(default_factory=dict)          # tên → địa chỉ (attacker, sybil, agent, victim…)
     victim_baseline: dict = field(default_factory=dict)            # số dư ví nạn nhân trước khi gửi vào giao thức
+    availability_checks: list[AvailabilityCheck] = field(default_factory=list)
+    enable_composed_actions: bool = False
 
     # ---- định giá (gọi balanceOf ở mức thấp cho nhanh)
     def holdings(self, addrs) -> dict[tuple[str, str], int]:
@@ -185,7 +197,8 @@ class Builder:
             fn()
 
     def build(self, target, *, victim_funds: dict[str, int] | None = None, setup_victim=None,
-              victim_actions=(), victim_exit=None, amounts=(), ids=(), approve_extra=()) -> World:
+              victim_actions=(), victim_exit=None, amounts=(), ids=(), approve_extra=(),
+              availability_checks=(), enable_composed_actions=False) -> World:
         """Hoàn tất: cấp vốn, tạo agent, approve token cho contract đích / AMM / lender, chạy bước gửi tiền của nạn nhân."""
         self.fund(self.attacker, {k: v for k, v in self.ATTACKER_CAPITAL.items() if k == "ETH" or k in self.tokens})
         with boa.env.prank(self.attacker):
@@ -209,7 +222,9 @@ class Builder:
                       lender=self.lender, feed=self.feed, extras=self.extras, victim_actions=list(victim_actions),
                       victim_exit=victim_exit, abis=self.abis, names=self.names, amounts=list(amounts), ids=list(ids),
                       actors={"attacker": self.attacker, "sybil": self.sybil, "agent": str(agent.address),
-                              "victim": self.victim, "deployer": self.deployer})
+                              "victim": self.victim, "deployer": self.deployer},
+                      availability_checks=list(availability_checks),
+                      enable_composed_actions=enable_composed_actions)
         if victim_funds:
             self.fund(self.victim, victim_funds)
         world.victim_baseline = world.holdings(world.victims)         # ví nạn nhân TRƯỚC khi gửi vào giao thức

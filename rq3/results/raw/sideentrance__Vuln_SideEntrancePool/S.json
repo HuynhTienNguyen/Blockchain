@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "protocol_id": "rq3-heldout-v1",
+  "sample_id": "sideentrance/Vuln_SideEntrancePool.sol",
+  "dataset_version": "961130b4b17c",
+  "engine_version": "be4e8d3958f20994b5c86faf09b192d475799cf2",
+  "mode": "S",
+  "seed": null,
+  "budget_sequences": null,
+  "is_mock": false,
+  "status": "found",
+  "findings": [
+    {
+      "detector": "integer_overflow",
+      "rq1_class": "so_hoc",
+      "function": "deposit",
+      "line": 19,
+      "message": "phép add không kiểm tra tràn số (unchecked / unsafe_*)",
+      "confidence": "low",
+      "hints": {
+        "entrypoint": "deposit",
+        "target_var": "balances"
+      }
+    }
+  ],
+  "evidence": null,
+  "cost": {
+    "setup_seconds": 0.0,
+    "static_seconds": 0.3639,
+    "dynamic_seconds": 0.0,
+    "total_seconds": 0.3639,
+    "sequences_executed": 0,
+    "transactions_executed": 0
+  },
+  "error": null
+}

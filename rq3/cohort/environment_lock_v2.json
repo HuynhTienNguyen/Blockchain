@@ -1,0 +1,9 @@
+{
+  "python_version": "3.12.13",
+  "requirements_lock_sha256": "7d4c1c108f05dc41de5af8d068c5464162fba5658fd53f61ab689f161a84d03e",
+  "solc_sha256": {
+    "0.7.6": "9214e06741c5cb51a61d745697c905f37480c0c8da1d5ac69e3bacda0063dfa5",
+    "0.8.25": "5f2947705f3db7c8e267742038f5c7e43009ba1e63a27a0b6fd4bdb1ccc25a5c",
+    "0.8.28": "76a71001309810aafd0462d9b2f2612bf19b89550c866140edca26e533de06bc"
+  }
+}

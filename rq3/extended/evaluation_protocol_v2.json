@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "protocol_id": "rq3-extended-v2",
+  "base_protocol_id": "rq3-heldout-v1",
+  "reason": "Priority 6 extension: add cross-contract reentrancy (lien_contract), liquidation, and Fixed safe counterparts for FPR measurement; fix swap token KeyError on non-USDC pairs.",
+  "samples": [
+    {
+      "sample_id": "cross_reentrancy/Vuln_ShareVault.vy",
+      "vulnerable": true,
+      "group": "cross_reentrancy",
+      "rq1_classes": ["lien_contract", "trang_thai"]
+    },
+    {
+      "sample_id": "cross_reentrancy/Fixed_ShareVault.vy",
+      "vulnerable": false,
+      "group": "cross_reentrancy",
+      "rq1_classes": ["lien_contract", "trang_thai"]
+    },
+    {
+      "sample_id": "liquidation/Vuln_LendingPool.vy",
+      "vulnerable": true,
+      "group": "liquidation",
+      "rq1_classes": ["kinh_te", "lien_contract"]
+    },
+    {
+      "sample_id": "liquidation/Fixed_LendingPool.vy",
+      "vulnerable": false,
+      "group": "liquidation",
+      "rq1_classes": ["kinh_te", "lien_contract"]
+    },
+    {
+      "sample_id": "puppet/Vuln_PuppetPool.vy",
+      "vulnerable": true,
+      "group": "puppet",
+      "rq1_classes": ["nguon_gia", "kinh_te"]
+    }
+  ],
+  "modes": ["S", "D", "G"],
+  "dynamic_seeds": [0, 1, 2, 3, 4],
+  "budget_sequences_per_seed": 3000,
+  "max_top_level_actions_per_sequence": 10,
+  "run_timeout_seconds": 600,
+  "replay_fresh_world_attempts": 3,
+  "backend": "titanoboa"
+}

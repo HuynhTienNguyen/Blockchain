@@ -1,0 +1,43 @@
+{
+  "case_id": "cream-amp-2021-08",
+  "preincident_block": 13124590,
+  "preincident_block_hash": "0x41d2dccbf1514e90a8698ab146e71778d10107611f0b85f9a64bf1c586c19202",
+  "implementations": [
+    {
+      "label": "crAMP",
+      "proxy": "0x2Db6c82CE72C8d7D770ba1b5F5Ed0b6E075066d6",
+      "implementation": {
+        "address": "0x3c710b981f5ef28da1807ce7ed3f2a28580e0754",
+        "code_bytes_len": 22972,
+        "runtime_sha256": "ac8716608ff95e6708d29a6830de8535794ec9f723013b15c580c69ada03f4cb",
+        "stripped_sha256": "03f517fa6dc66cce9316ad21773fd7f26b411ea215fbd1dd0ec951650a16d0ef"
+      },
+      "compile_check": {
+        "compiled": true,
+        "matched": true,
+        "compiled_bytes_len": 22972,
+        "compiled_stripped_sha256": "03f517fa6dc66cce9316ad21773fd7f26b411ea215fbd1dd0ec951650a16d0ef",
+        "onchain_stripped_sha256": "03f517fa6dc66cce9316ad21773fd7f26b411ea215fbd1dd0ec951650a16d0ef"
+      }
+    },
+    {
+      "label": "Comptroller",
+      "proxy": "0x3d5BC3c8d13dcB8bF317092d84783c2697AE9258",
+      "implementation": {
+        "address": "0x02e795eec131246128346d17d2f564d7bf7c705b",
+        "code_bytes_len": 22202,
+        "runtime_sha256": "748827b8a48cf7158d8863af43f59e08eedb3212f625751bebabef6b5f319e03",
+        "stripped_sha256": "3569ebfdda7be0aa4f8be67e57db5723ade429e5037b21925b001169c7f30d4c"
+      },
+      "compile_check": {
+        "compiled": true,
+        "matched": true,
+        "compiled_bytes_len": 22202,
+        "compiled_stripped_sha256": "3569ebfdda7be0aa4f8be67e57db5723ade429e5037b21925b001169c7f30d4c",
+        "onchain_stripped_sha256": "3569ebfdda7be0aa4f8be67e57db5723ade429e5037b21925b001169c7f30d4c"
+      }
+    }
+  ],
+  "all_implementations_have_code": true,
+  "all_compiled_matched": true
+}

@@ -1,0 +1,99 @@
+{
+  "_comment": "Post-run validation for rq3-heldout-v1 (git_commit=be4e8d3958f20994b5c86faf09b192d475799cf2, dataset_version=961130b4b17c).",
+  "freerider/Vuln_Marketplace.sol": {
+    "D": {
+      "0": { "validated": false, "miss_reason": "exhausted_3000_sequences", "notes": "O1/O2 not triggered; ERC721 receiver callback & exact msg.value multi-buy not reached." },
+      "1": { "validated": false, "miss_reason": "exhausted_3000_sequences", "notes": "" },
+      "2": { "validated": false, "miss_reason": "exhausted_3000_sequences", "notes": "" },
+      "3": { "validated": false, "miss_reason": "exhausted_3000_sequences", "notes": "" },
+      "4": { "validated": false, "miss_reason": "exhausted_3000_sequences", "notes": "" }
+    },
+    "G": {
+      "0": { "validated": false, "miss_reason": "exhausted_3000_sequences", "notes": "Static S/G did not flag; 3000 sequences exhausted." },
+      "1": { "validated": false, "miss_reason": "exhausted_3000_sequences", "notes": "" },
+      "2": { "validated": false, "miss_reason": "exhausted_3000_sequences", "notes": "" },
+      "3": { "validated": false, "miss_reason": "exhausted_3000_sequences", "notes": "" },
+      "4": { "validated": false, "miss_reason": "exhausted_3000_sequences", "notes": "" }
+    }
+  },
+  "puppet/Vuln_PuppetPool.vy": {
+    "D": {
+      "0": { "validated": false, "miss_reason": "engine_error_keyerror_usdc", "notes": "core/dynamic/fuzzer.py hardcoded swap token ['WETH','USDC'] raised KeyError: 'USDC' on DVT/WETH pool." },
+      "1": { "validated": false, "miss_reason": "engine_error_keyerror_usdc", "notes": "" },
+      "2": { "validated": false, "miss_reason": "engine_error_keyerror_usdc", "notes": "" },
+      "3": { "validated": false, "miss_reason": "engine_error_keyerror_usdc", "notes": "" },
+      "4": { "validated": false, "miss_reason": "engine_error_keyerror_usdc", "notes": "" }
+    },
+    "G": {
+      "0": { "validated": false, "miss_reason": "engine_error_keyerror_usdc", "notes": "Static S/G flagged _oraclePrice, but dynamic execution raised KeyError: 'USDC'." },
+      "1": { "validated": false, "miss_reason": "engine_error_keyerror_usdc", "notes": "" },
+      "2": { "validated": false, "miss_reason": "engine_error_keyerror_usdc", "notes": "" },
+      "3": { "validated": false, "miss_reason": "engine_error_keyerror_usdc", "notes": "" },
+      "4": { "validated": false, "miss_reason": "engine_error_keyerror_usdc", "notes": "" }
+    }
+  },
+  "selfie/Vuln_SimpleGovernance.vy": {
+    "D": {
+      "0": { "validated": false, "miss_reason": "exhausted_3000_sequences", "notes": "Requires flashLoan -> queueAction(emergencyExit) -> advance_time(2 days) -> executeAction." },
+      "1": { "validated": false, "miss_reason": "exhausted_3000_sequences", "notes": "" },
+      "2": { "validated": false, "miss_reason": "exhausted_3000_sequences", "notes": "" },
+      "3": { "validated": false, "miss_reason": "exhausted_3000_sequences", "notes": "" },
+      "4": { "validated": false, "miss_reason": "exhausted_3000_sequences", "notes": "" }
+    },
+    "G": {
+      "0": { "validated": false, "miss_reason": "exhausted_3000_sequences", "notes": "" },
+      "1": { "validated": false, "miss_reason": "exhausted_3000_sequences", "notes": "" },
+      "2": { "validated": false, "miss_reason": "exhausted_3000_sequences", "notes": "" },
+      "3": { "validated": false, "miss_reason": "exhausted_3000_sequences", "notes": "" },
+      "4": { "validated": false, "miss_reason": "exhausted_3000_sequences", "notes": "" }
+    }
+  },
+  "sideentrance/Vuln_SideEntrancePool.sol": {
+    "D": {
+      "0": { "validated": false, "miss_reason": "exhausted_3000_sequences", "notes": "Requires flashLoan callback calling deposit() then withdraw()." },
+      "1": { "validated": false, "miss_reason": "exhausted_3000_sequences", "notes": "" },
+      "2": { "validated": false, "miss_reason": "exhausted_3000_sequences", "notes": "" },
+      "3": { "validated": false, "miss_reason": "exhausted_3000_sequences", "notes": "" },
+      "4": { "validated": false, "miss_reason": "exhausted_3000_sequences", "notes": "" }
+    },
+    "G": {
+      "0": { "validated": false, "miss_reason": "exhausted_3000_sequences", "notes": "" },
+      "1": { "validated": false, "miss_reason": "exhausted_3000_sequences", "notes": "" },
+      "2": { "validated": false, "miss_reason": "exhausted_3000_sequences", "notes": "" },
+      "3": { "validated": false, "miss_reason": "exhausted_3000_sequences", "notes": "" },
+      "4": { "validated": false, "miss_reason": "exhausted_3000_sequences", "notes": "" }
+    }
+  },
+  "truster/Vuln_TrusterPool.sol": {
+    "D": {
+      "0": { "validated": false, "miss_reason": "exhausted_3000_sequences", "notes": "Requires flashLoan(0, attacker, token, abi.encodeWithSignature('approve(address,uint256)', attacker, bal)) then transferFrom." },
+      "1": { "validated": false, "miss_reason": "exhausted_3000_sequences", "notes": "" },
+      "2": { "validated": false, "miss_reason": "exhausted_3000_sequences", "notes": "" },
+      "3": { "validated": false, "miss_reason": "exhausted_3000_sequences", "notes": "" },
+      "4": { "validated": false, "miss_reason": "exhausted_3000_sequences", "notes": "" }
+    },
+    "G": {
+      "0": { "validated": false, "miss_reason": "exhausted_3000_sequences", "notes": "" },
+      "1": { "validated": false, "miss_reason": "exhausted_3000_sequences", "notes": "" },
+      "2": { "validated": false, "miss_reason": "exhausted_3000_sequences", "notes": "" },
+      "3": { "validated": false, "miss_reason": "exhausted_3000_sequences", "notes": "" },
+      "4": { "validated": false, "miss_reason": "exhausted_3000_sequences", "notes": "" }
+    }
+  },
+  "unstoppable/Vuln_UnstoppableVault.vy": {
+    "D": {
+      "0": { "validated": false, "miss_reason": "oracle_gap_dos", "notes": "O1/O2 do not observe permanent flash-loan DoS without attacker profit or victim wallet loss." },
+      "1": { "validated": false, "miss_reason": "oracle_gap_dos", "notes": "" },
+      "2": { "validated": false, "miss_reason": "oracle_gap_dos", "notes": "" },
+      "3": { "validated": false, "miss_reason": "oracle_gap_dos", "notes": "" },
+      "4": { "validated": false, "miss_reason": "oracle_gap_dos", "notes": "" }
+    },
+    "G": {
+      "0": { "validated": false, "miss_reason": "oracle_gap_dos", "notes": "" },
+      "1": { "validated": false, "miss_reason": "oracle_gap_dos", "notes": "" },
+      "2": { "validated": false, "miss_reason": "oracle_gap_dos", "notes": "" },
+      "3": { "validated": false, "miss_reason": "oracle_gap_dos", "notes": "" },
+      "4": { "validated": false, "miss_reason": "oracle_gap_dos", "notes": "" }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "protocol_id": "rq3-production-v2",
+  "case_id": "euler-v1-2023-03",
+  "criteria_id": "rw.euler.reserve-donation-health-check.v1",
+  "engine_version": "581f809ade291cb9103a8052f9890da4b50e8991",
+  "mode": "D",
+  "seed": 2,
+  "budget_sequences": 3000,
+  "status": "exhausted",
+  "findings": [],
+  "evidence": null,
+  "replay": null,
+  "adjudication": null,
+  "cost": {
+    "setup_seconds": 2.7365,
+    "static_seconds": 0.0,
+    "dynamic_seconds": 100.859,
+    "total_seconds": 103.5964,
+    "sequences_executed": 3000,
+    "transactions_executed": 15390
+  },
+  "error": null
+}

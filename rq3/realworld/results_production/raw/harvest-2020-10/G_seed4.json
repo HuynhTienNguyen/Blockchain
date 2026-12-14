@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "protocol_id": "rq3-production-v1",
+  "case_id": "harvest-2020-10",
+  "criteria_id": "rw.harvest.curve-vault-pricing.v1",
+  "engine_version": "350931a88e79f5d917f32037d4a8c127d23a0bc3",
+  "mode": "G",
+  "seed": 4,
+  "budget_sequences": 3000,
+  "status": "found",
+  "findings": [
+    {
+      "detector": "balance_as_accounting",
+      "rq1_class": "so_hoc",
+      "function": "deposit",
+      "line": 57,
+      "message": "số dư thực balanceOf(self) dùng trong phép quy đổi: token chuyển thẳng vào (không qua hàm gửi) làm lệch tỷ giá",
+      "confidence": "medium",
+      "hints": {
+        "entrypoint": "deposit",
+        "seed_actions": [
+          "donate"
+        ]
+      }
+    },
+    {
+      "detector": "balance_as_accounting",
+      "rq1_class": "so_hoc",
+      "function": "withdraw",
+      "line": 68,
+      "message": "số dư thực balanceOf(self) dùng trong phép quy đổi: token chuyển thẳng vào (không qua hàm gửi) làm lệch tỷ giá",
+      "confidence": "medium",
+      "hints": {
+        "entrypoint": "withdraw",
+        "seed_actions": [
+          "donate"
+        ]
+      }
+    },
+    {
+      "detector": "instant_share_payout",
+      "rq1_class": "kinh_te",
+      "function": "swap_curve",
+      "line": 45,
+      "message": "chi trả theo tỷ lệ số dư tại thời điểm gọi, không phụ thuộc thời gian/block (vốn vay chớp nhoáng hưởng trọn phần chia)",
+      "confidence": "medium",
+      "hints": {
+        "entrypoint": "swap_curve",
+        "seed_actions": [
+          "flash_loan"
+        ]
+      }
+    },
+    {
+      "detector": "instant_share_payout",
+      "rq1_class": "kinh_te",
+      "function": "swap_curve",
+      "line": 51,
+      "message": "chi trả theo tỷ lệ số dư tại thời điểm gọi, không phụ thuộc thời gian/block (vốn vay chớp nhoáng hưởng trọn phần chia)",
+      "confidence": "medium",
+      "hints": {
+        "entrypoint": "swap_curve",
+        "seed_actions": [
+          "flash_loan"
+        ]
+      }
+    },
+    {
+      "detector": "instant_share_payout",
+      "rq1_class": "kinh_te",
+      "function": "withdraw",
+      "line": 73,
+      "message": "chi trả theo tỷ lệ số dư tại thời điểm gọi, không phụ thuộc thời gian/block (vốn vay chớp nhoáng hưởng trọn phần chia)",
+      "confidence": "medium",
+      "hints": {
+        "entrypoint": "withdraw",
+        "seed_actions": [
+          "flash_loan"
+        ]
+      }
+    },
+    {
+      "detector": "fee_on_transfer_credit",
+      "rq1_class": "lap_ghep",
+      "function": "swap_curve",
+      "line": 41,
+      "message": "ghi có đúng 'amount' sau transferFrom, không đo số token thực nhận (sai với token thu phí khi chuyển)",
+      "confidence": "low",
+      "hints": {
+        "entrypoint": "swap_curve"
+      }
+    },
+    {
+      "detector": "fee_on_transfer_credit",
+      "rq1_class": "lap_ghep",
+      "function": "swap_curve",
+      "line": 47,
+      "message": "ghi có đúng 'amount' sau transferFrom, không đo số token thực nhận (sai với token thu phí khi chuyển)",
+      "confidence": "low",
+      "hints": {
+        "entrypoint": "swap_curve"
+      }
+    }
+  ],
+  "evidence": {
+    "oracle": "O1",
+    "profit_usd": 0.24260759325099437,
+    "victim_loss_usd": -0.010279993692446653,
+    "target_functions": [
+      "swap_curve"
+    ],
+    "trace": [
+      "sybil: target.swap_curve(True, 1e18)"
+    ],
+    "poc_path": "rq3\\realworld\\results_production\\poc\\harvest-2020-10__G_seed4.json"
+  },
+  "replay": {
+    "replayed": false,
+    "attempts_passed": 0
+  },
+  "adjudication": {
+    "case_id": "harvest-2020-10",
+    "criteria_id": "rw.harvest.curve-vault-pricing.v1",
+    "replayed": false,
+    "consequence_confirmed": false,
+    "validated": false,
+    "reason": "invariant_check returned False"
+  },
+  "cost": {
+    "setup_seconds": 0.7751,
+    "static_seconds": 0.496,
+    "dynamic_seconds": 0.218,
+    "total_seconds": 1.4929,
+    "sequences_executed": 12,
+    "transactions_executed": 35
+  },
+  "error": null
+}

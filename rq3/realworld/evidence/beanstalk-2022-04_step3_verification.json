@@ -1,0 +1,21 @@
+{
+  "case_id": "beanstalk-2022-04",
+  "clean_setup": {
+    "passed": true
+  },
+  "normal_behavior": {
+    "passed": true
+  },
+  "negative_control": {
+    "passed": true
+  },
+  "reference_effect": {
+    "passed": true,
+    "profit_wei": "1000000000000000000000000"
+  },
+  "three_fresh_replays": {
+    "passed": true,
+    "attempts_passed": 3,
+    "attempts_total": 3
+  }
+}

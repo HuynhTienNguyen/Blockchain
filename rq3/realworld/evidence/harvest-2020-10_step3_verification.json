@@ -1,0 +1,21 @@
+{
+  "case_id": "harvest-2020-10",
+  "clean_setup": {
+    "passed": true
+  },
+  "normal_behavior": {
+    "passed": true
+  },
+  "negative_control": {
+    "passed": true
+  },
+  "reference_effect": {
+    "passed": true,
+    "profit_wei": "2425751133742067621138304"
+  },
+  "three_fresh_replays": {
+    "passed": true,
+    "attempts_passed": 3,
+    "attempts_total": 3
+  }
+}

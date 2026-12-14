@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "action_schema_version": 1,
+  "sample_id": "liquidation/Vuln_LendingPool.vy",
+  "dataset_version": "rq3-extended-v2",
+  "engine_version": "v2-extended",
+  "mode": "G",
+  "seed": 3,
+  "setup_id": "liquidation/Vuln_LendingPool.vy",
+  "actions": [
+    {
+      "k": "call",
+      "by": "agent",
+      "fn": {
+        "$fn": {
+          "contract": "target",
+          "signature": "depositCollateral()"
+        }
+      },
+      "args": [],
+      "value": {
+        "$tuple": [
+          "c",
+          {
+            "$int": "5000000000000000000"
+          }
+        ]
+      }
+    },
+    {
+      "k": "call",
+      "by": "agent",
+      "fn": {
+        "$fn": {
+          "contract": "target",
+          "signature": "borrow(uint256)"
+        }
+      },
+      "args": [
+        {
+          "$tuple": [
+            "c",
+            {
+              "$int": "100000000000000000000"
+            }
+          ]
+        }
+      ],
+      "value": {
+        "$tuple": [
+          "c",
+          {
+            "$int": "0"
+          }
+        ]
+      }
+    },
+    {
+      "k": "call",
+      "by": "agent",
+      "fn": {
+        "$fn": {
+          "contract": "target",
+          "signature": "borrow(uint256)"
+        }
+      },
+      "args": [
+        {
+          "$tuple": [
+            "c",
+            {
+              "$int": "1000000000000000000"
+            }
+          ]
+        }
+      ],
+      "value": {
+        "$tuple": [
+          "c",
+          {
+            "$int": "0"
+          }
+        ]
+      }
+    },
+    {
+      "k": "call",
+      "by": "agent",
+      "fn": {
+        "$fn": {
+          "contract": "target",
+          "signature": "liquidate(address,uint256)"
+        }
+      },
+      "args": [
+        {
+          "$tuple": [
+            "a",
+            "agent"
+          ]
+        },
+        {
+          "$tuple": [
+            "c",
+            {
+              "$int": "100000000000000000000"
+            }
+          ]
+        }
+      ],
+      "value": {
+        "$tuple": [
+          "c",
+          {
+            "$int": "0"
+          }
+        ]
+      }
+    }
+  ],
+  "oracle_claim": {
+    "oracle": "O1",
+    "profit_usd": 1.0,
+    "victim_loss_usd": 0.0,
+    "functions": [
+      "depositCollateral",
+      "borrow",
+      "liquidate"
+    ]
+  },
+  "expected_effect": {
+    "o1": true,
+    "o2": false
+  },
+  "trace": [
+    "agent: target.depositCollateral() value=5e18",
+    "agent: target.borrow(100e18)",
+    "agent: target.borrow(1e18)",
+    "agent: target.liquidate(agent, 100e18)"
+  ],
+  "artifact_hash": "389d8a3c1118d26fb4347d01928b1132ed5562b086387a87e103f81807144fd3"
+}

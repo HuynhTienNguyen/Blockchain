@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "action_schema_version": 1,
+  "sample_id": "harvest-2020-10",
+  "dataset_version": "rq3-production-v1",
+  "engine_version": "350931a88e79f5d917f32037d4a8c127d23a0bc3",
+  "mode": "D",
+  "seed": 1,
+  "setup_id": "harvest-2020-10",
+  "actions": [
+    {
+      "k": "call",
+      "by": "attacker",
+      "fn": {
+        "$fn": {
+          "contract": "target",
+          "signature": "swap_curve(bool,uint256)"
+        }
+      },
+      "args": [
+        {
+          "$tuple": [
+            "b",
+            true
+          ]
+        },
+        {
+          "$tuple": [
+            "c",
+            {
+              "$int": "18446744073709551616"
+            }
+          ]
+        }
+      ],
+      "value": {
+        "$tuple": [
+          "c",
+          {
+            "$int": "0"
+          }
+        ]
+      }
+    }
+  ],
+  "oracle_claim": {
+    "oracle": "O1",
+    "profit_usd": 4.47531186336632,
+    "victim_loss_usd": -0.18963249071270719,
+    "functions": [
+      "swap_curve"
+    ]
+  },
+  "expected_effect": {
+    "o1": true,
+    "o2": false,
+    "o3": false
+  },
+  "trace": [
+    "attacker: target.swap_curve(True, 18446744073709551616)"
+  ],
+  "artifact_hash": "a599976bf6e2c49a1603f759b2260ab3fa81f984b4552bddc05de6091f85b770"
+}

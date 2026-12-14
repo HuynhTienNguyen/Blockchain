@@ -6,9 +6,10 @@ Mỗi lần thử: chạy một chuỗi ≤ MAX_LEN hành động trong boa.env.
                          và chuỗi KHÔNG tua thời gian (lãi trong cùng block = nguyên tử, kiểu tấn công vay chớp nhoáng).
                          Lãi có tua thời gian được ghi riêng (o1_time) vì có thể là lợi suất hợp lệ (staking…).
     O2 victim_loss     : sau chuỗi, nạn nhân chạy victim_exit mà thu về < 95% giá trị ví ban đầu (bị lấy tiền / kẹt tiền).
+    O3 availability    : một thao tác hợp lệ được World khai báo thành công trước chuỗi nhưng thất bại sau chuỗi.
 
 Hành động (xem gen_action):
-    call     gọi hàm không-view của contract đích / contract phụ / flash lender, từ attacker, sybil hoặc agent
+    call     gọi hàm không-view của contract đích / contract phụ / token / flash lender, từ attacker, sybil hoặc agent
     reenter  agent gọi một hàm; khi nhận ETH thì gọi lại một hàm khác (hoặc chính nó) tối đa k lần
     flash    agent vay chớp nhoáng từ lender, trong callback chạy 1–3 lời gọi rồi trả nợ
     swap     đổi token trên AMM (thao túng giá)        transfer  chuyển token/ETH (tặng thẳng cho contract, chuyển nội bộ)
@@ -24,6 +25,7 @@ from __future__ import annotations
 import json
 import random
 import time
+from contextlib import nullcontext
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
@@ -62,6 +64,7 @@ class Fn:
     name: str
     inputs: tuple[str, ...]
     payable: bool
+    input_names: tuple[str, ...] = ()
 
     @property
     def sig(self):
@@ -73,6 +76,9 @@ class Fn:
 
 
 def _supported(t: str) -> bool:
+    if t.endswith("[]"):
+        base = t[:-2]
+        return base.startswith(("uint", "int")) and "[" not in base
     return t in ("address", "bool", "bytes") or (t.startswith(("uint", "int")) and "[" not in t)
 
 
@@ -91,9 +97,13 @@ class View:
         return selector(f"{self.name}({'address' if self.takes_address else ''})")
 
 
-def fuzz_surface(world: World) -> tuple[list[Fn], list[View]]:
+def fuzz_surface(
+    world: World, *, include_tokens: bool = False, include_composed: bool = False
+) -> tuple[list[Fn], list[View]]:
     """Hàm được fuzz (không-view) và hàm view trả uint (nguồn giá trị động) của contract đích + phụ + lender."""
     contracts = [world.target] + list(world.extras) + ([world.lender] if world.lender is not None else [])
+    if include_tokens:
+        contracts.extend(token.contract for token in world.tokens.values())
     fns, views = [], []
     for c in contracts:
         addr = str(c.address)
@@ -107,8 +117,11 @@ def fuzz_surface(world: World) -> tuple[list[Fn], list[View]]:
                 if outs and outs[0].startswith("uint") and types in ((), ("address",)):
                     views.append(View(addr, f["name"], types == ("address",)))
                 continue
-            if all(_supported(t) for t in types):
-                fns.append(Fn(world.names[addr], addr, f["name"], types, mut == "payable"))
+            if all(_supported(t) for t in types) and (
+                include_composed or all("[" not in t for t in types)
+            ):
+                fns.append(Fn(world.names[addr], addr, f["name"], types, mut == "payable",
+                              tuple(i.get("name", "") for i in f["inputs"])))
     return fns, views
 
 
@@ -168,8 +181,12 @@ class Ctx:
         if t == "bytes":
             if spec[0] == "raw":
                 return spec[1]
+            if spec[0] == "calldata":
+                return self.calldata(spec[1], spec[2])
             _, aspec, uspec = spec                                   # ("enc", địa chỉ, số lượng)
             return encode(["address", "uint256"], [self.addr(aspec), self.uint(uspec)])
+        if t.endswith("[]"):
+            return [self.value(t[:-2], item) for item in spec[1]]
         v = self.uint(spec)
         bits = int(t[4:] or 256) if t.startswith("uint") else int(t[3:] or 256)
         v %= 2**bits
@@ -179,7 +196,10 @@ class Ctx:
 
     def calldata(self, fn: Fn, args) -> bytes:
         vals = [self.value(t, s) for t, s in zip(fn.inputs, args)]
-        self.used = [v for t, v in zip(fn.inputs, vals) if t.startswith("uint") and v > 3]
+        self.used = [
+            v for t, v in zip(fn.inputs, vals)
+            if t.startswith("uint") and not t.endswith("[]") and v > 3
+        ]
         return fn.sel + encode(list(fn.inputs), vals)
 
 
@@ -187,8 +207,20 @@ class Ctx:
 class Generator:
     def __init__(self, world: World, rng: random.Random):
         self.w, self.rng = world, rng
-        self.fns, self.views = fuzz_surface(world)
+        self.fns, self.views = fuzz_surface(
+            world,
+            include_tokens=world.enable_composed_actions,
+            include_composed=world.enable_composed_actions,
+        )
         self.ctx = Ctx(world)
+        self.nested_fns = [
+            fn for fn in self.fns
+            if all(t != "bytes" and not t.endswith("[]") for t in fn.inputs)
+        ] if world.enable_composed_actions else []
+        self.callback_fns = [
+            fn for fn in self.fns
+            if fn.to not in world.tokens and fn.name.casefold() == "flashloan"
+        ] if world.enable_composed_actions else []
         harness = list(world.amounts) + [a // 2 for a in world.amounts] + [a // 10 for a in world.amounts]
         self.const_uints = [("c", v) for v in CONSTS + harness + list(world.ids)]
         syms = list(world.tokens) + ["ETH"]
@@ -220,16 +252,76 @@ class Generator:
             if self.rng.random() < 0.3:
                 return ("raw", b"")
             return ("enc", self.rng.choice(["attacker", "sybil", "agent"]), self.uint_spec(in_flash))
+        if t.endswith("[]"):
+            base = t[:-2]
+            if base.startswith("uint") and self.w.ids and self.rng.random() < 0.3:
+                values = list(self.w.ids)
+            else:
+                values = [self.rng.choice(CONSTS[:8]) for _ in range(self.rng.randint(1, 3))]
+            return ("array", [("c", value) for value in values])
         return self.uint_spec(in_flash)
 
-    def eth_spec(self, fn: Fn):
+    def eth_spec(self, fn: Fn, in_flash=False):
         if not fn.payable:
             return ("c", 0)
+        if in_flash and self.w.enable_composed_actions and self.rng.random() < 0.5:
+            return ("loan",)
         return ("c", self.rng.choice(ETH_VALUES + [a for a in self.w.amounts if a <= 100 * E18]))
 
-    def call_spec(self, in_flash=False):
-        fn = self.rng.choice(self.fns)
-        return {"fn": fn, "args": [self.arg_spec(t, in_flash) for t in fn.inputs], "value": self.eth_spec(fn)}
+    def compose_call_args(self, fn: Fn, args: list, in_flash=False) -> list:
+        if not self.w.enable_composed_actions:
+            return args
+        for i, t in enumerate(fn.inputs):
+            if t != "bytes" or not self.nested_fns or self.rng.random() >= 0.65:
+                continue
+            nested_fn = self.rng.choice(self.nested_fns)
+            nested_args = []
+            for idx, arg_type in enumerate(nested_fn.inputs):
+                input_name = nested_fn.input_names[idx].lower() if idx < len(nested_fn.input_names) else ""
+                if arg_type == "address" and any(word in input_name for word in ("spender", "recipient", "receiver", "owner")):
+                    nested_args.append(("a", "attacker"))
+                else:
+                    nested_args.append(self.arg_spec(arg_type, in_flash))
+            args[i] = ("calldata", nested_fn, nested_args)
+            outer_names = fn.input_names
+            target_idx = next(
+                (idx for idx, arg_type in enumerate(fn.inputs)
+                 if arg_type == "address" and idx != i and idx < len(outer_names)
+                 and any(word in outer_names[idx].lower() for word in ("target", "contract"))),
+                None,
+            )
+            if target_idx is not None:
+                args[target_idx] = ("a", nested_fn.to)
+        return args
+
+    def call_spec(self, in_flash=False, fn: Fn | None = None):
+        chosen = fn or self.rng.choice(self.fns)
+        args = self.compose_call_args(
+            chosen, [self.arg_spec(t, in_flash) for t in chosen.inputs], in_flash
+        )
+        return {"fn": chosen, "args": args, "value": self.eth_spec(chosen, in_flash)}
+
+    def callback_action(self):
+        fn = self.rng.choice(self.callback_fns)
+        call = self.call_spec(fn=fn)
+        amount = self.uint_spec()
+        amount_index = None
+        for idx, arg_type in enumerate(fn.inputs):
+            input_name = fn.input_names[idx].lower() if idx < len(fn.input_names) else ""
+            if arg_type == "address" and any(word in input_name for word in ("receiver", "borrower", "recipient")):
+                call["args"][idx] = ("a", "agent")
+            elif arg_type.startswith("uint") and amount_index is None:
+                amount_index = idx
+                if "amount" in input_name or "value" in input_name:
+                    call["args"][idx] = amount
+        if amount_index is not None and call["args"][amount_index] != amount:
+            call["args"][amount_index] = amount
+        return {
+            "k": "callback",
+            "call": call,
+            "amount": amount,
+            "queue": [self.action(in_flash=True) for _ in range(self.rng.randint(1, 3))],
+        }
 
     # -- hành động
     def action(self, in_flash=False, caller_hint=None):
@@ -239,11 +331,13 @@ class Generator:
             menu += [("reenter", 8), ("time", 5)] + ([("approve", 3)] if w.tokens else [])
             if w.lender is not None:
                 menu.append(("flash", 6))
+            if w.enable_composed_actions and self.callback_fns:
+                menu.append(("callback", 5))
             if w.feed is not None:
                 menu.append(("crash", 3))
             if w.victim_actions:
                 menu.append(("victim", 6))
-        if w.amm is not None:
+        if w.amm is not None and w.tokens:
             menu.append(("swap", 8))
         menu.append(("transfer", 8))
         kind = rng.choices([m[0] for m in menu], [m[1] for m in menu])[0]
@@ -258,8 +352,10 @@ class Generator:
         if kind == "flash":
             return {"k": "flash", "amount": self.uint_spec(),
                     "queue": [self.action(in_flash=True) for _ in range(rng.randint(1, 3))]}
+        if kind == "callback":
+            return self.callback_action()
         if kind == "swap":
-            return {"k": "swap", "by": caller, "token": rng.choice(["WETH", "USDC"]), "amount": self.uint_spec(in_flash)}
+            return {"k": "swap", "by": caller, "token": rng.choice(list(w.tokens)), "amount": self.uint_spec(in_flash)}
         if kind == "transfer":
             sym = rng.choice(list(w.tokens) + ["ETH"])
             to = rng.choice(["target", "target", "attacker", "sybil", "agent"])
@@ -326,6 +422,10 @@ class RunResult:
     o1: bool = False
     o1_time: bool = False
     o2: bool = False
+    o3: bool = False
+    availability_before: dict[str, bool] = field(default_factory=dict)
+    availability_after: dict[str, bool] = field(default_factory=dict)
+    availability_failures: list[str] = field(default_factory=list)
     txs: int = 0
     cov: set = field(default_factory=set)
     trace: list[str] = field(default_factory=list)
@@ -374,6 +474,10 @@ class Executor:
                     + f"  ⟲ khi nhận ETH gọi lại {i['fn'].to}.{i['fn'].name}({', '.join(map(_fmt, i['args']))}) ×{a['times']}")
         if k == "flash":
             return f"agent vay chớp nhoáng {_fmt(a['amount'])}: [" + "; ".join(self.describe(q) for q in a["queue"]) + "]"
+        if k == "callback":
+            call = a["call"]
+            return (f"agent gọi callback qua {call['fn'].to}.{call['fn'].name}"
+                    f"({_fmt(a['amount'])}): [" + "; ".join(self.describe(q) for q in a["queue"]) + "]")
         if k == "swap":
             return f"{a['by']}: amm.swap({a['token']}, {_fmt(a['amount'])})"
         if k == "transfer":
@@ -424,6 +528,21 @@ class Executor:
                             SEL_FLASH + encode(["address", "uint256", "bytes"], [self.agent, ctx.loan, b""]))
             mask = self._view(self.agent, SEL_QUEUE_OK) if ok else 0
             res.cov.add(("flash", tuple(_qkey(q) for q in a["queue"]), ok, mask))
+            ctx.loan = 0
+            res.txs += 2
+        elif k == "callback":
+            ctx.caller = self.agent
+            ctx.loan = ctx.uint(a["amount"])
+            calls = [self._queued(q) for q in a["queue"]]
+            calls = [call for call in calls if call is not None]
+            self._exec(self.agent, self.attacker,
+                       SEL_QUEUE + encode(["(address,bytes,uint256)[]"], [calls]))
+            before = self._view(self.agent, selector("callbacks()"))
+            fn, data, value = self._call_parts(a["call"], "agent")
+            ok = self._as("agent", fn.addr, data, value)
+            after = self._view(self.agent, selector("callbacks()"))
+            queue_ok = self._view(self.agent, SEL_QUEUE_OK)
+            res.cov.add(("callback", fn.addr, fn.name, ok, after > before, queue_ok))
             ctx.loan = 0
             res.txs += 2
         elif k == "swap":
@@ -479,18 +598,36 @@ class Executor:
             return (ctx.names[q["token"]], SEL_TRANSFER + encode(["address", "uint256"], [to, amount]), 0)
         return None
 
-    def run(self, seq, trace=False) -> RunResult:
+    def _availability(self) -> dict[str, bool]:
+        statuses = {}
+        for check in self.w.availability_checks:
+            with boa.env.anchor():
+                statuses[check.name] = self._exec(
+                    check.target, check.sender, check.calldata, check.value
+                )
+        return statuses
+
+    def run(self, seq, trace=False, *, preserve_state=False) -> RunResult:
         w = self.w
         res = RunResult()
         prices = {s: t.price for s, t in w.tokens.items()}
         self.ctx.last, self.prev_fn = {}, {}
-        with boa.env.anchor():
+        self.ctx.loan = 0
+        state_scope = nullcontext() if preserve_state else boa.env.anchor()
+        with state_scope:
+            res.availability_before = self._availability()
             accounts = w.attacker_accounts
             h0 = w.holdings(accounts)
             for a in seq:
                 if trace:
                     res.trace.append(self.describe(a))
                 self.step(a, res)
+            res.availability_after = self._availability()
+            res.availability_failures = sorted(
+                name for name, available in res.availability_before.items()
+                if available and not res.availability_after.get(name, False)
+            )
+            res.o3 = bool(res.availability_failures)
             h1 = w.holdings(accounts)
             res.profit = w.value(h1) - w.value(h0)                  # cả hai theo giá cuối chuỗi
             res.o1 = res.profit > 0 and not res.time_passed
@@ -506,7 +643,7 @@ class Executor:
 
 
 def _caller(a):
-    return a.get("by") or ("agent" if a["k"] in ("reenter", "flash") else None)
+    return a.get("by") or ("agent" if a["k"] in ("reenter", "flash", "callback") else None)
 
 
 def _qkey(q):
@@ -530,6 +667,10 @@ def _fmt(spec) -> str:
         return "b''"
     if kind == "enc":
         return f"abi_encode({spec[1]}, {_fmt(spec[2])})"
+    if kind == "calldata":
+        return f"calldata({spec[1].to}.{spec[1].name})"
+    if kind == "array":
+        return "[" + ", ".join(_fmt(item) for item in spec[1]) + "]"
     if kind == "loan":
         return "<số tiền vay>"
     if kind == "prev":
@@ -550,7 +691,7 @@ class DynamicReport:
     seed: int
     budget: int
     found: bool = False
-    oracle: str = ""                    # "O1" | "O2" | "O1+O2"
+    oracle: str = ""                    # Combination of O1, O2, and O3.
     profit_usd: float = 0.0
     victim_loss_usd: float = 0.0
     sequences: int = 0                  # số chuỗi đã chạy (tới lần tìm ra đầu tiên, hoặc hết ngân sách)
@@ -562,6 +703,8 @@ class DynamicReport:
     trace: list[str] = field(default_factory=list)
     functions: list[str] = field(default_factory=list)   # hàm của contract đích xuất hiện trong chuỗi khai thác
     o1_time_example: list[str] = field(default_factory=list)
+    actions: list[dict] = field(default_factory=list)  # portable minimized action sequence
+    availability_failures: list[str] = field(default_factory=list)
 
     def save(self, path):
         Path(path).parent.mkdir(parents=True, exist_ok=True)
@@ -584,6 +727,12 @@ def _target_functions(seq, target_addr) -> list[str]:
                 if c["fn"].addr == target_addr:
                     out.append(c["fn"].name)
         elif a["k"] == "flash":
+            for q in a["queue"]:
+                visit(q)
+        elif a["k"] == "callback":
+            call = a["call"]
+            if call["fn"].addr == target_addr:
+                out.append(call["fn"].name)
             for q in a["queue"]:
                 visit(q)
     for a in seq:
@@ -622,16 +771,19 @@ def fuzz(world: World, seed: int = 0, budget: int = 2000, file: str = "") -> Dyn
             rep.o1_time_hits += 1
             if not rep.o1_time_example:
                 rep.o1_time_example = ex.run(minimize(ex, seq, lambda x: x.o1_time), trace=True).trace
-        if r.o1 or r.o2:
+        if r.o1 or r.o2 or r.o3:
             def check(x, r=r):                                       # giữ nguyên các oracle đã báo
-                return (x.o1 or not r.o1) and (x.o2 or not r.o2)
+                return (x.o1 or not r.o1) and (x.o2 or not r.o2) and (x.o3 or not r.o3)
             seq = minimize(ex, seq, check)
             final = ex.run(seq, trace=True)
             rep.found = True
-            rep.oracle = "+".join(o for o, hit in (("O1", final.o1), ("O2", final.o2)) if hit) or ("O1" if r.o1 else "O2")
+            rep.oracle = "+".join(o for o, hit in (("O1", final.o1), ("O2", final.o2), ("O3", final.o3)) if hit)
             rep.profit_usd = final.profit / E18
             rep.victim_loss_usd = final.victim_loss / E18
             rep.trace = final.trace
+            rep.availability_failures = final.availability_failures
+            from core.dynamic.action_codec import encode_actions
+            rep.actions = encode_actions(seq, world)
             rep.functions = _target_functions(seq, str(world.target.address))
             break
         new = r.cov - seen
@@ -650,6 +802,6 @@ def fuzz(world: World, seed: int = 0, budget: int = 2000, file: str = "") -> Dyn
 
 
 def baseline_check(world: World) -> RunResult:
-    """Chuỗi rỗng: không oracle nào được báo (kiểm tra harness không tự gây thiệt hại cho nạn nhân)."""
+    """Chạy chuỗi rỗng để ghi baseline O1/O2/O3 và trạng thái availability probes."""
     gen = Generator(world, random.Random(0))
     return Executor(world, gen.ctx).run([])

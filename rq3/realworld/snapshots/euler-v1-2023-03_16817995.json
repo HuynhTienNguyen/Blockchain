@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "case_id": "euler-v1-2023-03",
+  "chain_id": 1,
+  "preincident_block": 16817995,
+  "preincident_block_hash": "0x9218163f892b710003a56169af6f1a109f5f97eda093fedebb84901babb3527d",
+  "block_timestamp": 1678697447,
+  "contracts": {
+    "Euler": "0x27182842E098f60e3D576794A5bFFb0777E025d3",
+    "DAI": "0x6B175474E89094C44Da98b954EedeAC495271d0F",
+    "eDAI": "0xe025E3ca2bE02316033184551D4d3Aa22024D9DC"
+  },
+  "state": {
+    "euler_dai_balance": "8904507348306697267428294",
+    "edai_total_supply": "11406511551319230166187487"
+  }
+}

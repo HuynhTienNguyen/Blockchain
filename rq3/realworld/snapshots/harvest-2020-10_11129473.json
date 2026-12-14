@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "case_id": "harvest-2020-10",
+  "chain_id": 1,
+  "preincident_block": 11129473,
+  "preincident_block_hash": "0xc1a72e991ccaea0d723c1a06cfbff8a1b51b9299d82d039070ddf6a01d58907d",
+  "block_timestamp": 1603680829,
+  "contracts": {
+    "VaultUSDC": "0xf0358e8c3CD5Fa238a29301d0bEa3D63A17bEdBE",
+    "USDC": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+    "USDT": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+    "CurveYPool": "0x45F783CCE6B7FF23B2ab2D70e416cdb7D6055f51"
+  },
+  "state": {
+    "vault_total_supply": "127588335242035",
+    "vault_underlying_with_investment": "125037466425427",
+    "vault_price_per_full_share": "980007",
+    "vault_usdc_balance": "72825240824416",
+    "curve_dai_balance": "12845548004302764332401224",
+    "curve_usdc_balance": "59730435870589",
+    "curve_usdt_balance": "48068621946620",
+    "curve_virtual_price": "1054622819050319207"
+  }
+}

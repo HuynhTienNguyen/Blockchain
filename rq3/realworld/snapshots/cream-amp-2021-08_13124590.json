@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "case_id": "cream-amp-2021-08",
+  "chain_id": 1,
+  "preincident_block": 13124590,
+  "preincident_block_hash": "0x41d2dccbf1514e90a8698ab146e71778d10107611f0b85f9a64bf1c586c19202",
+  "block_timestamp": 1630296203,
+  "contracts": {
+    "crAMP": "0x2Db6c82CE72C8d7D770ba1b5F5Ed0b6E075066d6",
+    "crETH": "0xD06527D5e56A3495252A528C496700637128a54A",
+    "Comptroller": "0x3d5BC3c8d13dcB8bF317092d84783c2697AE9258",
+    "PriceOracle": "0x338eee1f7b89ce6272f302bdc4b952c13b221f1d"
+  },
+  "state": {
+    "crAMP_cash": "480094604933752548996506920",
+    "crAMP_total_borrows": "23726433833519733273711409",
+    "crAMP_total_reserves": "203244325956208614164648",
+    "crAMP_total_supply": "2515641748500199266",
+    "crAMP_exchange_rate": "200194560589387587708315247",
+    "crETH_cash": "0",
+    "crETH_total_borrows": "0",
+    "crETH_exchange_rate": "0",
+    "crAMP_oracle_price": "18511682305690",
+    "crETH_oracle_price": "0"
+  }
+}

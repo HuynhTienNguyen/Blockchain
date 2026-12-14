@@ -1,0 +1,76 @@
+{
+  "schema_version": 2,
+  "protocol_id": "rq3-dvdf-preregistered-v2",
+  "dataset_version": null,
+  "split": "heldout",
+  "sample_ids": [
+    "the_rewarder/Vuln_TheRewarderDistributor.sol",
+    "shards/Vuln_ShardsNFTMarketplace.sol",
+    "climber/Vuln_ClimberTimelock.sol",
+    "curvy_puppet/Vuln_CurvyPuppetLending.sol",
+    "puppet_v3/Vuln_PuppetV3Pool.sol"
+  ],
+  "modes": [
+    "S",
+    "D",
+    "G"
+  ],
+  "dynamic_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "budget_sequences_per_seed": 3000,
+  "max_top_level_actions_per_sequence": 10,
+  "run_timeout_seconds": 600,
+  "replay_fresh_world_attempts": 3,
+  "primary_unit": "sample",
+  "primary_detection": "validated_poc",
+  "stop_on": "first_o1_or_o2_or_o3_candidate_or_budget_or_timeout",
+  "ablation_modes": [],
+  "backend": "titanoboa",
+  "status": "draft_blocked_pending_dataset_and_harness_validation",
+  "logical_sample_ids": [
+    "dvdf/the-rewarder",
+    "dvdf/shards",
+    "dvdf/climber",
+    "dvdf/curvy-puppet",
+    "dvdf/puppet-v3"
+  ],
+  "sample_id_map": {
+    "dvdf/the-rewarder": "the_rewarder/Vuln_TheRewarderDistributor.sol",
+    "dvdf/shards": "shards/Vuln_ShardsNFTMarketplace.sol",
+    "dvdf/climber": "climber/Vuln_ClimberTimelock.sol",
+    "dvdf/curvy-puppet": "curvy_puppet/Vuln_CurvyPuppetLending.sol",
+    "dvdf/puppet-v3": "puppet_v3/Vuln_PuppetV3Pool.sol"
+  },
+  "cohort_selection_ref": "f5da68838dfddffe2106938363d69262c6ebd86f",
+  "cohort_selection_sha256": "863535f6bd149baedec91fab2595552a190590143d92343f9b2c9c70fcd0cb2c",
+  "cohort_manifest_sha256": "41cc3166a85b78faf1c19bb58051321c5bc098f65c474730d8a9eceaa271787e",
+  "ground_truth_sha256": "58684984d776769ee979007c24a11b76b9bfeeefb267d6b90ae2c8a97e27bfb7",
+  "dataset_manifest_sha256": null,
+  "engine_source_tree_sha256": "feea8e780b4124c2ec25a749425e032b30738a3db87ef89586567346bd3b3a71",
+  "engine_commit_ref": "f5da68838dfddffe2106938363d69262c6ebd86f",
+  "environment_lock": {
+    "python_version": "3.12.13",
+    "requirements_lock_sha256": "7d4c1c108f05dc41de5af8d068c5464162fba5658fd53f61ab689f161a84d03e",
+    "solc_sha256": {
+      "0.7.6": "9214e06741c5cb51a61d745697c905f37480c0c8da1d5ac69e3bacda0063dfa5",
+      "0.8.25": "5f2947705f3db7c8e267742038f5c7e43009ba1e63a27a0b6fd4bdb1ccc25a5c",
+      "0.8.28": "76a71001309810aafd0462d9b2f2612bf19b89550c866140edca26e533de06bc"
+    }
+  },
+  "fork_blocks": {
+    "dvdf/curvy-puppet": 20190356,
+    "dvdf/puppet-v3": 15450164
+  },
+  "readiness_gate": [
+    "commit the selection and source snapshot",
+    "integrate the five samples into dataset labels and freeze the validated main manifest",
+    "reproduce clean setup and negative controls including both offline fork states",
+    "freeze the post-integration engine commit and connect the frozen-cohort preflight to the runner"
+  ],
+  "cohort_lock_sha256": "1f870fd4d63afc09a33937a75add320edd03dfa39a512dfb77b9960d98076a68"
+}

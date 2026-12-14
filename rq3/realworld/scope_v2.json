@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "scope_id": "rq3-production-incidents-scope-v2",
+  "supersedes_scope_id": "rq3-production-incidents-scope-v1",
+  "status": "admitted_locked_ready_for_protocol_freeze",
+  "selection_date_local": "2026-12-13",
+  "source_registry": "rq3/realworld/candidate_incidents_v1.json",
+  "primary_unit": "one production incident per protocol",
+  "chain_id": 1,
+  "case_count": 2,
+  "primary_groups": [
+    {
+      "id": "price_oracle_dependency_and_manipulation",
+      "case_id": "harvest-2020-10",
+      "criteria_id": "rw.harvest.curve-vault-pricing.v1"
+    },
+    {
+      "id": "cross_contract_reentrancy",
+      "case_id": "cream-amp-2021-08",
+      "criteria_id": "rw.cream.amp-callback-debt-ordering.v1"
+    }
+  ],
+  "lost_coverage_from_v1": [
+    {
+      "case_id": "beanstalk-2022-04",
+      "primary_group": "governance_manipulation",
+      "reason": "Blocked at Step 2: contracts/interfaces/IBean.sol missing in pinned checkout f5e69b76cd83e8c1c3291bbfe366a4e88a2761d6; bytecode match not achieved."
+    },
+    {
+      "case_id": "euler-v1-2023-03",
+      "primary_group": "incorrect_accounting_or_rounding",
+      "reason": "Blocked at Step 2: compiled bytecode length (18712) differs from deployed mainnet EToken (20012) at pinned revision dfaa7788b17ac7c2a826a3ed242d7181998a778f."
+    }
+  ],
+  "secondary_tags": ["flash_loan_assisted"],
+  "claim_boundary": "Evaluates transfer to two admitted Ethereum mainnet incidents (Harvest Finance 2020-10 and C.R.E.A.M. Finance 2021-08) after source, bytecode, and historical snapshot admission. Does not estimate FPR (no safe controls) or recall for governance/Euler accounting."
+}

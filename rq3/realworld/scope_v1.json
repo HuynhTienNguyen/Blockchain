@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "scope_id": "rq3-production-incidents-scope-v1",
+  "status": "selection_locked_pending_case_admission_and_protocol_freeze",
+  "selection_date_local": "2026-12-13",
+  "source_registry": "rq3/realworld/candidate_incidents_v1.json",
+  "primary_unit": "one production incident per protocol",
+  "chain_id": 1,
+  "case_count": 4,
+  "primary_groups": [
+    {
+      "id": "price_oracle_dependency_and_manipulation",
+      "case_id": "harvest-2020-10",
+      "effect_boundary": "Vault-share valuation causes a measured depositor or vault loss; a price movement alone is insufficient."
+    },
+    {
+      "id": "cross_contract_reentrancy",
+      "case_id": "cream-amp-2021-08",
+      "effect_boundary": "A token callback observes stale lending state and causes measured bad debt or loss; a nested call alone is insufficient."
+    },
+    {
+      "id": "governance_manipulation",
+      "case_id": "beanstalk-2022-04",
+      "effect_boundary": "Temporary voting power changes a governance result and causes unauthorized asset movement; a passed vote alone is insufficient."
+    },
+    {
+      "id": "incorrect_accounting_or_rounding",
+      "case_id": "euler-v1-2023-03",
+      "effect_boundary": "Reserve and health accounting permit an invalid liquidation consequence with measured loss; a liquidation event alone is insufficient."
+    }
+  ],
+  "secondary_tags": ["flash_loan_assisted", "liquidation_logic"],
+  "overlap_rule": "Each case has exactly one primary group and counts once in the overall denominator. Secondary tags describe mechanisms but do not add cases or denominators.",
+  "selection_rules": [
+    "A publicly documented, historical Ethereum mainnet deployment of a production DeFi protocol, not an educational port or design fixture.",
+    "One incident per protocol and one case per selected primary mechanism; no case from the RQ1/RQ2 development set or prior RQ3 DVDF evaluation cohorts.",
+    "A first-party incident account and an identifiable reference transaction exist before source integration.",
+    "The case can be admitted only after deployed bytecode, pinned source revision and hashes, pre-incident state, normal behavior, a sample-specific consequence and a negative control are independently checked.",
+    "Incident reports, reference transactions, expected effects and labels remain evaluator-only; the engine receives ordinary interfaces and state without incident-specific hints."
+  ],
+  "development_overlap_gate": "Before admission, compare source hashes and deployed-code fingerprints with dataset/dev and every prior RQ3 evaluated sample. Reject an exact source/deployment duplicate. A shared broad vulnerability family does not by itself make a case a duplicate.",
+  "public_knowledge_disclosure": "All four incidents are public. Record whether model-based components or developers could have seen their postmortems; do not call the cohort blind or claim discovery of unknown vulnerabilities.",
+  "excluded_as_primary": [
+    {
+      "id": "flash_loan_assisted",
+      "reason": "Funding mechanism shared by several selected incidents; report it as a secondary tag instead of a separate vulnerability denominator."
+    },
+    {
+      "id": "liquidation_logic",
+      "reason": "Covered as an outcome in the Euler case; there is no separate admitted incident for an independent liquidation-group estimate."
+    },
+    {
+      "id": "share_inflation_or_first_depositor",
+      "reason": "No separate production candidate with source, state and effect evidence has been admitted. Euler's historical first-depositor fix is not this incident's primary failure."
+    },
+    {
+      "id": "permissionless_interaction",
+      "reason": "Permissionless access is a precondition in multiple cases, not yet a distinct sample-specific failure criterion in this registry."
+    }
+  ],
+  "admission_policy": "All four selected cases must pass rq3/realworld/check_admission.py before the production protocol is frozen. If one fails, publish a versioned scope revision before any S/D/G result is viewed and report the lost mechanism coverage.",
+  "replacement_policy": "No substitution or relabeling after seeing S/D/G outcomes. Any pre-run change creates a new scope ID and digest while retaining this version.",
+  "reporting_policy": "Use sample-level validated PoC recall for admitted cases. Show every case and mode separately; with one case per primary group, group outcomes are descriptive rather than generalizable rates. Report timeout and tool error separately. No FPR without independently admitted safe controls.",
+  "claim_boundary": "Known public incidents can test transfer to historical production deployments after admission. They do not prove discovery of an unknown live vulnerability, blindness to public training material or population-wide DeFi recall.",
+  "scope_sha256": "45f67c415f3e5ea10a3c083c0b9f92090472e6f0aaf8148647a1a79d70b36916"
+}

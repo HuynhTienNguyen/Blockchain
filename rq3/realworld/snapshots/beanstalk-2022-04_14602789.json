@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "case_id": "beanstalk-2022-04",
+  "chain_id": 1,
+  "preincident_block": 14602789,
+  "preincident_block_hash": "0x4c4cf90a37a7e4ac169c9e18dc5f983eed8b97bd7793ad661241d1738883a9cd",
+  "block_timestamp": 1650198242,
+  "contracts": {
+    "BeanstalkDiamond": "0xC1E088fC1323b20BCBee9bd1B9fC9546db5624C5",
+    "BEAN": "0xDC59ac4FeFa32293A95889Dc396682858d52e5Db"
+  },
+  "state": {
+    "total_roots": "98986326399021298025483473070",
+    "total_stalk": "2167704935279064747",
+    "bean_total_supply": "108155457359439",
+    "diamond_bean_balance": "36084584376516"
+  }
+}

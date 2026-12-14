@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "cohort_id": "rq3-dvdf-preregistered-v2",
+  "registration_status": "selection_and_ground_truth_committed_with_stage2_snapshot_not_runnable",
+  "upstream_revision": "64fddf9f96de2782f8868898d68673acb295119c",
+  "sha256": {
+    "cohort_selection_v2.json": "863535f6bd149baedec91fab2595552a190590143d92343f9b2c9c70fcd0cb2c",
+    "ground_truth_v2.json": "58684984d776769ee979007c24a11b76b9bfeeefb267d6b90ae2c8a97e27bfb7",
+    "upstream_files": {
+      "src/DamnValuableNFT.sol": "1363adf0af0d09cb5b43585767beae579308c7e949d5a525d404b8dad76d85c4",
+      "src/DamnValuableStaking.sol": "642d9d7bc5b33b1f4bc01b230b7c95aa2f054750d88922c848fdc9eb8afd1131",
+      "src/DamnValuableToken.sol": "f1b2334109f6d8f549225100b1f167b0a5a3fe103e7dcc99389e8512c98024eb",
+      "src/climber/ClimberConstants.sol": "5ebf164196616df7400b210c9a874cfe6b2b9309fea9c12a44296235f6418768",
+      "src/climber/ClimberErrors.sol": "04f22f817dbfd22084c861a7dcd5d4e91520aeb9f1468675dff53bd569392b67",
+      "src/climber/ClimberTimelock.sol": "8a8d0a0912d0800085e61fc284b31fc94ced40ad7621745662e4de8d61574beb",
+      "src/climber/ClimberTimelockBase.sol": "2160cc79bcfc79eab8f142673fd4818b05e08848c4728e545f9cf14427cf2a2c",
+      "src/climber/ClimberVault.sol": "966af91ae182ad3832361600b8fc3e537a235d3a3e05c8a1e954b45d2a1e70d8",
+      "src/shards/IShardsNFTMarketplace.sol": "1e01c74a91ee08f33da59a41d24d3487a9d0f6485b54d28ef619f84d2af7fb15",
+      "src/shards/ShardsFeeVault.sol": "86d653643c2f344b84a7da8392674c4662845e64f39c813d2b6e99d66fad1df1",
+      "src/shards/ShardsNFTMarketplace.sol": "43d489466112cc1eeaed42dc21e38d8c77bc7a26e4b9e1d96f1f85572d45fc99",
+      "src/the-rewarder/TheRewarderDistributor.sol": "08f030c3be78a30cab9156fe0403291a25539a2a7ccba79fd899cd8f16b23d39",
+      "test/climber/Climber.t.sol": "2a6bef372d86fe525e7e9f92d3cfc512c7537a92eaf99e23ab89ed8966788fcc",
+      "test/shards/Shards.t.sol": "d9ab8e1b63ad6c47c1cf04e8f0b44a22cc461bc14b96187f4650804914073cf2",
+      "test/the-rewarder/TheRewarder.t.sol": "d2730dc2265b953297b65f9bcfc9d529477b5bfb7da3332ba66bf83cd104198a",
+      "test/the-rewarder/dvt-distribution.json": "0ff20ba7b6c7c98fe15df74f74d60f7b3fcfa4f632b6f9ef14de5b082c6ec11e",
+      "test/the-rewarder/weth-distribution.json": "d20ded74df16a4c63d28d41b15af2a12098296ab84a65f6ccc2497ba95024588",
+      "src/curvy-puppet/CurvyPuppetLending.sol": "659b06ad59e37d530b948a02afe5b7bfd02ad6a2b7d87f630d8c0f69f8c5a81c",
+      "src/curvy-puppet/CurvyPuppetOracle.sol": "399502823d71e5f08bdeab315a9abb2fda9618c1cd1c068f45e81a4434ed015d",
+      "src/curvy-puppet/ICryptoSwapFactory.sol": "7559f2e20d3ec6c75e112d1659dce5b6ec086bf60584140c39cdc584eef3959c",
+      "src/curvy-puppet/ICryptoSwapPool.sol": "b56a3b439ffc732018c915ed6a553d9a5cc8a9e3ed4f129bddd6ae0c87c4736a",
+      "src/curvy-puppet/IStableSwap.sol": "14e05412db61186f80463dc9fa06abd1e6bdcbd4bd421ce705c61d573158ab9a",
+      "src/puppet-v3/INonfungiblePositionManager.sol": "96742cfd5ac62e512cd23a9b3e3b4b4abdf07e4aeb484988315e05a574fc1d84",
+      "src/puppet-v3/PuppetV3Pool.sol": "f357609c981fc3ca0919a13e9317726631068e6664b8381a6c701803218d404c",
+      "test/curvy-puppet/CurvyPuppet.t.sol": "f4a27153ba6cc0fdfaba8f4aa08286e2edd8a5de433eefc7edaf5176aa4fe7d9",
+      "test/puppet-v3/PuppetV3.t.sol": "ffad67f4bcf8ebbd15937636f830042f8c5220ea7b36fe3d3e7dcfc635231409"
+    }
+  },
+  "pending_before_evaluation": [
+    "Commit this selection and lock snapshot before any evaluation and record that commit as the cohort selection reference.",
+    "Integrate the selected challenges and prove setup and negative-control reproducibility.",
+    "Reproduce pinned mainnet-fork state for Curvy Puppet and Puppet V3 offline; if either cannot be reproduced, record a versioned cohort revision and coverage gap before evaluation.",
+    "Update the dataset manifest with the final sample IDs and compute its new digest.",
+    "Freeze the exact compiler, external dependencies, and environment lock.",
+    "Create a new evaluation protocol referencing these selection and ground-truth digests."
+  ],
+  "stage2": {
+    "status": "source_and_tool_baseline_locked_main_dataset_pending",
+    "source_manifest_sha256": "41cc3166a85b78faf1c19bb58051321c5bc098f65c474730d8a9eceaa271787e",
+    "environment_lock_sha256": "453d859f3833c35b042c4a44c314ff3715cb8529851ae8c7f790a74ec7e2cbf7",
+    "engine_source_lock_sha256": "d5da7d0bb1af5c284fac45b169a66f688e2e7837814acd8fa3a962112cc0b668",
+    "selection_snapshot_commit": "f5da68838dfddffe2106938363d69262c6ebd86f"
+  },
+  "local_artifact_hash_mode": "SHA-256 after CRLF to LF normalization; upstream_files retain raw upstream SHA-256"
+}

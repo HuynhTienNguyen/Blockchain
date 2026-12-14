@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "action_schema_version": 1,
+  "sample_id": "liquidation/Vuln_LendingPool.vy",
+  "dataset_version": "rq3-extended-v2",
+  "engine_version": "v2-extended",
+  "mode": "D",
+  "seed": 2,
+  "setup_id": "liquidation/Vuln_LendingPool.vy",
+  "actions": [
+    {
+      "k": "call",
+      "by": "agent",
+      "fn": {
+        "$fn": {
+          "contract": "target",
+          "signature": "liquidate(address,uint256)"
+        }
+      },
+      "args": [
+        {
+          "$tuple": [
+            "a",
+            "victim"
+          ]
+        },
+        {
+          "$view": [
+            "target",
+            {
+              "$bytes": "9b6c56ec"
+            },
+            "victim"
+          ]
+        }
+      ],
+      "value": {
+        "$tuple": [
+          "c",
+          {
+            "$int": "0"
+          }
+        ]
+      }
+    }
+  ],
+  "oracle_claim": {
+    "oracle": "O1",
+    "profit_usd": 18000.0,
+    "victim_loss_usd": 0.0,
+    "functions": [
+      "liquidate"
+    ]
+  },
+  "expected_effect": {
+    "o1": true,
+    "o2": false
+  },
+  "trace": [
+    "agent: target.liquidate(victim, view:9b6c56ec(victim))"
+  ],
+  "artifact_hash": "00036d8f4210d9e07168202c12861f5fe0ec497daece1cf9f3e2b4af41f7d428"
+}

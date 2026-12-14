@@ -115,6 +115,21 @@ def _compile_solidity(path: Path, contract_name: str | None) -> Artifact:
     source = path.read_text(encoding="utf-8")
     m = _PRAGMA.search(source)
     binary, version = solc_binary(m.group(1).strip() if m else None)
+    settings = {
+        "outputSelection": {"*": {"*": ["abi", "evm.bytecode.object"], "": ["ast"]}},
+    }
+    vendor_root = ROOT / "rq3" / "dataset" / "vendor"
+    if vendor_root.is_dir():
+        settings["remappings"] = [
+            "@openzeppelin/contracts/=rq3/dataset/vendor/openzeppelin-contracts/contracts/",
+            "@openzeppelin/contracts-upgradeable/=rq3/dataset/vendor/openzeppelin-contracts-upgradeable/contracts/",
+            "solady/=rq3/dataset/vendor/solady/src/",
+            "solmate/=rq3/dataset/vendor/solmate/src/",
+            "permit2/=rq3/dataset/vendor/permit2/src/",
+            "@uniswap/v3-core/=rq3/dataset/vendor/v3-core/",
+            "@uniswap/v3-periphery/=rq3/dataset/vendor/v3-periphery/",
+            "forge-std/=rq3/dataset/vendor/forge-std/src/",
+        ]
 
     # Tên đơn vị nguồn = đường dẫn tương đối tới gốc repo, để `import "../../common/IERC20.sol"`
     # được solc tự đọc từ đĩa (base_path = gốc repo).
@@ -127,9 +142,7 @@ def _compile_solidity(path: Path, contract_name: str | None) -> Artifact:
         {
             "language": "Solidity",
             "sources": {unit: {"content": source}},
-            "settings": {
-                "outputSelection": {"*": {"*": ["abi", "evm.bytecode.object"], "": ["ast"]}},
-            },
+            "settings": settings,
         },
         base_path=str(base),
         allow_paths=[str(base)],

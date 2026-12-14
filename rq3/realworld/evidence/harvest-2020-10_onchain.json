@@ -1,0 +1,21 @@
+{
+  "case_id": "harvest-2020-10",
+  "reference_transaction": "0x35f8d2f572fceaac9288e5d462117850ef2694786992a8c3f6d02612277b0877",
+  "tx_block": 11129474,
+  "preincident_block": 11129473,
+  "preincident_block_hash": "0xc1a72e991ccaea0d723c1a06cfbff8a1b51b9299d82d039070ddf6a01d58907d",
+  "contracts": [
+    {
+      "label": "VaultUSDC",
+      "address": "0xf0358e8c3CD5Fa238a29301d0bEa3D63A17bEdBE",
+      "code_bytes_len": 1017,
+      "runtime_bytecode_sha256": "ef47d6433bcb6d430eecfe8b900af7fab0aaeceb2c3a5ec1c307a4f499e62dff"
+    },
+    {
+      "label": "VaultUSDT",
+      "address": "0x053c80eA73Dc6941F518a68E2FC52Ac45BDE7c9C",
+      "code_bytes_len": 1017,
+      "runtime_bytecode_sha256": "ef47d6433bcb6d430eecfe8b900af7fab0aaeceb2c3a5ec1c307a4f499e62dff"
+    }
+  ]
+}

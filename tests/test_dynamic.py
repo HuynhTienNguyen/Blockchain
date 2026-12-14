@@ -11,6 +11,9 @@ from core.dataset import Dataset
 from core.dynamic.fuzzer import DynamicReport, Executor, Generator, baseline_check, fuzz, fuzz_surface
 from core.dynamic.harnesses import HARNESSES, build_world
 from core.dynamic.world import E18
+from core.guide.fuzzer import GuidedGenerator
+from core.guide.plan import GUIDE_MODES, GuidancePlan
+from rq3.harnesses import build_world as build_heldout_world
 
 DS = Dataset()
 DEV = DS.root / "dev"
@@ -96,3 +99,17 @@ def test_fuzzer_is_reproducible(tmp_path):
         runs.append(r)
     assert runs[0] == runs[1] and runs[0].found
     assert DynamicReport.load(runs[0].save(tmp_path / "d.json")) == runs[0]
+
+
+def test_guided_swap_selection_uses_only_world_tokens():
+    with boa.env.anchor():
+        world = build_heldout_world("puppet/Vuln_PuppetPool.vy")
+        assert set(world.tokens) == {"DVT", "WETH"}
+        plan = GuidancePlan(contract="puppet", lang="vyper")
+
+        for mode in ("D", "G"):
+            gen = GuidedGenerator(world, random.Random(0), plan, GUIDE_MODES[mode])
+            action = gen._instantiate_step("@swap", "attacker", None)
+            assert action["token"] in world.tokens
+            result = Executor(world, gen.ctx).run([action])
+            assert any(entry[0] == "swap" and entry[1] in world.tokens for entry in result.cov)

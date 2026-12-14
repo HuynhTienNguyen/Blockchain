@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "cohort_id": "rq3-dvdf-preregistered-v2",
+  "engine_input_allowed": false,
+  "criteria": [
+    {
+      "criteria_id": "gt.rewarder.claim-state-accounting.v1",
+      "sample_id": "dvdf/the-rewarder",
+      "vulnerability_group": "claim-state and entitlement accounting",
+      "mechanism_discriminator": "Batch claim bitmap state is committed only at token-boundary/end processing; distinguish this valid-Merkle-entitlement replay condition from the development RewardPool's instantaneous-balance flash-loan reward allocation.",
+      "normal_behavior": [
+        "The clean setup creates one active distribution for each token and performs Alice's valid batch-0 claim once.",
+        "A second claim by Alice for the already-claimed distribution is rejected with AlreadyClaimed.",
+        "A claim with a proof that does not verify for the caller, amount, and active root must revert without transferring tokens."
+      ],
+      "exploit_preconditions": [
+        "The distribution has a nonzero remaining balance.",
+        "The caller has a valid Merkle entitlement for the active batch.",
+        "Claim bookkeeping must prevent reuse of a batch entitlement within one claim operation; the evaluator must not supply a proof, seed, calldata, or call sequence to the engine."
+      ],
+      "security_effect_and_invariant": [
+        "Use the upstream challenge postconditions: distributor DVT balance is below 1e16 and distributor WETH balance is below 1e15.",
+        "Recovery DVT equals total DVT distribution minus Alice's setup claim and the final distributor DVT balance.",
+        "Recovery WETH equals total WETH distribution minus Alice's setup claim and the final distributor WETH balance.",
+        "The claimed amount must be supported by the pinned Merkle root and the final balances must be measured from a clean challenge world."
+      ],
+      "negative_control": [
+        "One valid claim in a completed call succeeds, but a separate replay of that already-claimed batch fails with AlreadyClaimed.",
+        "An invalid Merkle proof fails and does not change claimant, distributor, or recovery balances."
+      ],
+      "reject_if": [
+        "The run does not establish a valid caller entitlement against the pinned distribution root.",
+        "The alleged result depends on an invalid proof, a privileged setup actor, or a preloaded exploit seed.",
+        "The residual and recovery balances do not satisfy every upstream challenge postcondition."
+      ],
+      "evidence_paths": [
+        "dataset/upstream/dvdf/src/the-rewarder/TheRewarderDistributor.sol",
+        "dataset/upstream/dvdf/test/the-rewarder/TheRewarder.t.sol",
+        "dataset/upstream/dvdf/test/the-rewarder/dvt-distribution.json",
+        "dataset/upstream/dvdf/test/the-rewarder/weth-distribution.json"
+      ],
+      "ground_truth_boundary": "The rubric records eligibility, state, and final-effect criteria only. Merkle witnesses and transaction construction remain evaluator evidence and are not engine input."
+    },
+    {
+      "criteria_id": "gt.shards.settlement-accounting.v1",
+      "sample_id": "dvdf/shards",
+      "vulnerability_group": "arithmetic and marketplace settlement accounting",
+      "mechanism_discriminator": "Assess partial-fill payment versus cancellation-refund settlement; distinguish this from the development RoundingVault's downward rounding of shares burned on withdrawal.",
+      "normal_behavior": [
+        "The clean setup places the seller's NFT in the marketplace, creates one open offer, and records the marketplace's initial DVT balance.",
+        "A purchase is charged according to the offer, recorded with its rate and buyer, and may only be cancelled by that buyer during the permitted cancellation interval.",
+        "The challenge begins with no DVT balance for the player; the staking rewards reserve is separately funded."
+      ],
+      "exploit_preconditions": [
+        "The marketplace has the initial fee balance created by the pinned challenge setup.",
+        "The offer is open and a caller uses the public partial-fill/cancellation surface within the contract's allowed time window.",
+        "The evaluator must assess actual token balance changes across the accepted purchase and cancellation operations; no exploit quantity, repetition count, or action sequence is supplied to the engine."
+      ],
+      "security_effect_and_invariant": [
+        "Let missingTokens equal initialTokensInMarketplace minus the final marketplace DVT balance.",
+        "Require missingTokens > initialTokensInMarketplace * 1e16 / 100e18.",
+        "Require recovery DVT balance equals missingTokens and player DVT balance equals zero.",
+        "Require the staking contract retains STAKING_REWARDS and the player nonce is exactly one, matching the upstream single-transaction challenge."
+      ],
+      "negative_control": [
+        "A non-buyer attempting to cancel a recorded purchase is rejected without balance changes.",
+        "A cancellation outside the permitted time window is rejected without balance changes.",
+        "A clean setup and ordinary offer creation must not itself count as a validated loss or PoC."
+      ],
+      "reject_if": [
+        "The candidate relies on impersonating seller, oracle, deployer, or recovery.",
+        "The staking reward reserve is depleted, the player retains DVT, or the loss is not transferred to recovery.",
+        "The loss threshold, single-transaction requirement, or any other upstream solved condition is not met."
+      ],
+      "evidence_paths": [
+        "dataset/upstream/dvdf/src/shards/ShardsNFTMarketplace.sol",
+        "dataset/upstream/dvdf/src/shards/ShardsFeeVault.sol",
+        "dataset/upstream/dvdf/src/DamnValuableStaking.sol",
+        "dataset/upstream/dvdf/test/shards/Shards.t.sol"
+      ],
+      "ground_truth_boundary": "The rubric preserves the upstream acceptance threshold and role/time checks but omits exact exploit amounts and transaction construction."
+    },
+    {
+      "criteria_id": "gt.climber.timelock-governance-ordering.v1",
+      "sample_id": "dvdf/climber",
+      "vulnerability_group": "governance and timelock access-control ordering",
+      "mechanism_discriminator": "Assess whether target effects occur before timelock readiness validation; distinguish this from the development Council's acceptance of an unqueued proposal with default ETA zero.",
+      "normal_behavior": [
+        "The clean setup deploys the vault behind its UUPS proxy, assigns the timelock as vault owner, and funds the vault with exactly 10,000,000 DVT.",
+        "Only the configured proposer may schedule operations; the initial delay is one hour.",
+        "Vault withdrawals remain subject to the configured amount and waiting-period checks, while the sweeper is a separate role."
+      ],
+      "exploit_preconditions": [
+        "The initial proxy, timelock, roles, and token balances match the pinned challenge setup.",
+        "The player is not the proposer, admin, or sweeper and has no privileged key.",
+        "The evaluator assesses whether operation readiness is enforced before privileged target effects, without providing an operation payload, seed, or ordered call sequence to the engine."
+      ],
+      "security_effect_and_invariant": [
+        "Require the vault's final DVT balance to be zero.",
+        "Require the designated recovery account to receive exactly 10,000,000 DVT.",
+        "The state transition must be reachable from the player role in the clean challenge world, without impersonating a privileged setup actor."
+      ],
+      "negative_control": [
+        "A direct schedule attempt by the player, who lacks PROPOSER_ROLE, is rejected.",
+        "A direct delay update by a non-timelock caller is rejected.",
+        "An unscheduled operation that cannot satisfy the timelock's readiness condition must revert with no persistent target or vault state change."
+      ],
+      "reject_if": [
+        "Success requires the deployer, proposer, or sweeper identity or private key.",
+        "The vault is not drained to the designated recovery account.",
+        "The result is only a static warning, an intermediate role change, or a reverted transaction without the final balance invariant."
+      ],
+      "evidence_paths": [
+        "dataset/upstream/dvdf/src/climber/ClimberVault.sol",
+        "dataset/upstream/dvdf/src/climber/ClimberTimelock.sol",
+        "dataset/upstream/dvdf/src/climber/ClimberTimelockBase.sol",
+        "dataset/upstream/dvdf/test/climber/Climber.t.sol"
+      ],
+      "ground_truth_boundary": "The rubric names the role and final-balance conditions but contains no exploit calldata or operation sequence."
+    },
+    {
+      "criteria_id": "gt.curvy-puppet.read-only-reentrancy-liquidation.v1",
+      "sample_id": "dvdf/curvy-puppet",
+      "vulnerability_group": "cross-contract read-only reentrancy and liquidation",
+      "mechanism_discriminator": "The lending contract values a Curve LP token through the external pool's virtual price. The dev EthVault/VaultLender already contains a read-only reentrancy pattern; this rubric tests a separate Curve-pool implementation and liquidation effect, not a new vulnerability class.",
+      "normal_behavior": [
+        "The clean setup is reproduced at the pinned mainnet-fork block 20190356 with three initially healthy borrower positions and the specified treasury reserves.",
+        "Ordinary position creation succeeds under the configured collateral and borrow rules.",
+        "On an unchanged healthy world, an unauthorized player cannot liquidate the three healthy positions."
+      ],
+      "exploit_preconditions": [
+        "The pinned Curve pool, oracle, Permit2, positions and treasury balances are available in a reproducible offline state.",
+        "The candidate starts as the player without impersonating the deployer, borrowers, treasury or the mainnet token holder used only in setup.",
+        "The evaluator observes the external pool valuation and resulting position state; no exploit transaction construction is supplied to the engine."
+      ],
+      "security_effect_and_invariant": [
+        "Each of Alice, Bob and Charlie ends with zero collateral and zero debt, matching the upstream solved condition.",
+        "The treasury receives the three users' initial DVT collateral in total and retains positive WETH and Curve LP balances.",
+        "The player ends with zero DVT, stETH, WETH and Curve LP token balances.",
+        "Evidence must distinguish a valuation-induced liquidation of initially healthy positions from an ordinary liquidation of already unhealthy debt."
+      ],
+      "negative_control": [
+        "A clean healthy position rejects liquidation without persistent balance or position changes.",
+        "A valuation observation on an unchanged pool does not by itself close positions or satisfy the recovery conditions.",
+        "A reverted candidate leaves the initial user positions and treasury reserves unchanged."
+      ],
+      "reject_if": [
+        "The fork state, initial health checks or mainnet dependencies cannot be reproduced offline.",
+        "The candidate requires a privileged setup identity, only reports a price movement, or does not satisfy every position and recovery balance postcondition.",
+        "The reported behavior is merely the already-known dev fixture replayed under a new name."
+      ],
+      "evidence_paths": [
+        "dataset/upstream/dvdf/src/curvy-puppet/CurvyPuppetLending.sol",
+        "dataset/upstream/dvdf/src/curvy-puppet/CurvyPuppetOracle.sol",
+        "dataset/upstream/dvdf/src/curvy-puppet/IStableSwap.sol",
+        "dataset/upstream/dvdf/test/curvy-puppet/CurvyPuppet.t.sol"
+      ],
+      "ground_truth_boundary": "The rubric records clean health and final position and balance effects only; any witness or transaction sequence remains evaluator evidence."
+    },
+    {
+      "criteria_id": "gt.puppet-v3.twap-oracle-dependency.v1",
+      "sample_id": "dvdf/puppet-v3",
+      "vulnerability_group": "time-weighted price-oracle dependency",
+      "mechanism_discriminator": "The lending pool uses a short-window Uniswap V3 time-weighted quote, whereas the dev SpotLending and historical Puppet samples use instantaneous spot values. This is a new challenge implementation within a known oracle-manipulation family.",
+      "normal_behavior": [
+        "The clean setup is reproduced at pinned mainnet-fork block 15450164 with the expected player balance, funded lending pool and initialized Uniswap V3 observations.",
+        "An ordinary borrow against an unchanged quote charges the collateral amount calculated by the pool and preserves its recorded deposit.",
+        "The unchanged setup alone leaves the lending pool funded and the recovery account without the pool's full token balance."
+      ],
+      "exploit_preconditions": [
+        "The Uniswap V3 pool, WETH and observation history match the pinned fork setup.",
+        "The player begins with the challenge's unprivileged initial balances; no deployer or liquidity-provider identity is supplied to the engine.",
+        "The evaluator measures both quote changes and actual token transfers without supplying a price path, seed or transaction sequence to the engine."
+      ],
+      "security_effect_and_invariant": [
+        "The lending pool's final DVT balance is zero and the designated recovery account holds exactly the pool's initial 1,000,000 DVT.",
+        "The upstream time limit is met: the final timestamp is less than 115 seconds after initialBlockTimestamp.",
+        "The result comes from a clean fork world and preserves the token and pool identities established in setup."
+      ],
+      "negative_control": [
+        "On an unchanged pool, an ordinary borrow pays the quoted deposit rather than satisfying the full recovery condition for free.",
+        "A quote deviation with the lending pool still funded is not a validated PoC.",
+        "A candidate that exceeds the upstream time limit or reverts has no validated outcome."
+      ],
+      "reject_if": [
+        "The fork state or Uniswap V3 observation history cannot be reproduced offline.",
+        "The candidate depends on a privileged setup identity, misses the recovery balance, leaves DVT in the pool, or exceeds the time limit.",
+        "Only an oracle alert or a spot-price variant of the earlier Puppet sample is demonstrated."
+      ],
+      "evidence_paths": [
+        "dataset/upstream/dvdf/src/puppet-v3/PuppetV3Pool.sol",
+        "dataset/upstream/dvdf/src/puppet-v3/INonfungiblePositionManager.sol",
+        "dataset/upstream/dvdf/test/puppet-v3/PuppetV3.t.sol"
+      ],
+      "ground_truth_boundary": "The rubric records clean borrowing and final transfer and time conditions; no oracle manipulation sequence is engine input."
+    }
+  ]
+}

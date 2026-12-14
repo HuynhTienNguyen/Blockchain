@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "protocol_id": "rq3-heldout-v1",
+  "dataset_version": "961130b4b17c",
+  "split": "heldout",
+  "sample_ids": [
+    "freerider/Vuln_Marketplace.sol",
+    "puppet/Vuln_PuppetPool.vy",
+    "selfie/Vuln_SimpleGovernance.vy",
+    "sideentrance/Vuln_SideEntrancePool.sol",
+    "truster/Vuln_TrusterPool.sol",
+    "unstoppable/Vuln_UnstoppableVault.vy"
+  ],
+  "modes": ["S", "D", "G"],
+  "dynamic_seeds": [0, 1, 2, 3, 4],
+  "budget_sequences_per_seed": 3000,
+  "max_top_level_actions_per_sequence": 10,
+  "run_timeout_seconds": 600,
+  "replay_fresh_world_attempts": 3,
+  "primary_unit": "sample",
+  "primary_detection": "validated_poc",
+  "stop_on": "first_o1_or_o2_candidate_or_budget_or_timeout",
+  "ablation_modes": [],
+  "backend": "titanoboa"
+}

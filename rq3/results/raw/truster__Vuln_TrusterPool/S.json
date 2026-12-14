@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "protocol_id": "rq3-heldout-v1",
+  "sample_id": "truster/Vuln_TrusterPool.sol",
+  "dataset_version": "961130b4b17c",
+  "engine_version": "be4e8d3958f20994b5c86faf09b192d475799cf2",
+  "mode": "S",
+  "seed": null,
+  "budget_sequences": null,
+  "is_mock": false,
+  "status": "found",
+  "findings": [
+    {
+      "detector": "unprotected_payout",
+      "rq1_class": "lap_ghep",
+      "function": "flashLoan",
+      "line": 18,
+      "message": "ai cũng gọi được: chuyển token cho 'borrower' với số lượng 'amount' lấy từ calldata",
+      "confidence": "medium",
+      "hints": {
+        "entrypoint": "flashLoan",
+        "seed_actions": [
+          "flash_loan",
+          "direct_call"
+        ]
+      }
+    }
+  ],
+  "evidence": null,
+  "cost": {
+    "setup_seconds": 0.0,
+    "static_seconds": 0.376,
+    "dynamic_seconds": 0.0,
+    "total_seconds": 0.376,
+    "sequences_executed": 0,
+    "transactions_executed": 0
+  },
+  "error": null
+}

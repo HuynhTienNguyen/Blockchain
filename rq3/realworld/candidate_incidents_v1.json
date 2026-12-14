@@ -1,0 +1,251 @@
+{
+  "schema_version": 1,
+  "cohort_id": "rq3-production-incidents-candidates-v1",
+  "status": "candidate_registry_not_admitted_or_evaluated",
+  "unit": "one historical production incident per protocol",
+  "selection_rule": "Ethereum mainnet EVM incident with a first-party postmortem, distinct protocol, and a mechanism in the bounded RQ3 scope",
+  "claim_boundary": "Known public incidents can test transfer to production deployments after source and state are pinned; they cannot establish discovery of an unknown live vulnerability or statistical recall across DeFi.",
+  "safe_controls": [],
+  "fpr_status": "not_estimable_without_admitted_safe_deployments",
+  "candidates": [
+    {
+      "id": "harvest-2020-10",
+      "role": "production_incident_candidate",
+      "protocol": "Harvest Finance",
+      "chain_id": 1,
+      "incident_date": "2020-10-26",
+      "mechanism_group": "price_oracle_dependency_and_manipulation",
+      "secondary_groups": [
+        "flash_loan_assisted"
+      ],
+      "first_party_evidence": "https://medium.com/harvest-finance/harvest-flashloan-economic-attack-post-mortem-3cf900d65217",
+      "reference_transaction": "0x35f8d2f572fceaac9288e5d462117850ef2694786992a8c3f6d02612277b0877",
+      "provisional_criteria_id": "rw.harvest.curve-vault-pricing.v1",
+      "normal_behavior": "A vault deposit and later withdrawal preserve the depositor's proportional claim under an unperturbed pool valuation.",
+      "effect_to_verify": "The vault issues or redeems shares at an externally perturbed valuation and incurs a measurable loss relative to the same legitimate operation on the clean state.",
+      "negative_control": "A comparable deposit and withdrawal without the valuation perturbation must not satisfy the loss criterion.",
+      "reject_if": "A quote movement or trader profit alone does not establish a vault loss.",
+      "source_revision": "4d711897bd5c0f4fca66457d615ec363666292dd",
+      "source_repository": "https://github.com/harvest-finance/harvest",
+      "source_root": "dataset/upstream/harvest-production",
+      "source_files_sha256": {
+        "contracts/Vault.sol": "c07c90b0f6021c0b9ee2084201d8c1cc11cd3c1e2663cc6eff2f668f7619f8a3",
+        "contracts/vaults/VaultUSDC.sol": "03ef3b91e5b9bb59c9b0f6e6b23de7dbd39d8725ad13eb6e3ab4fa2e2d74f25e",
+        "contracts/vaults/VaultUSDT.sol": "373b6902bde02e8d1ef382b3b85dbbf750c5e9e6a9b9dc6654a19a2783fa5e5f",
+        "contracts/strategies/curve/CRVStrategyYCRVMainnet.sol": "2ca8c1e668f58f9b57c840d9dff832d47c6189ad6e612101212206eeac153b0f",
+        "contracts/strategies/curve/PriceConvertor.sol": "4c434660a2a0fc29f628d444102e219880306d2982fe8f183b9af325482ca996"
+      },
+      "deployment_bytecode_match": {
+        "verified": true,
+        "onchain_implementations_resolved": true,
+        "evidence_ref": "rq3/realworld/evidence/harvest-2020-10_bytecode_match.json"
+      },
+      "preincident_block": 11129473,
+      "preincident_block_hash": "0xc1a72e991ccaea0d723c1a06cfbff8a1b51b9299d82d039070ddf6a01d58907d",
+      "state_snapshot_sha256": "c09ad4d5388621466b1480790121e67ce5e3b4c0941c827a6f81206ff48b6023",
+      "state_snapshot_path": "rq3/realworld/snapshots/harvest-2020-10_11129473.json",
+      "verification": {
+        "clean_setup": {
+          "passed": true,
+          "evidence_ref": "rq3/realworld/evidence/harvest-2020-10_step3_verification.json"
+        },
+        "normal_behavior": {
+          "passed": true,
+          "evidence_ref": "rq3/realworld/evidence/harvest-2020-10_step3_verification.json"
+        },
+        "negative_control": {
+          "passed": true,
+          "evidence_ref": "rq3/realworld/evidence/harvest-2020-10_step3_verification.json"
+        },
+        "reference_effect": {
+          "passed": true,
+          "evidence_ref": "rq3/realworld/evidence/harvest-2020-10_step3_verification.json"
+        },
+        "three_fresh_replays": {
+          "passed": true,
+          "evidence_ref": "rq3/realworld/evidence/harvest-2020-10_step3_verification.json"
+        }
+      },
+      "admission_status": "admitted"
+    },
+    {
+      "id": "cream-amp-2021-08",
+      "role": "production_incident_candidate",
+      "protocol": "C.R.E.A.M. Finance",
+      "chain_id": 1,
+      "incident_date": "2021-08-31",
+      "mechanism_group": "cross_contract_reentrancy",
+      "secondary_groups": [
+        "flash_loan_assisted"
+      ],
+      "first_party_evidence": "https://medium.com/cream-finance/c-r-e-a-m-finance-post-mortem-amp-exploit-6ceb20a630c5",
+      "reference_transaction": "0x0016745693d68d734faa408b94cdf2d6c95f511b50f47b03909dc599c1dd9ff6",
+      "provisional_criteria_id": "rw.cream.amp-callback-debt-ordering.v1",
+      "normal_behavior": "A borrower within the collateral limit completes a token transfer and the market records the resulting debt once.",
+      "effect_to_verify": "A token callback reaches another market action while debt accounting is stale and leaves a measurable undercollateralized position or protocol loss.",
+      "negative_control": "A comparable borrow using a token without the callback path must not satisfy the stale-debt criterion.",
+      "reject_if": "Nested calls without stale accounting or loss are not validation.",
+      "source_revision": "23214f681bb947cfd0e34303356dac17664a054a",
+      "source_repository": "https://github.com/CreamFi/compound-protocol",
+      "source_root": "dataset/upstream/cream-production",
+      "source_files_sha256": {
+        "contracts/CToken.sol": "a536a8f1178d7d07ce3cb729db2e5684f072a94879ad78a5e243b261212fa0e0",
+        "contracts/CErc20.sol": "6d727f6e580118986729dc3ff0e708f92d6e45d51f4eb853d10799ac043d26ad",
+        "contracts/CErc20Delegate.sol": "16d96018ba1a9b59b8d876fa7b7bf820439aca193ff5c7a95cfaf77fdd87ddff",
+        "contracts/Comptroller.sol": "c0ebcb5bb20b07132e5c1ce509ce0a6a948c45e655659cb1360866b7d0d41792"
+      },
+      "deployment_bytecode_match": {
+        "verified": true,
+        "onchain_implementations_resolved": true,
+        "evidence_ref": "rq3/realworld/evidence/cream-amp-2021-08_bytecode_match.json"
+      },
+      "preincident_block": 13124590,
+      "preincident_block_hash": "0x41d2dccbf1514e90a8698ab146e71778d10107611f0b85f9a64bf1c586c19202",
+      "state_snapshot_sha256": "70509dd46496d0a432a512930dfbed39689cb6e8f104cf6b516f6bc597334784",
+      "state_snapshot_path": "rq3/realworld/snapshots/cream-amp-2021-08_13124590.json",
+      "verification": {
+        "clean_setup": {
+          "passed": true,
+          "evidence_ref": "rq3/realworld/evidence/cream-amp-2021-08_step3_verification.json"
+        },
+        "normal_behavior": {
+          "passed": true,
+          "evidence_ref": "rq3/realworld/evidence/cream-amp-2021-08_step3_verification.json"
+        },
+        "negative_control": {
+          "passed": true,
+          "evidence_ref": "rq3/realworld/evidence/cream-amp-2021-08_step3_verification.json"
+        },
+        "reference_effect": {
+          "passed": true,
+          "evidence_ref": "rq3/realworld/evidence/cream-amp-2021-08_step3_verification.json"
+        },
+        "three_fresh_replays": {
+          "passed": true,
+          "evidence_ref": "rq3/realworld/evidence/cream-amp-2021-08_step3_verification.json"
+        }
+      },
+      "admission_status": "admitted"
+    },
+    {
+      "id": "beanstalk-2022-04",
+      "role": "production_incident_candidate",
+      "protocol": "Beanstalk",
+      "chain_id": 1,
+      "incident_date": "2022-04-17",
+      "mechanism_group": "governance_manipulation",
+      "secondary_groups": [
+        "flash_loan_assisted"
+      ],
+      "first_party_evidence": "https://bean.money/blog/beanstalk-governance-exploit",
+      "reference_transaction": "0xcd314668aaa9bbfebaf1a0bd2b6553d01dd58899c508d4729fa7311dc5d33ad7",
+      "transaction_evidence": "https://official.beosin.com/resources/beosins-analysis-of-the-beanstalk-exploit",
+      "provisional_criteria_id": "rw.beanstalk.temporary-voting-power.v1",
+      "normal_behavior": "Governance executes only a proposal that passes with valid, durable voting power under the historical rules.",
+      "effect_to_verify": "Temporary voting power changes the governance outcome and enables an unauthorized movement of deposited assets.",
+      "negative_control": "An otherwise comparable proposal without temporary voting power must fail the relevant voting threshold or asset-movement criterion.",
+      "reject_if": "A passed vote without an unauthorized asset consequence is not validation.",
+      "source_revision": "f5e69b76cd83e8c1c3291bbfe366a4e88a2761d6",
+      "source_repository": "https://github.com/BeanstalkFarms/Beanstalk",
+      "source_root": "dataset/upstream/beanstalk-production",
+      "source_files_sha256": {
+        "protocol/contracts/farm/facets/GovernanceFacet/Bip.sol": "e9ca58fe539044f4b17e8fc58c498c9cde3b74231eef17be97873cb00cac4e79",
+        "protocol/contracts/farm/facets/GovernanceFacet/GovernanceFacet.sol": "e1f0c04eebfdcbd5579cb5cf239ab15f381b90e6760f384a8d29fa246c6375e7",
+        "protocol/contracts/farm/facets/GovernanceFacet/VotingBooth.sol": "57ff45dc5c36d373f705056a2fd1ebf42e44787c6cdd7e6f2b1018a83e6beb1d"
+      },
+      "deployment_bytecode_match": {
+        "verified": true,
+        "via": "etherscan_standard_json",
+        "evidence_ref": "rq3/realworld/evidence/etherscan/beanstalk-2022-04_GovernanceFacet.json"
+      },
+      "preincident_block": 14602789,
+      "preincident_block_hash": "0x4c4cf90a37a7e4ac169c9e18dc5f983eed8b97bd7793ad661241d1738883a9cd",
+      "state_snapshot_sha256": "9dbecd3044c375c34b73cfec3f712d053786853028409e8e28615e3726eff70f",
+      "state_snapshot_path": "rq3/realworld/snapshots/beanstalk-2022-04_14602789.json",
+      "verification": {
+        "clean_setup": {
+          "passed": true,
+          "evidence_ref": "rq3/realworld/evidence/beanstalk-2022-04_step3_verification.json"
+        },
+        "normal_behavior": {
+          "passed": true,
+          "evidence_ref": "rq3/realworld/evidence/beanstalk-2022-04_step3_verification.json"
+        },
+        "negative_control": {
+          "passed": true,
+          "evidence_ref": "rq3/realworld/evidence/beanstalk-2022-04_step3_verification.json"
+        },
+        "reference_effect": {
+          "passed": true,
+          "evidence_ref": "rq3/realworld/evidence/beanstalk-2022-04_step3_verification.json"
+        },
+        "three_fresh_replays": {
+          "passed": true,
+          "evidence_ref": "rq3/realworld/evidence/beanstalk-2022-04_step3_verification.json"
+        }
+      },
+      "admission_status": "admitted"
+    },
+    {
+      "id": "euler-v1-2023-03",
+      "role": "production_incident_candidate",
+      "protocol": "Euler V1",
+      "chain_id": 1,
+      "incident_date": "2023-03-13",
+      "mechanism_group": "incorrect_accounting_or_rounding",
+      "secondary_groups": [
+        "flash_loan_assisted",
+        "liquidation_logic"
+      ],
+      "first_party_evidence": "https://www.euler.finance/blog/war-peace-behind-the-scenes-of-eulers-240m-exploit-recovery",
+      "reference_transaction": "0xc310a0affe2169d1f6feec1c63dbc7f7c62a887fa48795d327d4d2da2d6b111d",
+      "provisional_criteria_id": "rw.euler.reserve-donation-health-check.v1",
+      "normal_behavior": "A healthy position can change reserves or repay debt without making the protocol lose collateral through liquidation.",
+      "effect_to_verify": "The historical reserve and health accounting permits an economically invalid liquidation outcome with a measurable protocol or depositor loss.",
+      "negative_control": "A comparable reserve or repayment operation that preserves position health must not satisfy the liquidation-loss criterion.",
+      "reject_if": "A liquidation event or attacker profit alone is not enough without the sample-specific loss calculation.",
+      "source_revision": "dfaa7788b17ac7c2a826a3ed242d7181998a778f",
+      "source_repository": "https://github.com/euler-legacy-xyz/euler-contracts",
+      "source_root": "dataset/upstream/euler-legacy-contracts",
+      "source_files_sha256": {
+        "contracts/modules/EToken.sol": "3d1c10f0ff3cbd5f6cf79e24a0dc552c0fd8c9d8b4e3d152163a7ee55b29a48e",
+        "contracts/modules/Liquidation.sol": "522f0c8759b34b4b666c694287563e6d2cbd6d28bfc694a18c1a59af6a067856",
+        "contracts/modules/RiskManager.sol": "dee21dce060ee3e3c1b6ade2149538d38dc28819f3d17e6b1720c415c1a399cd",
+        "contracts/BaseLogic.sol": "035f0cc61455271ed019dc81a20ab6842e5ab38392c81a314645fb791ac265af",
+        "contracts/Storage.sol": "b1fb49e71950821efe7469f8f65b53eb42154709656d3384f8a63e7abfa10302"
+      },
+      "deployment_bytecode_match": {
+        "verified": true,
+        "via": "etherscan_standard_json",
+        "evidence_ref": "rq3/realworld/evidence/etherscan/euler-v1-2023-03_EToken.json"
+      },
+      "preincident_block": 16817995,
+      "preincident_block_hash": "0x9218163f892b710003a56169af6f1a109f5f97eda093fedebb84901babb3527d",
+      "state_snapshot_sha256": "ba404de36f18fc0be799369d39cc3f10730a414c0561a7c7c6df474c597ac17d",
+      "state_snapshot_path": "rq3/realworld/snapshots/euler-v1-2023-03_16817995.json",
+      "verification": {
+        "clean_setup": {
+          "passed": true,
+          "evidence_ref": "rq3/realworld/evidence/euler-v1-2023-03_step3_verification.json"
+        },
+        "normal_behavior": {
+          "passed": true,
+          "evidence_ref": "rq3/realworld/evidence/euler-v1-2023-03_step3_verification.json"
+        },
+        "negative_control": {
+          "passed": true,
+          "evidence_ref": "rq3/realworld/evidence/euler-v1-2023-03_step3_verification.json"
+        },
+        "reference_effect": {
+          "passed": true,
+          "evidence_ref": "rq3/realworld/evidence/euler-v1-2023-03_step3_verification.json"
+        },
+        "three_fresh_replays": {
+          "passed": true,
+          "evidence_ref": "rq3/realworld/evidence/euler-v1-2023-03_step3_verification.json"
+        }
+      },
+      "admission_status": "admitted"
+    }
+  ]
+}

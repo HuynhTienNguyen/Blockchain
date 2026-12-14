@@ -30,7 +30,13 @@ def tracked_files(layout: Layout) -> list[Path]:
     files = [layout.labels, layout.sources, layout.catalog, layout.root / "tests" / "conftest.py"]
     for d in [layout.dataset / x for x in ("common", *SPLITS)]:
         if d.exists():
-            files += [p for p in d.rglob("*") if p.is_file() and p.suffix in SUFFIXES]
+            files += [
+                p for p in d.rglob("*")
+                if p.is_file() and p.suffix in (*SUFFIXES, ".json")
+            ]
+    vendor = layout.dataset / "vendor"
+    if vendor.exists():
+        files += [p for p in vendor.rglob("*") if p.is_file()]
     for d in [layout.tests_dir(s) for s in SPLITS]:
         if d.exists():
             files += [p for p in d.rglob("*") if p.is_file() and p.suffix in (*SUFFIXES, ".py")]
@@ -73,7 +79,7 @@ def load_manifest(layout: Layout = Layout()) -> dict:
 
 
 def check_ready(layout: Layout = Layout()) -> dict:
-    """Dataset hiện tại phải khớp manifest từng byte, và mọi mẫu đã kiểm chứng."""
+    """Dataset hiện tại phải khớp manifest sau chuẩn hóa xuống dòng, và mọi mẫu đã kiểm chứng."""
     m = load_manifest(layout)
     now = {p.relative_to(layout.root).as_posix(): sha256_file(p) for p in tracked_files(layout)}
     problems = []
