@@ -1,0 +1,27 @@
+1
+00:00:03,500 --> 00:00:25,500
+Bước 1 · Kiểm tra điều kiện nhận mẫu: 4/4 sự cố thực tế hợp lệ, giao thức thí nghiệm cố định, mã nguồn không bị sửa
+
+2
+00:00:25,500 --> 00:00:34,500
+Bước 2 · Sự cố C.R.E.A.M. (08/2021): tĩnh cảnh báo 1 điểm → động định hướng tìm ra sau 113 chuỗi, lời 26.000 USD
+
+3
+00:00:34,500 --> 00:00:43,500
+Đóng gói bằng chứng khai thác, chạy lại 3 lần trên môi trường sạch: 3/3 thành công
+
+4
+00:00:43,500 --> 00:00:56,500
+Bước 3 · Chạy lại 9 bằng chứng khai thác đã lưu: 9/9 đạt
+
+5
+00:00:56,500 --> 00:01:07,500
+Bước 4 · Bằng chứng bị sửa tham số hoặc thiếu điều kiện đều bị từ chối: 6/6 kiểm thử đạt
+
+6
+00:01:07,500 --> 00:01:17,500
+Tổng hợp 4 sự cố × 5 lần chạy: định hướng xác nhận 3/4 sự cố, ngẫu nhiên 1/4, tĩnh chỉ cảnh báo
+
+7
+00:01:17,500 --> 00:01:27,900
+Euler: chưa phương pháp nào xác nhận được → giới hạn hiện tại của công cụ

@@ -1,0 +1,15 @@
+1
+00:00:03,500 --> 00:00:11,000
+Tải mã nguồn gốc của 4 sự cố thực tế đúng phiên bản đã cố định: cả 4 đều khớp
+
+2
+00:00:11,000 --> 00:00:17,500
+Bộ dữ liệu 46 mẫu khớp hoàn toàn với bản kê khai: ai tải về cũng có đúng dữ liệu này
+
+3
+00:00:17,500 --> 00:00:32,833
+Chạy toàn bộ kiểm thử của dự án
+
+4
+00:00:32,833 --> 00:00:43,033
+308/308 kiểm thử đạt

@@ -1,0 +1,31 @@
+1
+00:00:03,500 --> 00:00:12,500
+Bước 1 · Tĩnh cảnh báo: hàm rút tiền cập nhật số dư SAU khi gửi ETH ra ngoài → hợp đồng khác có thể đọc phải số dư cũ
+
+2
+00:00:12,500 --> 00:00:22,500
+Bước 2 · Từ cảnh báo lập kế hoạch: ưu tiên hàm rút và hàm gửi, thử chuỗi “gửi tiền → rút tiền, chen lời gọi vào lúc nhận ETH”
+
+3
+00:00:22,500 --> 00:00:42,000
+Bước 3 · Động ngẫu nhiên: hết 3000 chuỗi giao dịch vẫn không tìm ra lỗi
+
+4
+00:00:42,000 --> 00:00:54,000
+Bước 4 · Động định hướng: tìm ra chỉ sau 5 chuỗi (0,1 giây), kẻ tấn công lời 1.000 USD
+
+5
+00:00:54,000 --> 00:01:10,250
+Bước 5 · Chạy lại cả hai: kết quả trùng khớp với kết quả đã lưu
+
+6
+00:01:10,250 --> 00:01:22,750
+Tổng hợp 20 cặp mẫu: định hướng bắt 18/20 lỗi (ngẫu nhiên 12/20), chỉ báo nhầm 1/20 · F1: 0,727 → 0,923
+
+7
+00:01:22,750 --> 00:01:34,750
+Từng cơ chế định hướng dùng riêng: 13–15/20 lỗi · kết hợp cả ba cơ chế: 18/20 lỗi
+
+8
+00:01:34,750 --> 00:01:51,750
+Đường định hướng đầy đủ luôn cao nhất: tìm ra nhiều lỗi hơn với ít chuỗi giao dịch hơn

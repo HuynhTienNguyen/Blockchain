@@ -1,0 +1,27 @@
+1
+00:00:03,500 --> 00:00:13,000
+Bước 1 · Phân tích tĩnh: bản lỗi có 3 cảnh báo, bản đã sửa vẫn còn 2 cảnh báo → tĩnh có báo nhầm
+
+2
+00:00:13,000 --> 00:00:24,900
+Bước 2 · Động ngẫu nhiên trên bản lỗi: sau 389 chuỗi giao dịch, kẻ tấn công rút ra nhiều hơn số đã gửi (lời 2 wei)
+
+3
+00:00:24,900 --> 00:00:47,250
+Bước 3 · Động ngẫu nhiên trên bản đã sửa: hết 3000 chuỗi giao dịch không tìm ra lỗi → không báo nhầm
+
+4
+00:00:47,250 --> 00:01:09,500
+Bước 4 · Chạy lại với cùng hạt giống ngẫu nhiên: cả hai kết quả trùng khớp với kết quả đã lưu
+
+5
+00:01:09,500 --> 00:01:21,500
+Bước 5 · Tổng hợp 20 cặp mẫu: tĩnh bắt 19/20 lỗi nhưng báo nhầm 11/20; động bắt 12/20, báo nhầm 1/20
+
+6
+00:01:21,500 --> 00:01:34,500
+Kết hợp tĩnh (cảnh báo mức trung bình trở lên) với động: F1 = 0,905 · bảng sinh lại giống hệt bản đã lưu
+
+7
+00:01:34,500 --> 00:01:50,600
+Bản lỗi: cả hai cùng bắt 11, chỉ tĩnh bắt 8, chỉ động bắt 1 · Bản đã sửa: tĩnh báo nhầm 11, động báo nhầm 1
