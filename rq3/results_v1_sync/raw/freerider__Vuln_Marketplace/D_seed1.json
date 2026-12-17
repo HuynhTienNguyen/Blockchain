@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "protocol_id": "rq3-heldout-v1",
+  "sample_id": "freerider/Vuln_Marketplace.sol",
+  "dataset_version": "961130b4b17c",
+  "engine_version": "22ce12ecf497db269cf6da9acbcb0ec26217f6d7",
+  "mode": "D",
+  "seed": 1,
+  "budget_sequences": 3000,
+  "is_mock": false,
+  "status": "found",
+  "findings": [],
+  "evidence": {
+    "oracle": "O1",
+    "profit_usd": 30000.0,
+    "victim_loss_usd": 0.0,
+    "oracle_reproduced": true,
+    "ground_truth_validated": false,
+    "replay_validation_status": "oracle_only",
+    "target_functions": [
+      "buyMany"
+    ],
+    "actions": [
+      {
+        "k": "call",
+        "by": "agent",
+        "fn": {
+          "$fn": {
+            "contract": "target",
+            "signature": "buyMany(uint256[])"
+          }
+        },
+        "args": [
+          {
+            "$tuple": [
+              "array",
+              [
+                {
+                  "$tuple": [
+                    "c",
+                    {
+                      "$int": "1"
+                    }
+                  ]
+                },
+                {
+                  "$tuple": [
+                    "c",
+                    {
+                      "$int": "3"
+                    }
+                  ]
+                }
+              ]
+            ]
+          }
+        ],
+        "value": {
+          "$tuple": [
+            "c",
+            {
+              "$int": "15000000000000000000"
+            }
+          ]
+        }
+      }
+    ],
+    "trace": [
+      "agent: target.buyMany([1, 3]) value=15e18"
+    ],
+    "poc_path": "rq3/results_v1_sync/poc/freerider__Vuln_Marketplace__D_seed1.json"
+  },
+  "cost": {
+    "setup_seconds": 0.4596,
+    "static_seconds": 0.0,
+    "dynamic_seconds": 0.167,
+    "total_seconds": 0.6275,
+    "sequences_executed": 24,
+    "transactions_executed": 69
+  },
+  "error": null
+}

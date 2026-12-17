@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "protocol_id": "rq3-heldout-v1",
+  "sample_id": "selfie/Vuln_SimpleGovernance.vy",
+  "dataset_version": "961130b4b17c",
+  "engine_version": "22ce12ecf497db269cf6da9acbcb0ec26217f6d7",
+  "mode": "D",
+  "seed": 3,
+  "budget_sequences": 3000,
+  "is_mock": false,
+  "status": "exhausted",
+  "findings": [],
+  "evidence": null,
+  "cost": {
+    "setup_seconds": 1.0011,
+    "static_seconds": 0.0,
+    "dynamic_seconds": 52.078,
+    "total_seconds": 53.0797,
+    "sequences_executed": 3000,
+    "transactions_executed": 15624
+  },
+  "error": null
+}

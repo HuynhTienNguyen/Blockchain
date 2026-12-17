@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "protocol_id": "rq3-heldout-v1",
+  "sample_id": "puppet/Vuln_PuppetPool.vy",
+  "dataset_version": "961130b4b17c",
+  "engine_version": "22ce12ecf497db269cf6da9acbcb0ec26217f6d7",
+  "mode": "G",
+  "seed": 4,
+  "budget_sequences": 3000,
+  "is_mock": false,
+  "status": "found",
+  "findings": [
+    {
+      "detector": "reentrancy_cei",
+      "rq1_class": "ngon_ngu_evm",
+      "function": "borrow",
+      "line": 52,
+      "message": "ghi 'deposits' SAU khi gửi ETH/gọi ra ngoài (vi phạm checks-effects-interactions)",
+      "confidence": "high",
+      "hints": {
+        "entrypoint": "borrow",
+        "target_var": "deposits"
+      }
+    },
+    {
+      "detector": "unprotected_payout",
+      "rq1_class": "lap_ghep",
+      "function": "borrow",
+      "line": 53,
+      "message": "ai cũng gọi được: chuyển token cho '_recipient' với số lượng '_amount' lấy từ calldata",
+      "confidence": "medium",
+      "hints": {
+        "entrypoint": "borrow",
+        "seed_actions": [
+          "flash_loan",
+          "direct_call"
+        ]
+      }
+    }
+  ],
+  "evidence": {
+    "oracle": "O1",
+    "profit_usd": 1513294.2660040057,
+    "victim_loss_usd": 0.0,
+    "oracle_reproduced": true,
+    "ground_truth_validated": false,
+    "replay_validation_status": "oracle_only",
+    "target_functions": [
+      "borrow"
+    ],
+    "actions": [
+      {
+        "k": "swap",
+        "by": "attacker",
+        "token": "DVT",
+        "amount": {
+          "$tuple": [
+            "frac",
+            {
+              "$tuple": [
+                "bal",
+                "DVT",
+                "self"
+              ]
+            },
+            {
+              "$int": "1"
+            },
+            {
+              "$int": "4"
+            }
+          ]
+        }
+      },
+      {
+        "k": "call",
+        "by": "attacker",
+        "fn": {
+          "$fn": {
+            "contract": "target",
+            "signature": "borrow(uint256,address)"
+          }
+        },
+        "args": [
+          {
+            "$tuple": [
+              "c",
+              {
+                "$int": "1000000000000000000000"
+              }
+            ]
+          },
+          {
+            "$tuple": [
+              "a",
+              "self"
+            ]
+          }
+        ],
+        "value": {
+          "$tuple": [
+            "c",
+            {
+              "$int": "5000000000000000000"
+            }
+          ]
+        }
+      }
+    ],
+    "trace": [
+      "attacker: amm.swap(DVT, balance(DVT, self)*1/4)",
+      "attacker: target.borrow(1,000e18, self) value=5e18"
+    ],
+    "poc_path": "rq3/results_v1_sync/poc/puppet__Vuln_PuppetPool__G_seed4.json"
+  },
+  "cost": {
+    "setup_seconds": 1.055,
+    "static_seconds": 0.1527,
+    "dynamic_seconds": 20.849,
+    "total_seconds": 22.0595,
+    "sequences_executed": 1536,
+    "transactions_executed": 7670
+  },
+  "error": null
+}

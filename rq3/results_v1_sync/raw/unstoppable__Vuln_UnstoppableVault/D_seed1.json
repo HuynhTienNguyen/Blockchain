@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "protocol_id": "rq3-heldout-v1",
+  "sample_id": "unstoppable/Vuln_UnstoppableVault.vy",
+  "dataset_version": "961130b4b17c",
+  "engine_version": "22ce12ecf497db269cf6da9acbcb0ec26217f6d7",
+  "mode": "D",
+  "seed": 1,
+  "budget_sequences": 3000,
+  "is_mock": false,
+  "status": "found",
+  "findings": [],
+  "evidence": {
+    "oracle": "O3",
+    "profit_usd": -1e-18,
+    "victim_loss_usd": -1e-18,
+    "oracle_reproduced": true,
+    "ground_truth_validated": true,
+    "replay_validation_status": "ground_truth_validated",
+    "target_functions": [],
+    "actions": [
+      {
+        "k": "transfer",
+        "by": "attacker",
+        "token": "USDC",
+        "to": "target",
+        "amount": {
+          "$tuple": [
+            "c",
+            {
+              "$int": "1"
+            }
+          ]
+        }
+      }
+    ],
+    "trace": [
+      "attacker: chuyển 1 USDC → target"
+    ],
+    "poc_path": "rq3/results_v1_sync/poc/unstoppable__Vuln_UnstoppableVault__D_seed1.json"
+  },
+  "cost": {
+    "setup_seconds": 0.7455,
+    "static_seconds": 0.0,
+    "dynamic_seconds": 4.368,
+    "total_seconds": 5.1142,
+    "sequences_executed": 170,
+    "transactions_executed": 783
+  },
+  "error": null
+}

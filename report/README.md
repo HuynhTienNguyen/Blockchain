@@ -46,15 +46,22 @@ Bấm vào ảnh động để mở video đầy đủ, có phụ đề tiếng 
 
 ## Thử ngay
 
+Cần có `git` và [`uv`](https://docs.astral.sh/uv/) hoặc Python 3.12.
+
 ```bash
 git clone https://github.com/HuynhTienNguyen/Blockchain && cd Blockchain
-bash setup_env.sh && source .venv/bin/activate          # fish: activate.fish
+bash setup_env.sh --fetch-upstream                        # cài môi trường, solc, mã gốc các sự cố (2–3 phút)
+source .venv/bin/activate                                 # fish: activate.fish
 
 python rq1/demo_rq1.py                                    # tĩnh và động trên kho tiền lỗi làm tròn
 python rq2/demo_rq2.py                                    # ngẫu nhiên và định hướng trên lỗi gọi lại
-python -m rq3.realworld.fetch_upstream                    # tải mã gốc các sự cố (một lần)
 python -m rq3.demo --sample cream-amp-2021-08 --seed 2    # tái hiện C.R.E.A.M., chạy lại 3/3
+
+bash reproduce.sh quick                                   # kiểm tra toàn bộ trong khoảng 4 phút
+bash reproduce.sh full                                    # chạy lại toàn bộ RQ1, RQ2, RQ3 và so kết quả
 ```
+
+Chi tiết cài đặt, thời gian chạy và cách xử lý lỗi: [README chính](../README.md#cài-đặt).
 
 Không cần GPU, không cần testnet: mọi thứ chạy trên CPU trong một chuỗi khối giả lập.
 

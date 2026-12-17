@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "protocol_id": "rq3-heldout-v1",
+  "sample_id": "freerider/Vuln_Marketplace.sol",
+  "dataset_version": "961130b4b17c",
+  "engine_version": "22ce12ecf497db269cf6da9acbcb0ec26217f6d7",
+  "mode": "G",
+  "seed": 3,
+  "budget_sequences": 3000,
+  "is_mock": false,
+  "status": "found",
+  "findings": [],
+  "evidence": {
+    "oracle": "O1",
+    "profit_usd": 150000.0,
+    "victim_loss_usd": 0.0,
+    "oracle_reproduced": true,
+    "ground_truth_validated": false,
+    "replay_validation_status": "oracle_only",
+    "target_functions": [
+      "buyMany"
+    ],
+    "actions": [
+      {
+        "k": "call",
+        "by": "attacker",
+        "fn": {
+          "$fn": {
+            "contract": "target",
+            "signature": "buyMany(uint256[])"
+          }
+        },
+        "args": [
+          {
+            "$tuple": [
+              "array",
+              [
+                {
+                  "$tuple": [
+                    "c",
+                    {
+                      "$int": "0"
+                    }
+                  ]
+                },
+                {
+                  "$tuple": [
+                    "c",
+                    {
+                      "$int": "1"
+                    }
+                  ]
+                },
+                {
+                  "$tuple": [
+                    "c",
+                    {
+                      "$int": "2"
+                    }
+                  ]
+                },
+                {
+                  "$tuple": [
+                    "c",
+                    {
+                      "$int": "3"
+                    }
+                  ]
+                },
+                {
+                  "$tuple": [
+                    "c",
+                    {
+                      "$int": "4"
+                    }
+                  ]
+                },
+                {
+                  "$tuple": [
+                    "c",
+                    {
+                      "$int": "5"
+                    }
+                  ]
+                }
+              ]
+            ]
+          }
+        ],
+        "value": {
+          "$tuple": [
+            "c",
+            {
+              "$int": "15000000000000000000"
+            }
+          ]
+        }
+      }
+    ],
+    "trace": [
+      "attacker: target.buyMany([0, 1, 2, 3, 4, 5]) value=15e18"
+    ],
+    "poc_path": "rq3/results_v1_sync/poc/freerider__Vuln_Marketplace__G_seed3.json"
+  },
+  "cost": {
+    "setup_seconds": 0.3922,
+    "static_seconds": 0.0392,
+    "dynamic_seconds": 0.082,
+    "total_seconds": 0.5141,
+    "sequences_executed": 1,
+    "transactions_executed": 2
+  },
+  "error": null
+}

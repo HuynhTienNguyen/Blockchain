@@ -18,6 +18,8 @@ Demo một contract (khoảng 45 giây, không ghi vào `results/`): `python rq2
 
 `run_rq2.py` gọi `Dataset().check_ready()` trước khi chạy. Mỗi contract chạy trong tiến trình riêng (`maxtasksperchild=1`), xen kẽ `D` và `G` trên từng seed để so sánh công bằng và tái lập hoàn toàn với cùng `seed` và `dataset_version`.
 
+Kiểm định thống kê D và G trên từng bản `Vuln_` (Mann–Whitney chính xác, hệ số Vargha–Delaney Â12): `python rq2/stats_rq2.py`, đọc kết quả thô và ghi `rq2/results/stats.csv`.
+
 ## Thành phần dùng
 
 | Phần | Vai trò |
@@ -37,4 +39,5 @@ Demo một contract (khoảng 45 giây, không ghi vào `results/`): `python rq2
 | `ablation.csv` | So sánh `D`, `G_prio`, `G_seq`, `G_seed`, `G` trên 20 bản `Vuln_` |
 | `coverage_curve.csv` | Độ phủ hành vi trung bình và độ lệch chuẩn tại các mốc 1–3.000 chuỗi trên 20 bản `Fixed_` |
 | `timing.csv` | Thời gian tĩnh, thời gian fuzz và tổng thời gian hybrid cho từng contract |
+| `stats.csv` | Kiểm định D so với G theo số chuỗi trên từng bản `Vuln_` (Â12, p) |
 | `fig_*.png` (5 ảnh) | 5 biểu đồ minh chứng dùng trong `BaoCao_RQ2.md` |

@@ -1,0 +1,13 @@
+{
+  "protocol_id": "rq3-heldout-v1",
+  "protocol_sha256": "9079799df9f1178ea3d89654068bc2bb1a595ce63a6b47507691e9be5fa5407c",
+  "dataset_version": "961130b4b17c",
+  "git_commit": "22ce12ecf497db269cf6da9acbcb0ec26217f6d7",
+  "git_dirty": false,
+  "is_mock": false,
+  "python_version": "3.12.14",
+  "vyper_version": "0.4.3",
+  "solc_version": "unavailable",
+  "titanoboa_version": "unknown",
+  "started_at": "2026-12-17T15:22:57.570996+00:00"
+}

@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "action_schema_version": 1,
+  "sample_id": "unstoppable/Vuln_UnstoppableVault.vy",
+  "dataset_version": "961130b4b17c",
+  "engine_version": "22ce12ecf497db269cf6da9acbcb0ec26217f6d7",
+  "mode": "G",
+  "seed": 1,
+  "setup_id": "unstoppable/Vuln_UnstoppableVault.vy",
+  "actions": [
+    {
+      "k": "transfer",
+      "by": "attacker",
+      "token": "USDC",
+      "to": "target",
+      "amount": {
+        "$tuple": [
+          "c",
+          {
+            "$int": "1000000000000000000"
+          }
+        ]
+      }
+    }
+  ],
+  "oracle_claim": {
+    "oracle": "O3",
+    "profit_usd": -1.0,
+    "victim_loss_usd": -1.0,
+    "functions": []
+  },
+  "expected_effect": {
+    "o1": false,
+    "o2": false,
+    "o3": true
+  },
+  "trace": [
+    "attacker: chuyển 1e18 USDC → target"
+  ],
+  "artifact_hash": "95c13e3954e68f93fd7d242333ba3a1e37710e716dacae0c3786c11f64943b41"
+}

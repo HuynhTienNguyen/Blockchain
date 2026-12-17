@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "protocol_id": "rq3-heldout-v1",
+  "sample_id": "freerider/Vuln_Marketplace.sol",
+  "dataset_version": "961130b4b17c",
+  "engine_version": "22ce12ecf497db269cf6da9acbcb0ec26217f6d7",
+  "mode": "S",
+  "seed": null,
+  "budget_sequences": null,
+  "is_mock": false,
+  "status": "exhausted",
+  "findings": [],
+  "evidence": null,
+  "cost": {
+    "setup_seconds": 0.0,
+    "static_seconds": 0.0392,
+    "dynamic_seconds": 0.0,
+    "total_seconds": 0.0392,
+    "sequences_executed": 0,
+    "transactions_executed": 0
+  },
+  "error": null
+}

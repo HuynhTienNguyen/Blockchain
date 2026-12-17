@@ -96,6 +96,7 @@ Trước khi chạy thật, commit toàn bộ thay đổi và xác nhận Git s�
 - `BaoCao_RQ3.md`: báo cáo tổng hợp kết quả `rq3-heldout-v1` (`S`: `4/6`, `D/G`: `0/6`), phân tích bỏ sót và mở rộng Ưu tiên 6.
 - `demo.py`: kịch bản demo luồng `static → guided fuzzing → PoC → replay 3x`.
 - `results/`: kết quả chính thức `rq3-heldout-v1` (`run_meta.json`, `raw/`, `validation.json`, `summary.md`).
+- `results_v1_sync/`, `results_v2_sync/`: Tầng 1 và Tầng 2 chạy lại trên engine đồng bộ RQ2 (xem `BaoCao_RQ3.md` mục 10); là mốc so sánh của `bash reproduce.sh rq3`.
 - `extended/`: tập mở rộng Ưu tiên 6 (`rq3-extended-v2`) gồm mẫu `lien_contract`, `liquidation` và bản `Fixed_` đo FPR.
 
 Chạy demo và bộ mở rộng Ưu tiên 6 trên PowerShell:

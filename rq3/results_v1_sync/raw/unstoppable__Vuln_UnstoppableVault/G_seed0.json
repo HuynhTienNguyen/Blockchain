@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "protocol_id": "rq3-heldout-v1",
+  "sample_id": "unstoppable/Vuln_UnstoppableVault.vy",
+  "dataset_version": "961130b4b17c",
+  "engine_version": "22ce12ecf497db269cf6da9acbcb0ec26217f6d7",
+  "mode": "G",
+  "seed": 0,
+  "budget_sequences": 3000,
+  "is_mock": false,
+  "status": "found",
+  "findings": [
+    {
+      "detector": "balance_as_accounting",
+      "rq1_class": "so_hoc",
+      "function": "_totalAssets",
+      "line": 30,
+      "message": "số dư thực balanceOf(self) dùng trong phép quy đổi: token chuyển thẳng vào (không qua hàm gửi) làm lệch tỷ giá",
+      "confidence": "medium",
+      "hints": {
+        "entrypoint": "deposit",
+        "seed_actions": [
+          "donate"
+        ]
+      }
+    },
+    {
+      "detector": "instant_share_payout",
+      "rq1_class": "kinh_te",
+      "function": "redeem",
+      "line": 61,
+      "message": "chi trả theo tỷ lệ số dư tại thời điểm gọi, không phụ thuộc thời gian/block (vốn vay chớp nhoáng hưởng trọn phần chia)",
+      "confidence": "medium",
+      "hints": {
+        "entrypoint": "redeem",
+        "seed_actions": [
+          "flash_loan"
+        ]
+      }
+    },
+    {
+      "detector": "instant_share_payout",
+      "rq1_class": "kinh_te",
+      "function": "flashLoan",
+      "line": 75,
+      "message": "chi trả theo tỷ lệ số dư tại thời điểm gọi, không phụ thuộc thời gian/block (vốn vay chớp nhoáng hưởng trọn phần chia)",
+      "confidence": "medium",
+      "hints": {
+        "entrypoint": "flashLoan",
+        "seed_actions": [
+          "flash_loan"
+        ]
+      }
+    },
+    {
+      "detector": "unprotected_payout",
+      "rq1_class": "lap_ghep",
+      "function": "flashLoan",
+      "line": 72,
+      "message": "ai cũng gọi được: chuyển token cho '_receiver.address' với số lượng '_amount' lấy từ calldata",
+      "confidence": "medium",
+      "hints": {
+        "entrypoint": "flashLoan",
+        "seed_actions": [
+          "flash_loan",
+          "direct_call"
+        ]
+      }
+    }
+  ],
+  "evidence": {
+    "oracle": "O3",
+    "profit_usd": -1.0,
+    "victim_loss_usd": -1.0,
+    "oracle_reproduced": true,
+    "ground_truth_validated": true,
+    "replay_validation_status": "ground_truth_validated",
+    "target_functions": [],
+    "actions": [
+      {
+        "k": "transfer",
+        "by": "agent",
+        "token": "USDC",
+        "to": "target",
+        "amount": {
+          "$tuple": [
+            "c",
+            {
+              "$int": "1000000000000000000"
+            }
+          ]
+        }
+      }
+    ],
+    "trace": [
+      "agent: chuyển 1e18 USDC → target"
+    ],
+    "poc_path": "rq3/results_v1_sync/poc/unstoppable__Vuln_UnstoppableVault__G_seed0.json"
+  },
+  "cost": {
+    "setup_seconds": 0.6396,
+    "static_seconds": 0.2476,
+    "dynamic_seconds": 0.348,
+    "total_seconds": 1.2369,
+    "sequences_executed": 8,
+    "transactions_executed": 19
+  },
+  "error": null
+}

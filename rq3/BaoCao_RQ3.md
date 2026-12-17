@@ -200,3 +200,24 @@ Nhánh `rq3/guide-rq2-compat` chỉ đổi `core/guide/fuzzer.py` so với lư�
 - **Demo:** `python -m rq3.demo --sample cream-amp-2021-08` (seed 0) trên engine đồng bộ cần 1.296 chuỗi (O1, lợi nhuận 28.000) thay vì 120; vẫn replay 3/3. Seed 2 (`--seed 2`) tìm ra sau 113 chuỗi.
 
 **Kết luận:** kết quả Tầng 3 (G 3/4, D 1/4, S 4/4 không có PoC) không thay đổi khi đồng bộ engine với RQ2; báo cáo chung dùng engine đồng bộ cho cả RQ2 và RQ3.
+
+---
+
+## 10. Chạy lại Tầng 1 và Tầng 2 trên engine đồng bộ RQ2
+
+Chạy bằng `bash reproduce.sh rq3`, lưu vào [results_v1_sync/](results_v1_sync/summary.md) và [results_v2_sync/](results_v2_sync/summary_v2.md). Kết quả lịch sử ở mục 2 và mục 5 giữ nguyên. Đây là bản sao của lượt chạy trong clone riêng, chỉ đổi đường dẫn thư mục kết quả; `engine_version` `22ce12e` là commit tạm của clone đó, chỉ thêm script cài đặt và tái lập so với `8e7f748` (mã trong `core/`, `rq3/`, `dataset/` giống hệt).
+
+**Tầng 1 (6 mẫu DVDF, D/G × 5 seed):**
+
+| Mẫu | D tìm ra | G tìm ra | Mức bằng chứng |
+|---|---:|---:|---|
+| `unstoppable` | 5/5 | 5/5 | O3, ground-truth validated |
+| `sideentrance` | 3/5 (2 timeout 600s) | 5/5 | O1+O2, oracle reproduced |
+| `freerider` | 5/5 | 5/5 | O1, oracle reproduced |
+| `puppet` | 1/5 | 1/5 | O1, oracle reproduced |
+| `truster`, `selfie` | 0/5 | 0/5 | — |
+
+- D và G đều có ứng viên ở 4/6 mẫu, xác nhận 1/6. Engine đã được sửa sau khi xem các ca bỏ sót của `rq3-heldout-v1`, nên 4/6 **không** phải kết quả ngoài tập; kết quả ngoài tập vẫn là 0/6 ở mục 2.
+- Hai lượt timeout (`D`, seed 1 và 4) được chạy lại riêng và vẫn hết 600 giây. Giới hạn này tính theo thời gian thực, nên máy có tốc độ khác có thể cho trạng thái khác ở mẫu này.
+
+**Tầng 2 (3 mẫu lỗi, 2 đối chứng):** tái lập tín hiệu oracle S 0/3, D 3/3, G 3/3 mẫu lỗi; đối chứng S 0/2, D 0/2, G 1/2; không có lượt lỗi. `PuppetPool` được G tái lập ở 1/5 seed (bản cũ: 5 lỗi `KeyError`).

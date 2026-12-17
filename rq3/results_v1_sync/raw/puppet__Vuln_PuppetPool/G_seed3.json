@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "protocol_id": "rq3-heldout-v1",
+  "sample_id": "puppet/Vuln_PuppetPool.vy",
+  "dataset_version": "961130b4b17c",
+  "engine_version": "22ce12ecf497db269cf6da9acbcb0ec26217f6d7",
+  "mode": "G",
+  "seed": 3,
+  "budget_sequences": 3000,
+  "is_mock": false,
+  "status": "exhausted",
+  "findings": [
+    {
+      "detector": "reentrancy_cei",
+      "rq1_class": "ngon_ngu_evm",
+      "function": "borrow",
+      "line": 52,
+      "message": "ghi 'deposits' SAU khi gửi ETH/gọi ra ngoài (vi phạm checks-effects-interactions)",
+      "confidence": "high",
+      "hints": {
+        "entrypoint": "borrow",
+        "target_var": "deposits"
+      }
+    },
+    {
+      "detector": "unprotected_payout",
+      "rq1_class": "lap_ghep",
+      "function": "borrow",
+      "line": 53,
+      "message": "ai cũng gọi được: chuyển token cho '_recipient' với số lượng '_amount' lấy từ calldata",
+      "confidence": "medium",
+      "hints": {
+        "entrypoint": "borrow",
+        "seed_actions": [
+          "flash_loan",
+          "direct_call"
+        ]
+      }
+    }
+  ],
+  "evidence": null,
+  "cost": {
+    "setup_seconds": 1.4095,
+    "static_seconds": 0.1566,
+    "dynamic_seconds": 44.588,
+    "total_seconds": 46.1581,
+    "sequences_executed": 3000,
+    "transactions_executed": 16548
+  },
+  "error": null
+}

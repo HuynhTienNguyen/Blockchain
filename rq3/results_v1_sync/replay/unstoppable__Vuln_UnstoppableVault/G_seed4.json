@@ -1,0 +1,118 @@
+{
+  "sample_id": "unstoppable/Vuln_UnstoppableVault.vy",
+  "replayed": true,
+  "attempts_passed": 3,
+  "oracle_attempts_passed": 3,
+  "attempts_total": 3,
+  "setup_ok": true,
+  "actions_ok": true,
+  "oracle_reproduced": true,
+  "invariant_checked": true,
+  "invariant_confirmed": true,
+  "ground_truth_validated": true,
+  "validation_status": "ground_truth_validated",
+  "observed_effect": {
+    "o1": false,
+    "o2": false,
+    "o3": true,
+    "availability_before": {
+      "ordinary_flash_loan": true
+    },
+    "availability_after": {
+      "ordinary_flash_loan": false
+    },
+    "availability_failures": [
+      "ordinary_flash_loan"
+    ],
+    "profit_usd": -1.0,
+    "victim_loss_usd": -1.0,
+    "txs": 1
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "setup_ok": true,
+      "actions_ok": true,
+      "oracle_reproduced": true,
+      "invariant_checked": true,
+      "invariant_confirmed": true,
+      "o1": false,
+      "o2": false,
+      "o3": true,
+      "availability_before": {
+        "ordinary_flash_loan": true
+      },
+      "availability_after": {
+        "ordinary_flash_loan": false
+      },
+      "availability_failures": [
+        "ordinary_flash_loan"
+      ],
+      "profit_usd": -1.0,
+      "victim_loss_usd": -1.0,
+      "txs": 1,
+      "trace": [
+        "attacker: chuyển 1e18 USDC → target"
+      ],
+      "error": null
+    },
+    {
+      "attempt": 2,
+      "setup_ok": true,
+      "actions_ok": true,
+      "oracle_reproduced": true,
+      "invariant_checked": true,
+      "invariant_confirmed": true,
+      "o1": false,
+      "o2": false,
+      "o3": true,
+      "availability_before": {
+        "ordinary_flash_loan": true
+      },
+      "availability_after": {
+        "ordinary_flash_loan": false
+      },
+      "availability_failures": [
+        "ordinary_flash_loan"
+      ],
+      "profit_usd": -1.0,
+      "victim_loss_usd": -1.0,
+      "txs": 1,
+      "trace": [
+        "attacker: chuyển 1e18 USDC → target"
+      ],
+      "error": null
+    },
+    {
+      "attempt": 3,
+      "setup_ok": true,
+      "actions_ok": true,
+      "oracle_reproduced": true,
+      "invariant_checked": true,
+      "invariant_confirmed": true,
+      "o1": false,
+      "o2": false,
+      "o3": true,
+      "availability_before": {
+        "ordinary_flash_loan": true
+      },
+      "availability_after": {
+        "ordinary_flash_loan": false
+      },
+      "availability_failures": [
+        "ordinary_flash_loan"
+      ],
+      "profit_usd": -1.0,
+      "victim_loss_usd": -1.0,
+      "txs": 1,
+      "trace": [
+        "attacker: chuyển 1e18 USDC → target"
+      ],
+      "error": null
+    }
+  ],
+  "error": null,
+  "mode": "G",
+  "seed": 4,
+  "artifact_hash": "0f7c8b84f20ca3ef8fa26815b0a881a2e89af1355e2ee53a043505d942ccd9ae"
+}

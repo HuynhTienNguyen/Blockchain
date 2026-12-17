@@ -1,0 +1,97 @@
+{
+  "sample_id": "sideentrance/Vuln_SideEntrancePool.sol",
+  "replayed": false,
+  "attempts_passed": 0,
+  "oracle_attempts_passed": 3,
+  "attempts_total": 3,
+  "setup_ok": true,
+  "actions_ok": true,
+  "oracle_reproduced": true,
+  "invariant_checked": false,
+  "invariant_confirmed": false,
+  "ground_truth_validated": false,
+  "validation_status": "oracle_only",
+  "observed_effect": {
+    "o1": true,
+    "o2": true,
+    "o3": false,
+    "availability_before": {},
+    "availability_after": {},
+    "availability_failures": [],
+    "profit_usd": 2000000.0,
+    "victim_loss_usd": 2000000.0,
+    "txs": 3
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "setup_ok": true,
+      "actions_ok": true,
+      "oracle_reproduced": true,
+      "invariant_checked": false,
+      "invariant_confirmed": false,
+      "o1": true,
+      "o2": true,
+      "o3": false,
+      "availability_before": {},
+      "availability_after": {},
+      "availability_failures": [],
+      "profit_usd": 2000000.0,
+      "victim_loss_usd": 2000000.0,
+      "txs": 3,
+      "trace": [
+        "agent gọi callback qua target.flashLoan(balance(ETH, target)): [agent: target.deposit() value=<số tiền vay>; agent: chuyển <số tiền vay> ETH → sybil]",
+        "agent: target.withdraw()"
+      ],
+      "error": null
+    },
+    {
+      "attempt": 2,
+      "setup_ok": true,
+      "actions_ok": true,
+      "oracle_reproduced": true,
+      "invariant_checked": false,
+      "invariant_confirmed": false,
+      "o1": true,
+      "o2": true,
+      "o3": false,
+      "availability_before": {},
+      "availability_after": {},
+      "availability_failures": [],
+      "profit_usd": 2000000.0,
+      "victim_loss_usd": 2000000.0,
+      "txs": 3,
+      "trace": [
+        "agent gọi callback qua target.flashLoan(balance(ETH, target)): [agent: target.deposit() value=<số tiền vay>; agent: chuyển <số tiền vay> ETH → sybil]",
+        "agent: target.withdraw()"
+      ],
+      "error": null
+    },
+    {
+      "attempt": 3,
+      "setup_ok": true,
+      "actions_ok": true,
+      "oracle_reproduced": true,
+      "invariant_checked": false,
+      "invariant_confirmed": false,
+      "o1": true,
+      "o2": true,
+      "o3": false,
+      "availability_before": {},
+      "availability_after": {},
+      "availability_failures": [],
+      "profit_usd": 2000000.0,
+      "victim_loss_usd": 2000000.0,
+      "txs": 3,
+      "trace": [
+        "agent gọi callback qua target.flashLoan(balance(ETH, target)): [agent: target.deposit() value=<số tiền vay>; agent: chuyển <số tiền vay> ETH → sybil]",
+        "agent: target.withdraw()"
+      ],
+      "error": null
+    }
+  ],
+  "error": "ground-truth invariant checker was not provided",
+  "mode": "G",
+  "seed": 1,
+  "artifact_hash": "f881906e1e17cd470a9ccd999eaeb830861da0b644af1ded656a0d43367b4ef3"
+}

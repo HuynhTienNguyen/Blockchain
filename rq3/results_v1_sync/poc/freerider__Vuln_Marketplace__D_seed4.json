@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "action_schema_version": 1,
+  "sample_id": "freerider/Vuln_Marketplace.sol",
+  "dataset_version": "961130b4b17c",
+  "engine_version": "22ce12ecf497db269cf6da9acbcb0ec26217f6d7",
+  "mode": "D",
+  "seed": 4,
+  "setup_id": "freerider/Vuln_Marketplace.sol",
+  "actions": [
+    {
+      "k": "call",
+      "by": "agent",
+      "fn": {
+        "$fn": {
+          "contract": "target",
+          "signature": "buyMany(uint256[])"
+        }
+      },
+      "args": [
+        {
+          "$tuple": [
+            "array",
+            [
+              {
+                "$tuple": [
+                  "c",
+                  {
+                    "$int": "0"
+                  }
+                ]
+              },
+              {
+                "$tuple": [
+                  "c",
+                  {
+                    "$int": "1"
+                  }
+                ]
+              },
+              {
+                "$tuple": [
+                  "c",
+                  {
+                    "$int": "2"
+                  }
+                ]
+              },
+              {
+                "$tuple": [
+                  "c",
+                  {
+                    "$int": "3"
+                  }
+                ]
+              },
+              {
+                "$tuple": [
+                  "c",
+                  {
+                    "$int": "4"
+                  }
+                ]
+              },
+              {
+                "$tuple": [
+                  "c",
+                  {
+                    "$int": "5"
+                  }
+                ]
+              }
+            ]
+          ]
+        }
+      ],
+      "value": {
+        "$tuple": [
+          "c",
+          {
+            "$int": "50000000000000000000"
+          }
+        ]
+      }
+    }
+  ],
+  "oracle_claim": {
+    "oracle": "O1",
+    "profit_usd": 80000.0,
+    "victim_loss_usd": 0.0,
+    "functions": [
+      "buyMany"
+    ]
+  },
+  "expected_effect": {
+    "o1": true,
+    "o2": false,
+    "o3": false
+  },
+  "trace": [
+    "agent: target.buyMany([0, 1, 2, 3, 4, 5]) value=50e18"
+  ],
+  "artifact_hash": "bfe7f33e2e7df56150f71a740dd9fd59abee94f1df1ab1cda89c0b62eb2b6036"
+}
